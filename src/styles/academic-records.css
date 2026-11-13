@@ -1,0 +1,858 @@
+#academic-records-clear {
+  --ar-bg: light-dark(#f4f6fa, #101722);
+  --ar-panel: light-dark(#fff, #17212f);
+  --ar-text: light-dark(#203049, #e5edf7);
+  --ar-muted: light-dark(#64748a, #a6b4c8);
+  --ar-line: light-dark(#e5eaf1, #2b394c);
+  --ar-blue: light-dark(#245edb, #89b0ff);
+  --ar-onblue: light-dark(#fff, #12213a);
+  --ar-soft: light-dark(#edf3ff, #213451);
+  --ar-green: light-dark(#28734e, #89d2a6);
+  --ar-green-bg: light-dark(#edf7f1, #19382c);
+  --ar-red: light-dark(#b44643, #f4a19d);
+  --ar-red-bg: light-dark(#fff0ee, #442826);
+  --ar-amber: light-dark(#98601c, #e8bf85);
+  --ar-amber-bg: light-dark(#fff7e9, #3c3020);
+  display: block;
+  min-width: 0;
+  background: transparent;
+  color: var(--ar-text);
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+#academic-records-clear * {
+  box-sizing: border-box;
+}
+
+#academic-records-clear h1,
+#academic-records-clear h2,
+#academic-records-clear p {
+  margin: 0;
+}
+
+#academic-records-clear button,
+#academic-records-clear input,
+#academic-records-clear select {
+  font: inherit;
+}
+
+#academic-records-clear [hidden] {
+  display: none !important;
+}
+
+#academic-records-clear .cursor-interaction {
+  cursor: pointer;
+}
+
+#academic-records-clear .ar-main {
+  padding: 25px 26px 18px;
+}
+
+#academic-records-clear .ar-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+#academic-records-clear h1 {
+  font-size: 24px;
+  line-height: 1.35;
+  font-weight: 500;
+}
+
+#academic-records-clear .ar-subtitle {
+  color: var(--ar-muted);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+#academic-records-clear .ar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#academic-records-clear .ar-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--ar-line);
+  border-radius: 6px;
+  background: var(--ar-panel);
+  color: var(--ar-text);
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+#academic-records-clear .ar-heading .ar-button {
+  min-width: 112px;
+  padding: 9px 13px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+#academic-records-clear .ar-button svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+}
+
+#academic-records-clear .ar-primary {
+  background: var(--ar-blue);
+  color: var(--ar-onblue);
+  border-color: var(--ar-blue);
+}
+
+#academic-records-clear .ar-records {
+  background: var(--ar-panel);
+  border: 1px solid var(--ar-line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-top: 22px;
+}
+
+#academic-records-clear .ar-statuses {
+  display: flex;
+  align-items: center;
+  gap: 21px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--ar-line);
+  flex-wrap: wrap;
+}
+
+#academic-records-clear .ar-status-filter {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 15px 0 13px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--ar-muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+#academic-records-clear .ar-status-filter[aria-pressed="true"] {
+  border-bottom-color: var(--ar-blue);
+  color: var(--ar-blue);
+  font-weight: 500;
+}
+
+#academic-records-clear .ar-status-filter span {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--ar-bg);
+  color: var(--ar-muted);
+}
+
+#academic-records-clear .ar-status-filter[aria-pressed="true"] span {
+  background: var(--ar-soft);
+  color: var(--ar-blue);
+}
+
+#academic-records-clear .ar-filters {
+  padding: 16px 18px 11px;
+  display: grid;
+  grid-template-columns: minmax(150px, 1.5fr) minmax(122px, 1fr) minmax(115px, 1fr) auto;
+  gap: 9px;
+  align-items: center;
+}
+
+#academic-records-clear .ar-search {
+  position: relative;
+  min-width: 0;
+}
+
+#academic-records-clear .ar-search svg {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  width: 15px;
+  height: 15px;
+  color: var(--ar-muted);
+  pointer-events: none;
+}
+
+#academic-records-clear .ar-input,
+#academic-records-clear .ar-select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  background: var(--ar-panel);
+  color: var(--ar-text);
+  border: 1px solid var(--ar-line);
+  border-radius: 6px;
+  padding: 7px 10px;
+  font-size: 12px;
+}
+
+#academic-records-clear .ar-input::placeholder {
+  color: var(--ar-muted);
+  opacity: 1;
+}
+
+#academic-records-clear .ar-search .ar-input {
+  padding-left: 32px;
+}
+
+#academic-records-clear .ar-more {
+  border: 0;
+  background: transparent;
+  color: var(--ar-muted);
+  font-size: 12px;
+  padding: 7px 0 7px 4px;
+  white-space: nowrap;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+
+#academic-records-clear .ar-more svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 240ms ease;
+}
+
+#academic-records-clear .ar-more[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+#academic-records-clear .ar-extra {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease;
+}
+
+#academic-records-clear .ar-extra[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+#academic-records-clear .ar-extra-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#academic-records-clear .ar-extra-content {
+  display: flex;
+  gap: 12px 20px;
+  align-items: center;
+  flex-wrap: wrap;
+  padding: 0 18px 12px;
+  font-size: 12px;
+  color: var(--ar-muted);
+}
+
+#academic-records-clear .ar-extra-content label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+#academic-records-clear .ar-extra-content .ar-select {
+  width: 110px;
+}
+
+#academic-records-clear .ar-extra-content input[type="checkbox"] {
+  accent-color: var(--ar-blue);
+  margin: 0;
+}
+
+#academic-records-clear .ar-results {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 7px 10px;
+  padding: 0 18px 11px;
+  color: var(--ar-muted);
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-results strong {
+  font-weight: 500;
+  color: var(--ar-text);
+}
+
+#academic-records-clear .ar-results-right {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+#academic-records-clear .ar-link {
+  border: 0;
+  background: transparent;
+  color: var(--ar-blue);
+  padding: 3px 0;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+#academic-records-clear .ar-results .ar-link {
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+}
+
+#academic-records-clear .ar-table col:nth-child(1) { width: 38%; }
+#academic-records-clear .ar-table col:nth-child(2) { width: 8%; }
+#academic-records-clear .ar-table col:nth-child(3) { width: 18%; }
+#academic-records-clear .ar-table col:nth-child(4) { width: 12%; }
+#academic-records-clear .ar-table col:nth-child(5) { width: 14%; }
+#academic-records-clear .ar-table col:nth-child(6) { width: 10%; }
+
+#academic-records-clear .ar-table th {
+  background: var(--ar-bg);
+  color: var(--ar-muted);
+  font-size: 11px;
+  font-weight: 400;
+  padding: 10px 9px;
+  border-top: 1px solid var(--ar-line);
+  border-bottom: 1px solid var(--ar-line);
+}
+
+#academic-records-clear .ar-table td {
+  padding: 10px 9px;
+  border-bottom: 1px solid var(--ar-line);
+  vertical-align: middle;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+#academic-records-clear .ar-table th:first-child,
+#academic-records-clear .ar-table td:first-child {
+  padding-left: 18px;
+}
+
+#academic-records-clear .ar-table th:last-child,
+#academic-records-clear .ar-table td:last-child {
+  padding-right: 18px;
+  text-align: right;
+}
+
+#academic-records-clear .ar-table tr:hover td {
+  background: var(--ar-soft);
+}
+
+#academic-records-clear .ar-course-name {
+  font-weight: 500;
+  color: var(--ar-text);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+#academic-records-clear .ar-course-meta {
+  display: flex;
+  gap: 5px 7px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--ar-muted);
+  margin-top: 3px;
+}
+
+#academic-records-clear .ar-mobile-credit {
+  display: none;
+}
+
+#academic-records-clear .ar-pending {
+  color: var(--ar-amber);
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-term {
+  color: var(--ar-muted);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+#academic-records-clear .ar-term small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+#academic-records-clear .ar-grade-value {
+  font-size: 17px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+#academic-records-clear .ar-grade-note {
+  font-size: 11px;
+  color: var(--ar-muted);
+  margin-top: 3px;
+}
+
+#academic-records-clear .ar-grade-failed {
+  color: var(--ar-red);
+}
+
+#academic-records-clear .ar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+  color: var(--ar-green);
+  background: var(--ar-green-bg);
+}
+
+#academic-records-clear .ar-badge::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+#academic-records-clear .ar-badge-failed {
+  color: var(--ar-red);
+  background: var(--ar-red-bg);
+}
+
+#academic-records-clear .ar-badge-studying {
+  color: var(--ar-blue);
+  background: var(--ar-soft);
+}
+
+#academic-records-clear .ar-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 13px 18px;
+  color: var(--ar-muted);
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-page-controls {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+#academic-records-clear .ar-page {
+  border: 1px solid var(--ar-line);
+  border-radius: 4px;
+  min-width: 29px;
+  min-height: 29px;
+  padding: 3px 6px;
+  color: var(--ar-muted);
+  background: var(--ar-panel);
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-page[aria-current="page"] {
+  background: var(--ar-soft);
+  border-color: var(--ar-soft);
+  color: var(--ar-blue);
+  font-weight: 500;
+}
+
+#academic-records-clear .ar-page:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+#academic-records-clear .ar-page-size {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#academic-records-clear .ar-page-size select {
+  width: 85px;
+  height: 30px;
+  font-size: 11px;
+}
+
+#academic-records-clear .ar-note {
+  font-size: 11px;
+  color: var(--ar-muted);
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+#academic-records-clear .ar-note svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+}
+
+#academic-records-clear .ar-empty {
+  padding: 35px 18px !important;
+  color: var(--ar-muted);
+  text-align: center !important;
+  font-size: 13px !important;
+}
+
+#academic-records-clear .ar-dialog {
+  width: min(570px, calc(100% - 28px));
+  border: 1px solid var(--ar-line);
+  border-radius: 10px;
+  background: var(--ar-panel);
+  color: var(--ar-text);
+  padding: 0;
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+#academic-records-clear .ar-dialog::backdrop {
+  background: light-dark(rgb(20 33 55 / 30%), rgb(0 0 0 / 60%));
+}
+
+#academic-records-clear .ar-dialog[open] {
+  animation: ar-dialog-in 180ms ease-out;
+}
+
+#academic-records-clear .ar-dialog-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--ar-line);
+}
+
+#academic-records-clear .ar-dialog h2 {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#academic-records-clear .ar-close {
+  border: 0;
+  background: transparent;
+  color: var(--ar-muted);
+  font-size: 12px;
+  padding: 4px 0;
+}
+
+#academic-records-clear .ar-dialog-content {
+  padding: 19px 20px;
+}
+
+#academic-records-clear .ar-detail-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 17px;
+}
+
+#academic-records-clear .ar-detail-top p {
+  font-size: 12px;
+  color: var(--ar-muted);
+}
+
+#academic-records-clear .ar-detail-score {
+  font-size: 30px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+#academic-records-clear .ar-detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px 20px;
+  margin: 0;
+  padding-top: 17px;
+  border-top: 1px solid var(--ar-line);
+}
+
+#academic-records-clear .ar-detail-grid dt {
+  font-size: 11px;
+  color: var(--ar-muted);
+  margin-bottom: 4px;
+}
+
+#academic-records-clear .ar-detail-grid dd {
+  margin: 0;
+  font-size: 13px;
+}
+
+#academic-records-clear .ar-detail-message {
+  background: var(--ar-amber-bg);
+  color: var(--ar-amber);
+  padding: 11px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+#academic-records-clear .ar-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 13px 20px;
+  border-top: 1px solid var(--ar-line);
+}
+
+#academic-records-clear .ar-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+#academic-records-clear .ar-form-grid label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--ar-muted);
+}
+
+#academic-records-clear .ar-form-wide {
+  grid-column: 1 / -1;
+}
+
+#academic-records-clear .ar-error {
+  font-size: 12px;
+  color: var(--ar-red);
+  margin-top: 12px;
+}
+
+#academic-records-clear .ar-toast {
+  font-size: 12px;
+  color: var(--ar-green);
+  margin-top: 10px;
+}
+
+@keyframes ar-dialog-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1000px) {
+  #academic-records-clear .ar-filters {
+    grid-template-columns: minmax(150px, 1.4fr) minmax(125px, 1fr) minmax(115px, 1fr);
+  }
+
+  #academic-records-clear .ar-more {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  #academic-records-clear .ar-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #academic-records-clear .ar-search {
+    grid-column: 1 / -1;
+  }
+
+  #academic-records-clear .ar-more {
+    grid-column: auto;
+    justify-self: start;
+  }
+
+  #academic-records-clear .ar-statuses {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 760px) {
+  #academic-records-clear .ar-main {
+    padding: 22px 20px;
+  }
+
+  #academic-records-clear .ar-heading {
+    align-items: flex-start;
+  }
+
+  #academic-records-clear .ar-table thead,
+  #academic-records-clear .ar-table colgroup {
+    display: none;
+  }
+
+  #academic-records-clear .ar-table,
+  #academic-records-clear .ar-table tbody {
+    display: block;
+  }
+
+  #academic-records-clear .ar-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 13px 18px;
+    border-top: 1px solid var(--ar-line);
+  }
+
+  #academic-records-clear .ar-table td {
+    display: block;
+    padding: 0 !important;
+    border: 0;
+  }
+
+  #academic-records-clear .ar-table td.ar-credits {
+    display: none;
+  }
+
+  #academic-records-clear .ar-course {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #academic-records-clear .ar-table .ar-status {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: right;
+  }
+
+  #academic-records-clear .ar-table .ar-term {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #academic-records-clear .ar-term small {
+    display: inline;
+    margin-left: 6px;
+  }
+
+  #academic-records-clear .ar-table .ar-grade {
+    grid-column: 2;
+    grid-row: 2;
+    text-align: right;
+  }
+
+  #academic-records-clear .ar-grade-value::before {
+    content: "最终成绩 ";
+    font-size: 11px;
+    font-weight: 400;
+    color: var(--ar-muted);
+  }
+
+  #academic-records-clear .ar-table .ar-row-action {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    text-align: right;
+  }
+
+  #academic-records-clear .ar-mobile-credit {
+    display: inline;
+  }
+
+  #academic-records-clear .ar-course-name {
+    font-size: 13px;
+  }
+
+  #academic-records-clear .ar-table .ar-empty {
+    grid-column: 1 / -1;
+  }
+
+  #academic-records-clear .ar-pagination {
+    border-top: 1px solid var(--ar-line);
+  }
+}
+
+@media (max-width: 600px) {
+  #academic-records-clear .ar-main {
+    padding: 20px 15px;
+  }
+
+  #academic-records-clear .ar-heading {
+    display: block;
+  }
+
+  #academic-records-clear .ar-heading > .ar-actions {
+    margin-top: 14px;
+  }
+
+  #academic-records-clear .ar-statuses {
+    gap: 12px;
+    padding: 0 13px;
+  }
+
+  #academic-records-clear .ar-status-filter {
+    font-size: 12px;
+    gap: 4px;
+  }
+
+  #academic-records-clear .ar-status-filter span {
+    font-size: 11px;
+    padding: 0 3px;
+  }
+
+  #academic-records-clear .ar-filters {
+    padding: 13px 13px 10px;
+    gap: 8px;
+  }
+
+  #academic-records-clear .ar-extra-content {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  #academic-records-clear .ar-results {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  #academic-records-clear .ar-results-right > span {
+    display: none;
+  }
+
+  #academic-records-clear .ar-pagination {
+    padding: 13px;
+  }
+
+  #academic-records-clear .ar-table tr {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+
+  #academic-records-clear .ar-input,
+  #academic-records-clear .ar-select {
+    font-size: 16px;
+  }
+
+  #academic-records-clear .ar-page-size select {
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #academic-records-clear .ar-extra,
+  #academic-records-clear .ar-more svg {
+    transition: none;
+  }
+
+  #academic-records-clear .ar-dialog[open] {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  #academic-records-clear button,
+  #academic-records-clear select,
+  #academic-records-clear input:not([type="checkbox"]) {
+    min-height: 44px;
+  }
+
+  #academic-records-clear .ar-extra-content label {
+    min-height: 44px;
+  }
+}

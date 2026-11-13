@@ -1,0 +1,3300 @@
+{
+  "curriculumPlan": {
+    "id": "source-current-plan",
+    "name": "计算机科学与技术本科培养方案（演示）",
+    "major": "计算机科学与技术",
+    "version": "2023",
+    "applicableEnrollmentYear": 2023,
+    "publicationStatus": "source_snapshot",
+    "totalRequiredCredits": 168,
+    "totalRequiredCreditsDerivation": "147.5 + 20.5",
+    "officialRuleDocumentAvailable": false,
+    "rootGroupId": "major",
+    "applicabilityNote": "演示默认适用2023级；本例2023级匿名学生通过演示指定关系使用该方案，实际适用性没有核实。"
+  },
+  "statusDefinitions": {
+    "studyStatus": {
+      "passed": "源页面已修",
+      "failed": "源页面未过",
+      "not_taken": "源页面未修",
+      "studying": "源页面在修"
+    },
+    "sourceIndicator": {
+      "credits_met": "学分已满",
+      "credits_exceeded": "学分超出",
+      "credits_insufficient": "学分未满",
+      "node_not_passed": "节点未过",
+      "information_missing": "缺少独立信息"
+    },
+    "nullMeaning": "源页面为空、未提供或没有独立字段，绝不是0分或默认未通过"
+  },
+  "requirementGroups": [
+    {
+      "id": "major",
+      "name": "主修",
+      "parentId": null,
+      "requiredCredits": null,
+      "sourceEarnedCredits": null,
+      "sourceMissingCredits": null,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": null,
+      "sourceIndicator": null,
+      "childIds": [
+        "classroom",
+        "practical"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "structural",
+      "showCreditValues": false
+    },
+    {
+      "id": "classroom",
+      "name": "课堂教学",
+      "parentId": "major",
+      "requiredCredits": 147.5,
+      "sourceEarnedCredits": 98,
+      "sourceMissingCredits": 49.5,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": "AND",
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [
+        "common",
+        "disciplinary",
+        "professional_core",
+        "professional_elective",
+        "general_elective",
+        "personalized"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "common",
+      "name": "普通共同课",
+      "parentId": "classroom",
+      "requiredCredits": 36,
+      "sourceEarnedCredits": 27,
+      "sourceMissingCredits": 9,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": "AND",
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [
+        "ideology",
+        "military_sports",
+        "foreign_language",
+        "mental_health",
+        "career"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "ideology",
+      "name": "思想政治理论类课程",
+      "parentId": "common",
+      "requiredCredits": 17,
+      "sourceEarnedCredits": 12,
+      "sourceMissingCredits": 5,
+      "sourceCourseCount": 6,
+      "sourcePassedCourseCount": 4,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-IPT013",
+        "course-row-IPT011",
+        "course-row-IPT014",
+        "course-row-IPT010",
+        "course-row-IPT012",
+        "course-row-IPT009"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "military_sports",
+      "name": "军事体育类课程",
+      "parentId": "common",
+      "requiredCredits": 6,
+      "sourceEarnedCredits": 5,
+      "sourceMissingCredits": 1,
+      "sourceCourseCount": 5,
+      "sourcePassedCourseCount": 4,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-MPE001",
+        "course-row-MPE003",
+        "course-row-MPE004",
+        "course-row-MPE005",
+        "course-row-MPE006"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "foreign_language",
+      "name": "外语类课程",
+      "parentId": "common",
+      "requiredCredits": 9,
+      "sourceEarnedCredits": 9,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 3,
+      "sourcePassedCourseCount": 3,
+      "childOperator": null,
+      "sourceIndicator": "credits_met",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-FLG002",
+        "course-row-FLG003",
+        "course-row-FLG004"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "mental_health",
+      "name": "心理健康教育类课程",
+      "parentId": "common",
+      "requiredCredits": 2,
+      "sourceEarnedCredits": 0,
+      "sourceMissingCredits": 2,
+      "sourceCourseCount": 1,
+      "sourcePassedCourseCount": 0,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-MHC002"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "career",
+      "name": "职业发展与就业指导类课程",
+      "parentId": "common",
+      "requiredCredits": 2,
+      "sourceEarnedCredits": 1,
+      "sourceMissingCredits": 1,
+      "sourceCourseCount": 3,
+      "sourcePassedCourseCount": 2,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CDE001",
+        "course-row-CDE005",
+        "course-row-CDE002"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "disciplinary",
+      "name": "学科共同课",
+      "parentId": "classroom",
+      "requiredCredits": 44,
+      "sourceEarnedCredits": 22,
+      "sourceMissingCredits": 22,
+      "sourceCourseCount": 17,
+      "sourcePassedCourseCount": 10,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CST029",
+        "course-row-CST031",
+        "course-row-CST052",
+        "course-row-MAT018",
+        "course-row-CST037",
+        "course-row-CST047",
+        "course-row-CST050",
+        "course-row-CST051",
+        "course-row-GPH001",
+        "course-row-GPH003",
+        "course-row-MAT010",
+        "course-row-MAT019",
+        "course-row-CST012",
+        "course-row-CST022",
+        "course-row-MAT012",
+        "course-row-SEG009",
+        "course-row-SEG010"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "professional_core",
+      "name": "专业核心课",
+      "parentId": "classroom",
+      "requiredCredits": 18,
+      "sourceEarnedCredits": 10,
+      "sourceMissingCredits": 8,
+      "sourceCourseCount": 8,
+      "sourcePassedCourseCount": 5,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CST010",
+        "course-row-CST011",
+        "course-row-CST023",
+        "course-row-CST024",
+        "course-row-CST025",
+        "course-row-CST026",
+        "course-row-CST053",
+        "course-row-CST034"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "professional_elective",
+      "name": "专业选修课",
+      "parentId": "classroom",
+      "requiredCredits": 33.5,
+      "sourceEarnedCredits": 11,
+      "sourceMissingCredits": 22.5,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": "AND",
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [
+        "restricted_elective",
+        "direction",
+        "other_professional"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "restricted_elective",
+      "name": "限定选修课",
+      "parentId": "professional_elective",
+      "requiredCredits": 9,
+      "sourceEarnedCredits": 3,
+      "sourceMissingCredits": 6,
+      "sourceCourseCount": 3,
+      "sourcePassedCourseCount": 1,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CST039",
+        "course-row-CST017",
+        "course-row-CST056"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "direction",
+      "name": "方向选修课",
+      "parentId": "professional_elective",
+      "requiredCredits": 17.5,
+      "sourceEarnedCredits": 8,
+      "sourceMissingCredits": 9.5,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": "OR",
+      "sourceIndicator": "credits_insufficient",
+      "selectedBranchId": null,
+      "sourceProgressLeadingBranchId": "vision_business",
+      "childIds": [
+        "vision_business",
+        "mobile_interconnection"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "vision_business",
+      "name": "视觉计算与智慧商务",
+      "parentId": "direction",
+      "requiredCredits": 17.5,
+      "sourceEarnedCredits": 8,
+      "sourceMissingCredits": 9.5,
+      "sourceCourseCount": 8,
+      "sourcePassedCourseCount": 4,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "isAlternative": true,
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CST020",
+        "course-row-CST021",
+        "course-row-CST009",
+        "course-row-CST054",
+        "course-row-CST027",
+        "course-row-CST028",
+        "course-row-CST061",
+        "course-row-SEG052"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "mobile_interconnection",
+      "name": "移动计算与智慧互联",
+      "parentId": "direction",
+      "requiredCredits": 17.5,
+      "sourceEarnedCredits": 0,
+      "sourceMissingCredits": 17.5,
+      "sourceCourseCount": 8,
+      "sourcePassedCourseCount": 0,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "isAlternative": true,
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-SEG007",
+        "course-row-SEG008",
+        "course-row-CST018",
+        "course-row-CST019",
+        "course-row-CST055",
+        "course-row-CST008",
+        "course-row-CST057",
+        "course-row-CST062"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "other_professional",
+      "name": "专业其他选修课",
+      "parentId": "professional_elective",
+      "requiredCredits": 7,
+      "sourceEarnedCredits": 0,
+      "sourceMissingCredits": 7,
+      "sourceCourseCount": 14,
+      "sourcePassedCourseCount": 0,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-CST038",
+        "course-row-CST058",
+        "course-row-CST059",
+        "course-row-CST060",
+        "course-row-SEG005",
+        "course-row-SEG051",
+        "course-row-XDZ188",
+        "course-row-CST040",
+        "course-row-SEG053",
+        "course-row-SEG054",
+        "course-row-XDZ159",
+        "course-row-CST003",
+        "course-row-CST041",
+        "course-row-CYS020"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "general_elective",
+      "name": "通识选修课",
+      "parentId": "classroom",
+      "requiredCredits": 4,
+      "sourceEarnedCredits": 10,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": "AND",
+      "sourceIndicator": "node_not_passed",
+      "sourceCourseCountRequirement": 1,
+      "sourceCourseCountAttained": 7,
+      "sourceCourseCountMissing": 0,
+      "sourceCountRequirementText": "要求门次:1 到达要求:7 未达到要求:0",
+      "childIds": [
+        "five_histories",
+        "literature_history_philosophy",
+        "economics_management_law",
+        "public_art",
+        "other_general"
+      ],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "five_histories",
+      "name": "五史课",
+      "parentId": "general_elective",
+      "requiredCredits": 1,
+      "sourceEarnedCredits": 0,
+      "sourceMissingCredits": 1,
+      "sourceCourseCount": 0,
+      "sourcePassedCourseCount": 0,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "sourceCourseGroupText": "课程组:五史课",
+      "childIds": [],
+      "courseRowIds": [],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "literature_history_philosophy",
+      "name": "文学历史哲学",
+      "parentId": "general_elective",
+      "requiredCredits": 1,
+      "sourceEarnedCredits": 4,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 2,
+      "sourcePassedCourseCount": 2,
+      "childOperator": null,
+      "sourceIndicator": "credits_exceeded",
+      "sourceCourseGroupText": "课程归属:文学、历史、哲学",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-GENLHP080",
+        "course-row-GENLHP060"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "economics_management_law",
+      "name": "经济管理法律",
+      "parentId": "general_elective",
+      "requiredCredits": 1,
+      "sourceEarnedCredits": 4,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 3,
+      "sourcePassedCourseCount": 3,
+      "childOperator": null,
+      "sourceIndicator": "credits_exceeded",
+      "sourceCourseGroupText": "课程归属:经济、管理、法律",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-GENEML047",
+        "course-row-GENEML032",
+        "course-row-GENEML003"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "public_art",
+      "name": "公共艺术课",
+      "parentId": "general_elective",
+      "requiredCredits": 1,
+      "sourceEarnedCredits": 1,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 1,
+      "sourcePassedCourseCount": 1,
+      "childOperator": null,
+      "sourceIndicator": "credits_met",
+      "sourceCourseGroupText": "课程组:公共艺术课",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-GENARC032"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "other_general",
+      "name": "其他通识课",
+      "parentId": "general_elective",
+      "requiredCredits": 0,
+      "sourceEarnedCredits": 1,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 1,
+      "sourcePassedCourseCount": 1,
+      "childOperator": null,
+      "sourceIndicator": "credits_exceeded",
+      "sourceCourseGroupText": "课程组:通识选修课课组",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-GENICE001"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "personalized",
+      "name": "个性化课程",
+      "parentId": "classroom",
+      "requiredCredits": 4,
+      "sourceEarnedCredits": 18,
+      "sourceMissingCredits": 0,
+      "sourceCourseCount": 24,
+      "sourcePassedCourseCount": 14,
+      "childOperator": null,
+      "sourceIndicator": "credits_met",
+      "sourceCourseGroupText": "课程类别:专业核心课,专业选修课,微专业课",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-IPT00905",
+        "course-row-CDE003",
+        "course-row-CST032",
+        "course-row-GPH002",
+        "course-row-IPT00902",
+        "course-row-IPT00903",
+        "course-row-MAT004",
+        "course-row-SEG034",
+        "course-row-SEG029",
+        "course-row-IPT005",
+        "course-row-CST033",
+        "course-row-IPT00901",
+        "course-row-SEG026",
+        "course-row-CST007",
+        "course-row-CST014",
+        "course-row-CST016",
+        "course-row-CST002",
+        "course-row-CST013",
+        "course-row-IPT00906",
+        "course-row-CST030",
+        "course-row-MAT003",
+        "course-row-MHC001",
+        "course-row-FLG042",
+        "course-row-CST001"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "practical",
+      "name": "实践教学",
+      "parentId": "major",
+      "requiredCredits": 20.5,
+      "sourceEarnedCredits": 2,
+      "sourceMissingCredits": 18.5,
+      "sourceCourseCount": 6,
+      "sourcePassedCourseCount": 1,
+      "childOperator": null,
+      "sourceIndicator": "credits_insufficient",
+      "childIds": [],
+      "courseRowIds": [
+        "course-row-MPE002",
+        "course-row-DAE003",
+        "course-row-PRA001",
+        "course-row-FLG059",
+        "course-row-CST035",
+        "course-row-CST063"
+      ],
+      "nodeKind": "credit_requirement",
+      "showCreditValues": true
+    },
+    {
+      "id": "other_courses",
+      "name": "其他课程",
+      "parentId": null,
+      "requiredCredits": null,
+      "sourceEarnedCredits": null,
+      "sourceMissingCredits": null,
+      "sourceCourseCount": 0,
+      "sourcePassedCourseCount": 0,
+      "childOperator": null,
+      "sourceIndicator": null,
+      "childIds": [],
+      "courseRowIds": [],
+      "nodeKind": "course_collection",
+      "showCreditValues": false
+    },
+    {
+      "id": "innovation_information",
+      "name": "创新创业情况尚未数据信息",
+      "parentId": null,
+      "requiredCredits": null,
+      "sourceEarnedCredits": null,
+      "sourceMissingCredits": null,
+      "sourceCourseCount": null,
+      "sourcePassedCourseCount": null,
+      "childOperator": null,
+      "sourceIndicator": "information_missing",
+      "childIds": [],
+      "courseRowIds": [],
+      "nodeKind": "information",
+      "displayTitle": "创新创业活动认定",
+      "displayStatus": "pending",
+      "displaySummary": "活动认定待核实",
+      "displayDescription": "完成情况请在实践教学中查看；活动认定结果待核实。",
+      "includeInCreditProgress": false,
+      "includeInRequiredCreditTotal": false,
+      "relatedCourseCodes": [
+        "PRA001"
+      ],
+      "showCreditValues": false
+    }
+  ],
+  "courses": [
+    {
+      "id": "course-row-IPT013",
+      "courseCode": "IPT013",
+      "courseName": "思想道德与法治",
+      "credits": 3,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT011",
+      "courseCode": "IPT011",
+      "courseName": "中国近现代史纲要",
+      "credits": 3,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT014",
+      "courseCode": "IPT014",
+      "courseName": "习近平新时代中国特色社会主义思想概论",
+      "credits": 3,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT010",
+      "courseCode": "IPT010",
+      "courseName": "毛泽东思想和中国特色社会主义理论体系概论",
+      "credits": 3,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT012",
+      "courseCode": "IPT012",
+      "courseName": "马克思主义基本原理",
+      "credits": 3,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT009",
+      "courseCode": "IPT009",
+      "courseName": "形势与政策教育",
+      "credits": 2,
+      "requirementGroupId": "ideology",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "ideology"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "思想政治理论类课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE001",
+      "courseCode": "MPE001",
+      "courseName": "军事理论",
+      "credits": 2,
+      "requirementGroupId": "military_sports",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "military_sports"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "军事体育类课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE003",
+      "courseCode": "MPE003",
+      "courseName": "中级健美操",
+      "credits": 1,
+      "requirementGroupId": "military_sports",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "military_sports"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "军事体育类课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE004",
+      "courseCode": "MPE004",
+      "courseName": "初级跆拳道",
+      "credits": 1,
+      "requirementGroupId": "military_sports",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "military_sports"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "军事体育类课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE005",
+      "courseCode": "MPE005",
+      "courseName": "初级羽毛球",
+      "credits": 1,
+      "requirementGroupId": "military_sports",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "military_sports"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "军事体育类课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE006",
+      "courseCode": "MPE006",
+      "courseName": "中级羽毛球",
+      "credits": 1,
+      "requirementGroupId": "military_sports",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "military_sports"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "军事体育类课程"
+      ]
+    },
+    {
+      "id": "course-row-FLG002",
+      "courseCode": "FLG002",
+      "courseName": "大学英语(2)",
+      "credits": 3,
+      "requirementGroupId": "foreign_language",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "foreign_language"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "外语类课程"
+      ]
+    },
+    {
+      "id": "course-row-FLG003",
+      "courseCode": "FLG003",
+      "courseName": "大学英语(3)",
+      "credits": 3,
+      "requirementGroupId": "foreign_language",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "foreign_language"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "外语类课程"
+      ]
+    },
+    {
+      "id": "course-row-FLG004",
+      "courseCode": "FLG004",
+      "courseName": "大学英语(4)",
+      "credits": 3,
+      "requirementGroupId": "foreign_language",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "foreign_language"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "外语类课程"
+      ]
+    },
+    {
+      "id": "course-row-MHC002",
+      "courseCode": "MHC002",
+      "courseName": "大学生心理健康",
+      "credits": 2,
+      "requirementGroupId": "mental_health",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mental_health"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "心理健康教育类课程"
+      ]
+    },
+    {
+      "id": "course-row-CDE001",
+      "courseCode": "CDE001",
+      "courseName": "大学生职业发展规划",
+      "credits": 0.5,
+      "requirementGroupId": "career",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "career"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "职业发展与就业指导类课程"
+      ]
+    },
+    {
+      "id": "course-row-CDE005",
+      "courseCode": "CDE005",
+      "courseName": "创业基础实训(理)",
+      "credits": 1,
+      "requirementGroupId": "career",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "career"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "职业发展与就业指导类课程"
+      ]
+    },
+    {
+      "id": "course-row-CDE002",
+      "courseCode": "CDE002",
+      "courseName": "大学生就业与创业指导",
+      "credits": 0.5,
+      "requirementGroupId": "career",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "career"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "普通共同课",
+        "职业发展与就业指导类课程"
+      ]
+    },
+    {
+      "id": "course-row-CST029",
+      "courseCode": "CST029",
+      "courseName": "计算机大类专业导论",
+      "credits": 2,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST031",
+      "courseCode": "CST031",
+      "courseName": "高级语言程序设计",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST052",
+      "courseCode": "CST052",
+      "courseName": "高级语言程序设计实验",
+      "credits": 1.5,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-MAT018",
+      "courseCode": "MAT018",
+      "courseName": "高等数学Ⅱ(上)",
+      "credits": 5,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST037",
+      "courseCode": "CST037",
+      "courseName": "Linux系统与编程实践",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST047",
+      "courseCode": "CST047",
+      "courseName": "离散数学及其应用",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST050",
+      "courseCode": "CST050",
+      "courseName": "数据结构",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST051",
+      "courseCode": "CST051",
+      "courseName": "数据结构实验",
+      "credits": 1.5,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-GPH001",
+      "courseCode": "GPH001",
+      "courseName": "大学物理(上)",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-GPH003",
+      "courseCode": "GPH003",
+      "courseName": "大学物理实验",
+      "credits": 1,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-MAT010",
+      "courseCode": "MAT010",
+      "courseName": "线性代数Ⅱ",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-MAT019",
+      "courseCode": "MAT019",
+      "courseName": "高等数学Ⅱ(下)",
+      "credits": 5,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST012",
+      "courseCode": "CST012",
+      "courseName": "数据库原理",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST022",
+      "courseCode": "CST022",
+      "courseName": "课程设计(数据库应用)",
+      "credits": 1,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-MAT012",
+      "courseCode": "MAT012",
+      "courseName": "概率论与数理统计Ⅱ",
+      "credits": 3,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-SEG009",
+      "courseCode": "SEG009",
+      "courseName": "Python与数据科学",
+      "credits": 2,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-SEG010",
+      "courseCode": "SEG010",
+      "courseName": "Python与数据科学实验",
+      "credits": 1,
+      "requirementGroupId": "disciplinary",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "disciplinary"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "学科共同课"
+      ]
+    },
+    {
+      "id": "course-row-CST010",
+      "courseCode": "CST010",
+      "courseName": "数字逻辑实验",
+      "credits": 1,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST011",
+      "courseCode": "CST011",
+      "courseName": "数字逻辑",
+      "credits": 2,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST023",
+      "courseCode": "CST023",
+      "courseName": "计算机组成原理实验",
+      "credits": 1,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST024",
+      "courseCode": "CST024",
+      "courseName": "计算机组成原理",
+      "credits": 3,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST025",
+      "courseCode": "CST025",
+      "courseName": "计算机网络与通信实验",
+      "credits": 1,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST026",
+      "courseCode": "CST026",
+      "courseName": "计算机网络与通信",
+      "credits": 3,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST053",
+      "courseCode": "CST053",
+      "courseName": "操作系统",
+      "credits": 4,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST034",
+      "courseCode": "CST034",
+      "courseName": "编译原理",
+      "credits": 3,
+      "requirementGroupId": "professional_core",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "professional_core"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业核心课"
+      ]
+    },
+    {
+      "id": "course-row-CST039",
+      "courseCode": "CST039",
+      "courseName": "算法分析与设计",
+      "credits": 3,
+      "requirementGroupId": "restricted_elective",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "restricted_elective"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "限定选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST017",
+      "courseCode": "CST017",
+      "courseName": "人工智能",
+      "credits": 3,
+      "requirementGroupId": "restricted_elective",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "restricted_elective"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "限定选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST056",
+      "courseCode": "CST056",
+      "courseName": "软件工程与项目实践",
+      "credits": 3,
+      "requirementGroupId": "restricted_elective",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "restricted_elective"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "限定选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST020",
+      "courseCode": "CST020",
+      "courseName": "面向对象程序设计(C++)实验",
+      "credits": 1,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST021",
+      "courseCode": "CST021",
+      "courseName": "面向对象程序设计(C++)",
+      "credits": 3,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST009",
+      "courseCode": "CST009",
+      "courseName": "数字图像处理",
+      "credits": 3,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST054",
+      "courseCode": "CST054",
+      "courseName": "桌面应用软件开发",
+      "credits": 2,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST027",
+      "courseCode": "CST027",
+      "courseName": "计算机图形学与游戏开发实验",
+      "credits": 1,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST028",
+      "courseCode": "CST028",
+      "courseName": "计算机图形学与游戏开发",
+      "credits": 3,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-CST061",
+      "courseCode": "CST061",
+      "courseName": "视觉计算方向专业实践",
+      "credits": 1.5,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-SEG052",
+      "courseCode": "SEG052",
+      "courseName": "金融智能理论与实践",
+      "credits": 3,
+      "requirementGroupId": "vision_business",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "vision_business"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "视觉计算与智慧商务"
+      ]
+    },
+    {
+      "id": "course-row-SEG007",
+      "courseCode": "SEG007",
+      "courseName": "面向对象程序设计(Java)",
+      "credits": 3,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-SEG008",
+      "courseCode": "SEG008",
+      "courseName": "面向对象程序设计(Java)实验",
+      "credits": 1,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST018",
+      "courseCode": "CST018",
+      "courseName": "嵌入式系统开发技术实验",
+      "credits": 1,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST019",
+      "courseCode": "CST019",
+      "courseName": "嵌入式系统开发技术",
+      "credits": 3,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST055",
+      "courseCode": "CST055",
+      "courseName": "移动终端软件开发",
+      "credits": 2,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST008",
+      "courseCode": "CST008",
+      "courseName": "物联网应用技术",
+      "credits": 3,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST057",
+      "courseCode": "CST057",
+      "courseName": "智能机器人开发实践",
+      "credits": 3,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST062",
+      "courseCode": "CST062",
+      "courseName": "移动计算方向专业实践",
+      "credits": 1.5,
+      "requirementGroupId": "mobile_interconnection",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "mobile_interconnection"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "方向选修课",
+        "移动计算与智慧互联"
+      ]
+    },
+    {
+      "id": "course-row-CST038",
+      "courseCode": "CST038",
+      "courseName": "数学建模与MATLAB",
+      "credits": 2,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST058",
+      "courseCode": "CST058",
+      "courseName": "微服务开发与实践",
+      "credits": 2,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST059",
+      "courseCode": "CST059",
+      "courseName": "计算机系统结构(英)",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST060",
+      "courseCode": "CST060",
+      "courseName": "Web 开发技术",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-SEG005",
+      "courseCode": "SEG005",
+      "courseName": "软件项目管理",
+      "credits": 2,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-SEG051",
+      "courseCode": "SEG051",
+      "courseName": "机器学习基础",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-XDZ188",
+      "courseCode": "XDZ188",
+      "courseName": "自然语言处理与金融",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST040",
+      "courseCode": "CST040",
+      "courseName": "数据可视化",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-SEG053",
+      "courseCode": "SEG053",
+      "courseName": "深度学习原理与实践",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-SEG054",
+      "courseCode": "SEG054",
+      "courseName": "分布式计算",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-XDZ159",
+      "courseCode": "XDZ159",
+      "courseName": "无人机目标检测与分析",
+      "credits": 1,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST003",
+      "courseCode": "CST003",
+      "courseName": "专业外语与文献阅读",
+      "credits": 1,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CST041",
+      "courseCode": "CST041",
+      "courseName": "云计算(英)",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-CYS020",
+      "courseCode": "CYS020",
+      "courseName": "计算机安全",
+      "credits": 3,
+      "requirementGroupId": "other_professional",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_professional"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "专业选修课",
+        "专业其他选修课"
+      ]
+    },
+    {
+      "id": "course-row-GENLHP080",
+      "courseCode": "GENLHP080",
+      "courseName": "从小说看世界",
+      "credits": 2,
+      "requirementGroupId": "literature_history_philosophy",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "literature_history_philosophy"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "文学历史哲学"
+      ]
+    },
+    {
+      "id": "course-row-GENLHP060",
+      "courseCode": "GENLHP060",
+      "courseName": "认识你自己：哲学关照下的心灵成长",
+      "credits": 2,
+      "requirementGroupId": "literature_history_philosophy",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "literature_history_philosophy"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "文学历史哲学"
+      ]
+    },
+    {
+      "id": "course-row-GENEML047",
+      "courseCode": "GENEML047",
+      "courseName": "评价学概论",
+      "credits": 2,
+      "requirementGroupId": "economics_management_law",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "economics_management_law"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "经济管理法律"
+      ]
+    },
+    {
+      "id": "course-row-GENEML032",
+      "courseCode": "GENEML032",
+      "courseName": "实用策划学",
+      "credits": 1,
+      "requirementGroupId": "economics_management_law",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "economics_management_law"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "经济管理法律"
+      ]
+    },
+    {
+      "id": "course-row-GENEML003",
+      "courseCode": "GENEML003",
+      "courseName": "组织行为与管理心理",
+      "credits": 1,
+      "requirementGroupId": "economics_management_law",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "economics_management_law"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "经济管理法律"
+      ]
+    },
+    {
+      "id": "course-row-GENARC032",
+      "courseCode": "GENARC032",
+      "courseName": "连环画创作与欣赏[公共艺术课][艺术限定选修课][艺术、宗教、文化]",
+      "credits": 1,
+      "requirementGroupId": "public_art",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "public_art"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "公共艺术课"
+      ]
+    },
+    {
+      "id": "course-row-GENICE001",
+      "courseCode": "GENICE001",
+      "courseName": "互联网思维",
+      "credits": 1,
+      "requirementGroupId": "other_general",
+      "sourceCourseCategory": "通识选修课",
+      "courseNature": "公选",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "other_general"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "通识选修课",
+        "其他通识课"
+      ]
+    },
+    {
+      "id": "course-row-IPT00905",
+      "courseCode": "IPT00905",
+      "courseName": "形势与政策(5)",
+      "credits": 0,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CDE003",
+      "courseCode": "CDE003",
+      "courseName": "创业基础实训",
+      "credits": 0.5,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST032",
+      "courseCode": "CST032",
+      "courseName": "操作系统实验",
+      "credits": 1,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-GPH002",
+      "courseCode": "GPH002",
+      "courseName": "大学物理(下)",
+      "credits": 3,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT00902",
+      "courseCode": "IPT00902",
+      "courseName": "形势与政策(2)",
+      "credits": 0,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT00903",
+      "courseCode": "IPT00903",
+      "courseName": "形势与政策(3)",
+      "credits": 0,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-MAT004",
+      "courseCode": "MAT004",
+      "courseName": "高等数学Ⅱ(下)",
+      "credits": 4,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-SEG034",
+      "courseCode": "SEG034",
+      "courseName": "软件工程",
+      "credits": 3,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-SEG029",
+      "courseCode": "SEG029",
+      "courseName": "Web应用开发技术",
+      "credits": 3,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "专业选修课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT005",
+      "courseCode": "IPT005",
+      "courseName": "思想政治理论课实践教学",
+      "credits": 2,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST033",
+      "courseCode": "CST033",
+      "courseName": "操作系统(英)",
+      "credits": 3,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT00901",
+      "courseCode": "IPT00901",
+      "courseName": "形势与政策(1)",
+      "credits": 0,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-SEG026",
+      "courseCode": "SEG026",
+      "courseName": "大数据与知识工程",
+      "credits": 3,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "专业核心课",
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST007",
+      "courseCode": "CST007",
+      "courseName": "系统设计与开发实践",
+      "credits": 2,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST014",
+      "courseCode": "CST014",
+      "courseName": "数据结构",
+      "credits": 4,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST016",
+      "courseCode": "CST016",
+      "courseName": "认知实习",
+      "credits": 1,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST002",
+      "courseCode": "CST002",
+      "courseName": "桌面应用软件开发",
+      "credits": 2,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST013",
+      "courseCode": "CST013",
+      "courseName": "数据结构实验",
+      "credits": 1,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-IPT00906",
+      "courseCode": "IPT00906",
+      "courseName": "形势与政策(6)",
+      "credits": 0,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST030",
+      "courseCode": "CST030",
+      "courseName": "高级语言程序设计实验",
+      "credits": 2,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-MAT003",
+      "courseCode": "MAT003",
+      "courseName": "高等数学Ⅱ(上)",
+      "credits": 6,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "学科共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-MHC001",
+      "courseCode": "MHC001",
+      "courseName": "大学生心理健康教育",
+      "credits": 1,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "普通共同课",
+      "courseNature": "必修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-FLG042",
+      "courseCode": "FLG042",
+      "courseName": "大学外语实践",
+      "credits": 0.5,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-CST001",
+      "courseCode": "CST001",
+      "courseName": "桌面应用软件开发实验",
+      "credits": 1,
+      "requirementGroupId": "personalized",
+      "sourceCourseCategory": null,
+      "courseNature": "选修",
+      "suggestedAcademicYear": null,
+      "suggestedSemester": null,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "personalized"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "课堂教学",
+        "个性化课程"
+      ]
+    },
+    {
+      "id": "course-row-MPE002",
+      "courseCode": "MPE002",
+      "courseName": "军事技能",
+      "credits": 2,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2023-2024",
+      "suggestedSemester": 2,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    },
+    {
+      "id": "course-row-DAE003",
+      "courseCode": "DAE003",
+      "courseName": "艺术实践",
+      "credits": 1,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2024-2025",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    },
+    {
+      "id": "course-row-PRA001",
+      "courseCode": "PRA001",
+      "courseName": "创新与创业",
+      "credits": 1,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 1,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    },
+    {
+      "id": "course-row-FLG059",
+      "courseCode": "FLG059",
+      "courseName": "跨文化实践",
+      "credits": 0.5,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2025-2026",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    },
+    {
+      "id": "course-row-CST035",
+      "courseCode": "CST035",
+      "courseName": "毕业实习",
+      "credits": 4,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 1,
+      "recordKind": "course_summary",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    },
+    {
+      "id": "course-row-CST063",
+      "courseCode": "CST063",
+      "courseName": "毕业设计",
+      "credits": 12,
+      "requirementGroupId": "practical",
+      "sourceCourseCategory": "实践教学",
+      "courseNature": "必修",
+      "suggestedAcademicYear": "2026-2027",
+      "suggestedSemester": 2,
+      "recordKind": "catalog_only",
+      "sourceRef": {
+        "kind": "uploaded_image",
+        "sectionId": "practical"
+      },
+      "sourceScope": "plan_courses",
+      "extractionStatus": "transcribed",
+      "requirementGroupPath": [
+        "主修",
+        "实践教学"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+:root {
+  --app-bg: #f5f7fb;
+  --app-surface: #ffffff;
+  --app-text: #1f2937;
+  --app-text-secondary: #64748b;
+  --app-border: #e5e7eb;
+  --app-primary: #2563eb;
+  --app-success: #15803d;
+  --app-success-bg: #f0fdf4;
+  --app-warning: #c2410c;
+  --app-warning-bg: #fff7ed;
+  --app-pending: #4338ca;
+  --app-pending-bg: #eef2ff;
+  --app-danger: #dc2626;
+  --app-sider: 224px;
+  --app-header: 64px;
+  --el-color-primary: #2563eb;
+  --el-border-radius-base: 8px;
+  --el-text-color-primary: #1f2937;
+  --el-text-color-regular: #1f2937;
+  --el-text-color-secondary: #64748b;
+  --el-border-color: #e5e7eb;
+  --el-bg-color: #ffffff;
+  --el-fill-color-blank: #ffffff;
+}

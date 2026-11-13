@@ -1,0 +1,1201 @@
+#curriculum-plan-hierarchy {
+  --cp-bg: light-dark(#f3f5f9, #101722);
+  --cp-panel: light-dark(#fff, #18222f);
+  --cp-text: light-dark(#213149, #e6edf7);
+  --cp-muted: light-dark(#68778c, #a8b5c8);
+  --cp-line: light-dark(#e4e9f0, #2d3b4d);
+  --cp-tree-line: light-dark(#d4deeb, #42536b);
+  --cp-blue: light-dark(#245fda, #8ab3ff);
+  --cp-onblue: light-dark(#fff, #142239);
+  --cp-soft: light-dark(#edf3ff, #223653);
+  --cp-amber: light-dark(#9c601b, #edc08a);
+  --cp-amber-soft: light-dark(#fff6e9, #3d3020);
+  --cp-green: light-dark(#28764e, #8cd4aa);
+  --cp-green-soft: light-dark(#edf7f1, #1c382b);
+  --cp-red: light-dark(#ad4b46, #f0a29c);
+  --cp-red-soft: light-dark(#fff0ee, #432825);
+  display: block;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+  min-width: 0;
+  color: var(--cp-text);
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+#curriculum-plan-hierarchy * {
+  box-sizing: border-box;
+}
+
+#curriculum-plan-hierarchy h1,
+#curriculum-plan-hierarchy h2,
+#curriculum-plan-hierarchy h3,
+#curriculum-plan-hierarchy p {
+  margin: 0;
+}
+
+#curriculum-plan-hierarchy button,
+#curriculum-plan-hierarchy input {
+  font: inherit;
+}
+
+#curriculum-plan-hierarchy button {
+  color: inherit;
+}
+
+#curriculum-plan-hierarchy [hidden] {
+  display: none !important;
+}
+
+#curriculum-plan-hierarchy .cursor-interaction {
+  cursor: pointer;
+}
+
+#curriculum-plan-hierarchy .cp-main {
+  padding: 25px 26px 18px;
+}
+
+#curriculum-plan-hierarchy .cp-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: nowrap;
+  margin-bottom: 22px;
+}
+
+#curriculum-plan-hierarchy h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#curriculum-plan-hierarchy .cp-subtitle {
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--cp-muted);
+  margin-top: 7px;
+}
+
+#curriculum-plan-hierarchy .cp-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#curriculum-plan-hierarchy .cp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--cp-line);
+  background: var(--cp-panel);
+  color: var(--cp-text);
+  padding: 7px 11px;
+  font-size: 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+#curriculum-plan-hierarchy .cp-heading .cp-button {
+  min-width: 112px;
+  padding: 9px 13px;
+  font-size: 14px;
+  line-height: 21px;
+}
+
+#curriculum-plan-hierarchy .cp-primary {
+  background: var(--cp-blue);
+  border-color: var(--cp-blue);
+  color: var(--cp-onblue);
+}
+
+#curriculum-plan-hierarchy .cp-link {
+  border: 0;
+  background: transparent;
+  padding: 3px 0;
+  color: var(--cp-blue);
+  font-size: 12px;
+  text-align: left;
+}
+
+#curriculum-plan-hierarchy .cp-planbar {
+  background: var(--cp-panel);
+  border: 1px solid var(--cp-line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+#curriculum-plan-hierarchy .cp-plan-name {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-plan-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px 14px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-top: 6px;
+}
+
+#curriculum-plan-hierarchy .cp-plan-meta .cp-link {
+  font-size: 11px;
+  padding: 0;
+}
+
+#curriculum-plan-hierarchy .cp-plan-total {
+  text-align: right;
+  white-space: nowrap;
+}
+
+#curriculum-plan-hierarchy .cp-plan-total strong {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+#curriculum-plan-hierarchy .cp-plan-total span {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-left: 5px;
+}
+
+#curriculum-plan-hierarchy .cp-plan-total p {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-bottom: 2px;
+}
+
+#curriculum-plan-hierarchy .cp-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 17px;
+  align-items: start;
+}
+
+#curriculum-plan-hierarchy .cp-tree-card,
+#curriculum-plan-hierarchy .cp-detail {
+  background: var(--cp-panel);
+  border: 1px solid var(--cp-line);
+  border-radius: 8px;
+  min-width: 0;
+}
+
+#curriculum-plan-hierarchy .cp-tree-head {
+  padding: 15px 14px 11px;
+  border-bottom: 1px solid var(--cp-line);
+}
+
+#curriculum-plan-hierarchy .cp-tree-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#curriculum-plan-hierarchy .cp-tree-heading h2 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-tree-heading .cp-link {
+  font-size: 11px;
+}
+
+#curriculum-plan-hierarchy .cp-tree-head p {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-top: 5px;
+}
+
+#curriculum-plan-hierarchy .cp-tree-content {
+  padding: 9px 10px 12px;
+}
+
+#curriculum-plan-hierarchy .cp-tree-list,
+#curriculum-plan-hierarchy .cp-tree-list ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+#curriculum-plan-hierarchy .cp-tree-list li {
+  position: relative;
+  margin: 2px 0;
+}
+
+#curriculum-plan-hierarchy .cp-tree-list .cp-children {
+  padding-left: 9px;
+  margin-left: 9px;
+  display: flow-root;
+}
+
+#curriculum-plan-hierarchy .cp-children > li::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 1px;
+  top: 17px;
+  left: -9px;
+  background: var(--cp-tree-line);
+}
+
+#curriculum-plan-hierarchy .cp-children > li::after {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--cp-tree-line);
+  pointer-events: none;
+}
+
+#curriculum-plan-hierarchy .cp-children > li:last-child::after {
+  bottom: auto;
+  height: 20px;
+}
+
+#curriculum-plan-hierarchy .cp-node {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-radius: 5px;
+  position: relative;
+  min-height: 33px;
+}
+
+#curriculum-plan-hierarchy .cp-node:hover {
+  background: var(--cp-bg);
+}
+
+#curriculum-plan-hierarchy .cp-node.is-ancestor .cp-node-select {
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-node.is-selected {
+  background: var(--cp-soft);
+}
+
+#curriculum-plan-hierarchy .cp-node.is-selected::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 5px;
+  bottom: 5px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--cp-blue);
+}
+
+#curriculum-plan-hierarchy .cp-node.is-selected .cp-node-select {
+  color: var(--cp-blue);
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-toggle,
+#curriculum-plan-hierarchy .cp-leaf-space {
+  width: 21px;
+  min-width: 21px;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#curriculum-plan-hierarchy .cp-toggle {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-toggle svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 220ms ease;
+}
+
+#curriculum-plan-hierarchy .cp-toggle[aria-expanded="true"] svg {
+  transform: rotate(90deg);
+}
+
+#curriculum-plan-hierarchy .cp-node-select {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  flex: 1;
+  padding: 8px 6px 8px 1px;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  color: var(--cp-text);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+#curriculum-plan-hierarchy .cp-node-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+#curriculum-plan-hierarchy .cp-node-credit {
+  font-size: 11px;
+  color: var(--cp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#curriculum-plan-hierarchy .cp-node.is-selected .cp-node-credit {
+  color: var(--cp-blue);
+}
+
+#curriculum-plan-hierarchy .cp-tree-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 3px;
+  border-radius: 3px;
+  background: var(--cp-bg);
+  color: var(--cp-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+#curriculum-plan-hierarchy .cp-node.is-selected .cp-tree-tag {
+  background: var(--cp-panel);
+}
+
+#curriculum-plan-hierarchy .cp-tree-extra {
+  border-top: 1px solid var(--cp-line);
+  padding-top: 8px;
+  margin-top: 10px !important;
+}
+
+#curriculum-plan-hierarchy .cp-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease;
+}
+
+#curriculum-plan-hierarchy .cp-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+#curriculum-plan-hierarchy .cp-collapse-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+#curriculum-plan-hierarchy .cp-mobile-tree {
+  display: none;
+}
+
+#curriculum-plan-hierarchy .cp-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 5px 7px;
+  flex-wrap: wrap;
+  padding: 16px 18px 0;
+  font-size: 11px;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-breadcrumb button {
+  font-size: 11px;
+  color: var(--cp-muted);
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+#curriculum-plan-hierarchy .cp-category-top {
+  padding: 10px 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#curriculum-plan-hierarchy .cp-category-top h2 {
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+#curriculum-plan-hierarchy .cp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: var(--cp-amber);
+  background: var(--cp-amber-soft);
+  padding: 3px 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+#curriculum-plan-hierarchy .cp-badge::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+#curriculum-plan-hierarchy .cp-met {
+  color: var(--cp-green);
+  background: var(--cp-green-soft);
+}
+
+#curriculum-plan-hierarchy .cp-neutral {
+  color: var(--cp-muted);
+  background: var(--cp-bg);
+}
+
+#curriculum-plan-hierarchy .cp-rule {
+  padding: 15px 18px 18px;
+}
+
+#curriculum-plan-hierarchy .cp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+
+#curriculum-plan-hierarchy .cp-stat {
+  padding: 0 13px;
+  border-left: 1px solid var(--cp-line);
+}
+
+#curriculum-plan-hierarchy .cp-stat:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+#curriculum-plan-hierarchy .cp-stat p {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-bottom: 3px;
+}
+
+#curriculum-plan-hierarchy .cp-stat strong {
+  font-size: 25px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+#curriculum-plan-hierarchy .cp-stat span {
+  font-size: 11px;
+  margin-left: 4px;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-stat.cp-gap strong {
+  color: var(--cp-amber);
+}
+
+#curriculum-plan-hierarchy .cp-rule-track {
+  height: 5px;
+  border-radius: 5px;
+  background: var(--cp-bg);
+  overflow: hidden;
+}
+
+#curriculum-plan-hierarchy .cp-rule-fill {
+  height: 100%;
+  border-radius: 5px;
+  background: var(--cp-blue);
+}
+
+#curriculum-plan-hierarchy .cp-rule-bottom {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+#curriculum-plan-hierarchy .cp-rule-description {
+  font-size: 12px;
+  color: var(--cp-muted);
+  min-width: 0;
+}
+
+#curriculum-plan-hierarchy .cp-rule-bottom .cp-link {
+  font-size: 11px;
+  padding: 0;
+  white-space: nowrap;
+  flex: none;
+}
+
+#curriculum-plan-hierarchy .cp-child-section {
+  border-top: 1px solid var(--cp-line);
+  padding: 15px 18px 16px;
+}
+
+#curriculum-plan-hierarchy .cp-section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#curriculum-plan-hierarchy .cp-section-title h3 {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-caption {
+  font-size: 11px;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-child-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 0;
+  border: 0;
+  border-top: 1px solid var(--cp-line);
+  background: transparent;
+  text-align: left;
+  color: var(--cp-text);
+  font-size: 12px;
+  align-items: center;
+}
+
+#curriculum-plan-hierarchy .cp-child-row:first-child {
+  border-top: 0;
+}
+
+#curriculum-plan-hierarchy .cp-child-row:hover {
+  color: var(--cp-blue);
+}
+
+#curriculum-plan-hierarchy .cp-child-values {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  font-size: 11px;
+  color: var(--cp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#curriculum-plan-hierarchy .cp-child-values em {
+  font-style: normal;
+  color: var(--cp-amber);
+}
+
+#curriculum-plan-hierarchy .cp-child-values .cp-ok {
+  color: var(--cp-green);
+}
+
+#curriculum-plan-hierarchy .cp-course-section {
+  border-top: 1px solid var(--cp-line);
+}
+
+#curriculum-plan-hierarchy .cp-course-heading {
+  padding: 16px 18px 11px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#curriculum-plan-hierarchy .cp-course-heading h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-search {
+  border: 1px solid var(--cp-line);
+  border-radius: 5px;
+  background: var(--cp-panel);
+  color: var(--cp-text);
+  width: 174px;
+  max-width: 100%;
+  padding: 6px 9px;
+  font-size: 12px;
+  min-width: 0;
+}
+
+#curriculum-plan-hierarchy .cp-search::placeholder {
+  color: var(--cp-muted);
+  opacity: 1;
+}
+
+#curriculum-plan-hierarchy .cp-course-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px 11px;
+}
+
+#curriculum-plan-hierarchy .cp-filter-group {
+  display: flex;
+  gap: 5px;
+}
+
+#curriculum-plan-hierarchy .cp-filter {
+  border: 0;
+  background: transparent;
+  color: var(--cp-muted);
+  padding: 5px 8px;
+  font-size: 11px;
+  border-radius: 4px;
+}
+
+#curriculum-plan-hierarchy .cp-filter[aria-pressed="true"] {
+  color: var(--cp-blue);
+  background: var(--cp-soft);
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  text-align: left;
+}
+
+#curriculum-plan-hierarchy .cp-table col:nth-child(1) { width: 46%; }
+#curriculum-plan-hierarchy .cp-table col:nth-child(2) { width: 11%; }
+#curriculum-plan-hierarchy .cp-table col:nth-child(3) { width: 25%; }
+#curriculum-plan-hierarchy .cp-table col:nth-child(4) { width: 18%; }
+
+#curriculum-plan-hierarchy .cp-table th {
+  padding: 9px 6px;
+  background: var(--cp-bg);
+  color: var(--cp-muted);
+  font-size: 11px;
+  font-weight: 400;
+  border-top: 1px solid var(--cp-line);
+}
+
+#curriculum-plan-hierarchy .cp-table td {
+  padding: 10px 6px;
+  border-top: 1px solid var(--cp-line);
+  font-size: 12px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+#curriculum-plan-hierarchy .cp-table th:first-child,
+#curriculum-plan-hierarchy .cp-table td:first-child {
+  padding-left: 18px;
+}
+
+#curriculum-plan-hierarchy .cp-table th:last-child,
+#curriculum-plan-hierarchy .cp-table td:last-child {
+  padding-right: 18px;
+  text-align: right;
+}
+
+#curriculum-plan-hierarchy .cp-status-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+#curriculum-plan-hierarchy .cp-sort {
+  width: 16px;
+  height: 16px;
+  min-height: 16px;
+  padding: 0;
+  border: 1px solid var(--cp-line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--cp-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+#curriculum-plan-hierarchy .cp-sort svg {
+  width: 11px;
+  height: 11px;
+}
+
+#curriculum-plan-hierarchy .cp-sort[data-sort="passed"] {
+  background: var(--cp-green);
+  border-color: transparent;
+  color: #fff;
+}
+
+#curriculum-plan-hierarchy .cp-sort[data-sort="failed"] {
+  background: var(--cp-red);
+  border-color: transparent;
+  color: #fff;
+}
+
+#curriculum-plan-hierarchy .cp-sort[data-sort="not_taken"] {
+  background: #8b95a3;
+  border-color: transparent;
+  color: #fff;
+}
+
+#curriculum-plan-hierarchy .cp-course-link {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--cp-text);
+  text-align: left;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+#curriculum-plan-hierarchy .cp-course-link:hover {
+  color: var(--cp-blue);
+}
+
+#curriculum-plan-hierarchy .cp-code {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-top: 3px;
+}
+
+#curriculum-plan-hierarchy .cp-term {
+  font-size: 11px;
+  color: var(--cp-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+#curriculum-plan-hierarchy .cp-term small {
+  display: block;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+#curriculum-plan-hierarchy .cp-course-status {
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-status-passed { color: var(--cp-green); }
+#curriculum-plan-hierarchy .cp-status-failed { color: var(--cp-red); }
+#curriculum-plan-hierarchy .cp-status-studying { color: var(--cp-blue); }
+
+#curriculum-plan-hierarchy .cp-pages {
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  border-top: 1px solid var(--cp-line);
+  color: var(--cp-muted);
+  font-size: 11px;
+}
+
+#curriculum-plan-hierarchy .cp-page-buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#curriculum-plan-hierarchy .cp-page-buttons button {
+  border: 1px solid var(--cp-line);
+  border-radius: 4px;
+  padding: 4px 7px;
+  font-size: 11px;
+  background: var(--cp-panel);
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-page-buttons button:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+#curriculum-plan-hierarchy .cp-empty {
+  padding: 26px 18px !important;
+  text-align: left !important;
+  color: var(--cp-muted);
+  font-size: 12px !important;
+  line-height: 1.7;
+}
+
+#curriculum-plan-hierarchy .cp-pool-note {
+  font-size: 11px;
+  color: var(--cp-muted);
+  padding: 0 18px 12px;
+}
+
+#curriculum-plan-hierarchy .cp-footer {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-top: 13px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog {
+  width: min(560px, calc(100% - 28px));
+  padding: 0;
+  border: 1px solid var(--cp-line);
+  border-radius: 10px;
+  background: var(--cp-panel);
+  color: var(--cp-text);
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+#curriculum-plan-hierarchy .cp-dialog::backdrop {
+  background: light-dark(rgb(20 33 55 / .3), rgb(0 0 0 / .6));
+}
+
+#curriculum-plan-hierarchy .cp-dialog[open] {
+  animation: cp-dialog-in 160ms ease-out;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-head {
+  padding: 17px 20px;
+  border-bottom: 1px solid var(--cp-line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog h2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-close {
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  font-size: 12px;
+  color: var(--cp-muted);
+}
+
+#curriculum-plan-hierarchy .cp-dialog-body {
+  padding: 18px 20px 21px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-body p {
+  font-size: 13px;
+  color: var(--cp-muted);
+  margin-bottom: 12px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-body ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 13px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-body li {
+  padding: 5px 0;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  margin: 0;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-grid dt {
+  font-size: 11px;
+  color: var(--cp-muted);
+  margin-bottom: 4px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-grid dd {
+  font-size: 13px;
+  margin: 0;
+}
+
+#curriculum-plan-hierarchy .cp-mapping {
+  margin-top: 17px;
+}
+
+#curriculum-plan-hierarchy .cp-dialog-footer {
+  padding: 13px 20px;
+  border-top: 1px solid var(--cp-line);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+#curriculum-plan-hierarchy .cp-mobile-credit {
+  display: none;
+}
+
+@keyframes cp-dialog-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+  #curriculum-plan-hierarchy .cp-layout {
+    grid-template-columns: 214px minmax(0, 1fr);
+    gap: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  #curriculum-plan-hierarchy .cp-layout {
+    grid-template-columns: 214px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 760px) {
+  #curriculum-plan-hierarchy .cp-main {
+    padding: 22px 20px;
+  }
+
+  #curriculum-plan-hierarchy .cp-heading {
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 650px) {
+  #curriculum-plan-hierarchy .cp-planbar {
+    padding: 13px 14px;
+    align-items: flex-start;
+  }
+
+  #curriculum-plan-hierarchy .cp-plan-name {
+    font-size: 13px;
+  }
+
+  #curriculum-plan-hierarchy .cp-plan-total strong {
+    font-size: 22px;
+  }
+
+  #curriculum-plan-hierarchy .cp-layout {
+    display: block;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-card {
+    margin-bottom: 13px;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-head {
+    border-bottom: 0;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-head p,
+  #curriculum-plan-hierarchy #cp-expand-all {
+    display: none;
+  }
+
+  #curriculum-plan-hierarchy .cp-mobile-tree {
+    display: inline-flex;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-content {
+    display: none;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-card[data-mobile-open="true"] .cp-tree-content {
+    display: block;
+  }
+
+  #curriculum-plan-hierarchy .cp-tree-card[data-mobile-open="true"] .cp-tree-head {
+    border-bottom: 1px solid var(--cp-line);
+  }
+
+  #curriculum-plan-hierarchy .cp-category-top h2 {
+    font-size: 19px;
+  }
+
+  #curriculum-plan-hierarchy .cp-stat {
+    padding: 0 10px;
+  }
+
+  #curriculum-plan-hierarchy .cp-stat strong {
+    font-size: 23px;
+  }
+
+  #curriculum-plan-hierarchy .cp-rule-bottom {
+    flex-wrap: wrap;
+  }
+
+  #curriculum-plan-hierarchy .cp-table colgroup {
+    display: none;
+  }
+
+  #curriculum-plan-hierarchy .cp-table thead {
+    display: block;
+  }
+
+  #curriculum-plan-hierarchy .cp-table thead tr {
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 18px 0;
+    border-top: 0;
+  }
+
+  #curriculum-plan-hierarchy .cp-table thead th {
+    display: none;
+    border: 0;
+    background: transparent;
+    padding: 0;
+  }
+
+  #curriculum-plan-hierarchy .cp-table thead th:last-child {
+    display: flex;
+    padding-right: 0;
+  }
+
+  #curriculum-plan-hierarchy .cp-table,
+  #curriculum-plan-hierarchy .cp-table tbody {
+    display: block;
+  }
+
+  #curriculum-plan-hierarchy .cp-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    padding: 12px 18px;
+    border-top: 1px solid var(--cp-line);
+  }
+
+  #curriculum-plan-hierarchy .cp-table td {
+    display: block;
+    border: 0;
+    padding: 0 !important;
+  }
+
+  #curriculum-plan-hierarchy .cp-table td.cp-credit-cell {
+    display: none;
+  }
+
+  #curriculum-plan-hierarchy .cp-table td.cp-course-cell {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #curriculum-plan-hierarchy .cp-table td.cp-status-cell {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  #curriculum-plan-hierarchy .cp-table td.cp-term-cell {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    text-align: left !important;
+  }
+
+  #curriculum-plan-hierarchy .cp-term small {
+    display: inline;
+    margin-left: 5px;
+  }
+
+  #curriculum-plan-hierarchy .cp-term::before {
+    content: "建议学期 ";
+    font-size: 11px;
+  }
+
+  #curriculum-plan-hierarchy .cp-mobile-credit {
+    display: inline;
+  }
+
+  #curriculum-plan-hierarchy .cp-table .cp-empty {
+    grid-column: 1 / -1;
+    padding: 13px 0 !important;
+  }
+
+  #curriculum-plan-hierarchy .cp-search {
+    font-size: 16px;
+    width: 100%;
+  }
+
+  #curriculum-plan-hierarchy .cp-course-heading {
+    align-items: flex-start;
+  }
+
+  #curriculum-plan-hierarchy .cp-child-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  #curriculum-plan-hierarchy .cp-child-values {
+    justify-content: flex-start;
+  }
+
+  #curriculum-plan-hierarchy .cp-course-controls {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 600px) {
+  #curriculum-plan-hierarchy .cp-main {
+    padding: 20px 15px;
+  }
+
+  #curriculum-plan-hierarchy .cp-heading {
+    display: block;
+  }
+
+  #curriculum-plan-hierarchy .cp-heading > .cp-actions {
+    margin-top: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #curriculum-plan-hierarchy .cp-collapse,
+  #curriculum-plan-hierarchy .cp-toggle svg {
+    transition: none;
+  }
+
+  #curriculum-plan-hierarchy .cp-dialog[open] {
+    animation: none;
+  }
+}
+
+@media (pointer: coarse) {
+  #curriculum-plan-hierarchy button,
+  #curriculum-plan-hierarchy input {
+    min-height: 44px;
+  }
+
+  #curriculum-plan-hierarchy .cp-heading .cp-button {
+    min-height: unset;
+  }
+
+  #curriculum-plan-hierarchy .cp-sort {
+    min-height: 16px;
+  }
+
+  #curriculum-plan-hierarchy .cp-toggle,
+  #curriculum-plan-hierarchy .cp-leaf-space {
+    width: 30px;
+    min-width: 30px;
+  }
+}

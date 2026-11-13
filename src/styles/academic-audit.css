@@ -1,0 +1,246 @@
+#academic-audit-live {
+  --au-bg: light-dark(#f3f5f9, #101722);
+  --au-panel: light-dark(#fff, #17212e);
+  --au-text: light-dark(#213149, #e7edf6);
+  --au-muted: light-dark(#64748a, #a8b5c8);
+  --au-line: light-dark(#e3e9f1, #2c3b4f);
+  --au-blue: light-dark(#245fda, #8db4ff);
+  --au-onblue: light-dark(#fff, #12243e);
+  --au-soft: light-dark(#edf3ff, #223752);
+  --au-risk60: light-dark(#9a293a, #f08f9b);
+  --au-risk80: light-dark(#b6811a, #efc270);
+  --au-risk95: light-dark(#268159, #8bd4b0);
+  --au-red-bg: light-dark(#fff0f1, #432830);
+  --au-green-bg: light-dark(#eef7f2, #1d392e);
+  --au-current-risk: var(--au-risk80);
+  display: block;
+  border: 0;
+  background: transparent;
+  color: var(--au-text);
+  font: 14px/1.5 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  overflow: visible;
+}
+
+#academic-audit-live * { box-sizing: border-box; }
+#academic-audit-live h1,
+#academic-audit-live h2,
+#academic-audit-live h3,
+#academic-audit-live p { margin: 0; }
+#academic-audit-live button,
+#academic-audit-live input,
+#academic-audit-live select { font: inherit; }
+#academic-audit-live button { cursor: pointer; }
+#academic-audit-live .au-main { padding: 25px 26px 18px; }
+#academic-audit-live .au-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+#academic-audit-live h1 { font-size: 24px; font-weight: 500; line-height: 1.35; }
+#academic-audit-live .au-subtitle { font-size: 12px; color: var(--au-muted); margin-top: 7px; }
+#academic-audit-live .au-actions { display: flex; align-items: center; gap: 9px; }
+#academic-audit-live .au-button {
+  border: 1px solid var(--au-line);
+  border-radius: 6px;
+  background: var(--au-panel);
+  color: var(--au-text);
+  font-size: 14px;
+  line-height: 21px;
+  padding: 9px 13px;
+  min-width: 112px;
+  white-space: nowrap;
+}
+#academic-audit-live .au-primary { background: var(--au-blue); color: var(--au-onblue); border-color: var(--au-blue); }
+#academic-audit-live .au-link { border: 0; background: transparent; color: var(--au-blue); font-size: 12px; padding: 3px 0; text-align: left; }
+#academic-audit-live .au-context {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--au-muted);
+  margin-top: -6px;
+  margin-bottom: 16px;
+}
+#academic-audit-live .au-live { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 11px; color: var(--au-blue); }
+#academic-audit-live .au-live::before { content: ""; height: 5px; width: 5px; border-radius: 50%; background: currentColor; }
+#academic-audit-live .au-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(210px, 1fr);
+  background: var(--au-panel);
+  border: 1px solid var(--au-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+#academic-audit-live .au-stage { padding: 20px 22px 18px; min-width: 0; }
+#academic-audit-live .au-small-heading { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 13px; color: var(--au-muted); }
+#academic-audit-live .au-estimate { font-size: 11px; padding: 1px 5px; border-radius: 3px; color: var(--au-muted); background: var(--au-bg); }
+#academic-audit-live .au-risk-number { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin: 8px 0 13px; }
+#academic-audit-live .au-percent {
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 500;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+  color: var(--au-current-risk);
+  transition: color 240ms ease;
+}
+#academic-audit-live .au-percent span { font-size: 19px; margin-left: 3px; letter-spacing: 0; }
+#academic-audit-live .au-risk-badge { font-size: 12px; color: var(--au-current-risk); background: var(--au-bg); border-radius: 5px; padding: 4px 8px; }
+#academic-audit-live .au-stage-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 20px; }
+#academic-audit-live .au-stage-stat p { font-size: 11px; color: var(--au-muted); margin-bottom: 4px; }
+#academic-audit-live .au-stage-stat strong { font-size: 21px; font-weight: 500; font-variant-numeric: tabular-nums; }
+#academic-audit-live .au-stage-stat span { font-size: 11px; color: var(--au-muted); margin-left: 4px; }
+#academic-audit-live .au-stage-note { font-size: 11px; color: var(--au-muted); margin-top: 13px; }
+#academic-audit-live .au-graduation { border-left: 1px solid var(--au-line); padding: 21px 20px; display: flex; flex-direction: column; justify-content: center; gap: 13px; }
+#academic-audit-live .au-grad-value { font-size: 29px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.2; }
+#academic-audit-live .au-grad-value span { font-size: 17px; color: var(--au-muted); font-weight: 400; }
+#academic-audit-live .au-grad-track { height: 5px; border-radius: 5px; overflow: hidden; background: var(--au-bg); }
+#academic-audit-live .au-grad-fill { height: 100%; background: var(--au-blue); border-radius: 5px; transition: width 300ms ease; }
+#academic-audit-live .au-grad-caption { font-size: 12px; color: var(--au-muted); }
+#academic-audit-live .au-grad-caption strong { color: var(--au-text); font-weight: 500; }
+#academic-audit-live .au-grad-note { font-size: 11px; color: var(--au-muted); }
+#academic-audit-live .au-box { background: var(--au-panel); border: 1px solid var(--au-line); border-radius: 8px; overflow: hidden; margin-top: 19px; }
+#academic-audit-live .au-section-head { padding: 17px 18px 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+#academic-audit-live h2 { font-size: 17px; font-weight: 500; }
+#academic-audit-live .au-section-note { font-size: 12px; color: var(--au-muted); margin-top: 5px; }
+#academic-audit-live .au-section-note strong { font-weight: 500; color: var(--au-text); }
+#academic-audit-live .au-search { font-size: 12px; color: var(--au-text); background: var(--au-panel); border: 1px solid var(--au-line); border-radius: 5px; padding: 7px 9px; width: 180px; max-width: 100%; min-width: 0; }
+#academic-audit-live .au-search::placeholder { color: var(--au-muted); opacity: 1; }
+#academic-audit-live .au-filters { display: flex; align-items: center; gap: 16px; padding: 0 18px; border-bottom: 1px solid var(--au-line); flex-wrap: wrap; }
+#academic-audit-live .au-filter { display: flex; align-items: center; gap: 5px; background: transparent; border: 0; border-bottom: 2px solid transparent; padding: 10px 0; font-size: 12px; color: var(--au-muted); white-space: nowrap; }
+#academic-audit-live .au-filter[aria-pressed="true"] { color: var(--au-blue); border-bottom-color: var(--au-blue); font-weight: 500; }
+#academic-audit-live .au-filter span { font-size: 11px; font-variant-numeric: tabular-nums; }
+#academic-audit-live .au-year + .au-year { border-top: 1px solid var(--au-line); }
+#academic-audit-live .au-year-toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; border: 0; background: var(--au-panel); color: var(--au-text); text-align: left; }
+#academic-audit-live .au-year-name { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; }
+#academic-audit-live .au-year-name svg { width: 14px; height: 14px; color: var(--au-muted); transition: transform 220ms ease; flex: none; }
+#academic-audit-live .au-year-toggle[aria-expanded="true"] svg { transform: rotate(90deg); }
+#academic-audit-live .au-year-count { font-size: 11px; color: var(--au-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#academic-audit-live .au-year-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease; }
+#academic-audit-live .au-year-panel[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+#academic-audit-live .au-year-clip { min-height: 0; overflow: hidden; }
+#academic-audit-live .au-table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; }
+#academic-audit-live .au-table col:nth-child(1) { width: 48%; }
+#academic-audit-live .au-table col:nth-child(2) { width: 10%; }
+#academic-audit-live .au-table col:nth-child(3) { width: 24%; }
+#academic-audit-live .au-table col:nth-child(4) { width: 18%; }
+#academic-audit-live .au-table th { padding: 8px 9px; background: var(--au-bg); border-top: 1px solid var(--au-line); color: var(--au-muted); font-weight: 400; font-size: 11px; }
+#academic-audit-live .au-table td { padding: 11px 9px; border-top: 1px solid var(--au-line); font-size: 12px; vertical-align: middle; overflow-wrap: anywhere; }
+#academic-audit-live .au-table th:first-child,
+#academic-audit-live .au-table td:first-child { padding-left: 18px; }
+#academic-audit-live .au-table th:last-child,
+#academic-audit-live .au-table td:last-child { padding-right: 18px; text-align: right; }
+#academic-audit-live .au-course-name { font-weight: 500; font-size: 13px; }
+#academic-audit-live .au-course-meta { display: block; font-size: 11px; color: var(--au-muted); margin-top: 3px; }
+#academic-audit-live .au-badge { font-size: 11px; border-radius: 4px; display: inline-block; padding: 3px 6px; color: var(--au-muted); background: var(--au-bg); white-space: nowrap; }
+#academic-audit-live .au-failed { color: var(--au-risk60); background: var(--au-red-bg); }
+#academic-audit-live .au-studying { color: var(--au-blue); background: var(--au-soft); }
+#academic-audit-live .au-passed { color: var(--au-risk95); background: var(--au-green-bg); }
+#academic-audit-live .au-grade { font-size: 11px; color: var(--au-muted); margin-left: 6px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+#academic-audit-live .au-empty { padding: 25px 18px; color: var(--au-muted); font-size: 13px; }
+#academic-audit-live .au-quota-list { padding: 0 18px 9px; }
+#academic-audit-live .au-quota-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 13px; align-items: center; border-top: 1px solid var(--au-line); padding: 13px 0; font-size: 12px; }
+#academic-audit-live .au-quota-title { font-weight: 500; }
+#academic-audit-live .au-quota-title small { display: block; font-size: 11px; font-weight: 400; color: var(--au-muted); margin-top: 3px; }
+#academic-audit-live .au-quota-values { font-size: 12px; color: var(--au-muted); font-variant-numeric: tabular-nums; text-align: right; }
+#academic-audit-live .au-quota-values strong { color: var(--au-text); font-weight: 500; }
+#academic-audit-live .au-classification-toggle { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 16px 18px; border: 0; background: var(--au-panel); color: var(--au-text); text-align: left; font-size: 14px; font-weight: 500; }
+#academic-audit-live .au-classification-toggle span:last-child { font-size: 11px; color: var(--au-blue); font-weight: 400; white-space: nowrap; }
+#academic-audit-live .au-conditions { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 240ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease; }
+#academic-audit-live .au-conditions[data-open="true"] { grid-template-rows: 1fr; opacity: 1; }
+#academic-audit-live .au-condition-clip { min-height: 0; overflow: hidden; }
+#academic-audit-live .au-condition-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 12px 18px; border-top: 1px solid var(--au-line); font-size: 12px; }
+#academic-audit-live .au-condition-ratio { color: var(--au-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+#academic-audit-live .au-condition-status { color: var(--au-risk80); text-align: right; font-size: 11px; min-width: 83px; }
+#academic-audit-live .au-condition-status.is-met { color: var(--au-risk95); }
+#academic-audit-live .au-footer { font-size: 11px; color: var(--au-muted); margin-top: 14px; }
+#academic-audit-live .au-feedback { font-size: 12px; color: var(--au-blue); margin-top: 10px; }
+#academic-audit-live .au-dialog { width: min(600px, calc(100% - 28px)); max-width: calc(100vw - 28px); padding: 0; border: 1px solid var(--au-line); border-radius: 10px; background: var(--au-panel); color: var(--au-text); }
+#academic-audit-live .au-dialog::backdrop { background: light-dark(rgb(20 33 55 / .3), rgb(0 0 0 / .6)); }
+#academic-audit-live .au-dialog[open] { animation: au-dialog-in 160ms ease-out; }
+#academic-audit-live .au-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 17px 20px; border-bottom: 1px solid var(--au-line); }
+#academic-audit-live .au-dialog h2 { font-size: 18px; font-weight: 500; line-height: 1.5; }
+#academic-audit-live .au-close { border: 0; background: transparent; color: var(--au-muted); font-size: 12px; padding: 4px 0; min-width: 0; }
+#academic-audit-live .au-dialog-body { padding: 18px 20px 21px; }
+#academic-audit-live .au-dialog-body p { font-size: 13px; color: var(--au-muted); margin-bottom: 12px; }
+#academic-audit-live .au-dialog-body ul { padding-left: 18px; margin: 0; font-size: 13px; }
+#academic-audit-live .au-dialog-body li { padding: 5px 0; }
+#academic-audit-live .au-dialog-footer { border-top: 1px solid var(--au-line); padding: 13px 20px; display: flex; justify-content: flex-end; gap: 8px; }
+#academic-audit-live .au-dialog-footer .au-button { min-width: 0; }
+#academic-audit-live .au-editor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#academic-audit-live .au-editor-grid label { display: grid; gap: 6px; font-size: 12px; color: var(--au-muted); }
+#academic-audit-live .au-input { width: 100%; min-width: 0; border: 1px solid var(--au-line); border-radius: 5px; padding: 8px 10px; font-size: 13px; background: var(--au-panel); color: var(--au-text); }
+#academic-audit-live .au-input:disabled { background: var(--au-bg); color: var(--au-muted); }
+#academic-audit-live .au-error { font-size: 12px; color: var(--au-risk60); margin-top: 12px; }
+#academic-audit-live .au-modal-courses { list-style: none; padding: 0; margin: 0; }
+#academic-audit-live .au-modal-courses li { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 10px 0; border-top: 1px solid var(--au-line); font-size: 12px; }
+#academic-audit-live .au-mobile-credit { display: none; }
+
+@keyframes au-dialog-in {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1000px) {
+  #academic-audit-live .au-hero { grid-template-columns: minmax(0, 1.7fr) minmax(185px, 1fr); }
+  #academic-audit-live .au-stage { padding: 19px 18px; }
+  #academic-audit-live .au-graduation { padding: 19px 16px; }
+}
+
+@media (max-width: 760px) {
+  #academic-audit-live .au-main { padding: 22px 20px; }
+  #academic-audit-live .au-heading { align-items: flex-start; }
+}
+
+@media (max-width: 600px) {
+  #academic-audit-live .au-main { padding: 20px 15px; }
+  #academic-audit-live .au-heading { display: block; }
+  #academic-audit-live .au-heading > .au-actions { margin-top: 14px; }
+  #academic-audit-live .au-hero { display: block; }
+  #academic-audit-live .au-graduation { border-left: 0; border-top: 1px solid var(--au-line); padding: 17px 18px; gap: 10px; }
+  #academic-audit-live .au-percent { font-size: 43px; }
+  #academic-audit-live .au-grad-value { font-size: 26px; }
+  #academic-audit-live .au-search { width: 100%; font-size: 16px; }
+  #academic-audit-live .au-section-head { align-items: flex-start; padding-left: 14px; padding-right: 14px; }
+  #academic-audit-live .au-filters { padding-left: 14px; padding-right: 14px; gap: 15px; }
+  #academic-audit-live .au-year-toggle { padding-left: 14px; padding-right: 14px; }
+  #academic-audit-live .au-table,
+  #academic-audit-live .au-table tbody { display: block; }
+  #academic-audit-live .au-table thead,
+  #academic-audit-live .au-table colgroup { display: none; }
+  #academic-audit-live .au-table tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 10px; padding: 13px 14px; border-top: 1px solid var(--au-line); }
+  #academic-audit-live .au-table td { display: block; padding: 0; border: 0; }
+  #academic-audit-live .au-table td.au-credit-cell { display: none; }
+  #academic-audit-live .au-table .au-course-cell { grid-column: 1; grid-row: 1; }
+  #academic-audit-live .au-table .au-record-cell { grid-column: 1; grid-row: 2; }
+  #academic-audit-live .au-table .au-action-cell { grid-column: 2; grid-row: 1 / 3; align-self: center; text-align: right; }
+  #academic-audit-live .au-mobile-credit { display: inline; }
+  #academic-audit-live .au-quota-row { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  #academic-audit-live .au-quota-row > .au-link { grid-column: 1 / -1; justify-self: start; }
+  #academic-audit-live .au-condition-row { grid-template-columns: minmax(0, 1fr) auto; gap: 5px 10px; padding-left: 14px; padding-right: 14px; }
+  #academic-audit-live .au-condition-status { grid-column: 1 / -1; text-align: left; }
+  #academic-audit-live .au-editor-grid { grid-template-columns: 1fr; }
+  #academic-audit-live .au-input { font-size: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #academic-audit-live .au-grad-fill,
+  #academic-audit-live .au-percent,
+  #academic-audit-live .au-year-panel,
+  #academic-audit-live .au-year-name svg,
+  #academic-audit-live .au-conditions { transition: none; }
+  #academic-audit-live .au-dialog[open] { animation: none; }
+}
+
+@media (pointer: coarse) {
+  #academic-audit-live .au-year-toggle,
+  #academic-audit-live .au-filter,
+  #academic-audit-live .au-classification-toggle,
+  #academic-audit-live .au-dialog .au-button { min-height: 44px; }
+  #academic-audit-live .au-heading .au-button,
+  #academic-audit-live .au-link { min-height: 0; }
+}

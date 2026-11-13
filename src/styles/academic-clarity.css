@@ -1,0 +1,757 @@
+html,
+body {
+  min-width: 320px;
+}
+
+body {
+  padding: 24px;
+  background: light-dark(#eef1f6, #0e1520);
+}
+
+#academic-clarity {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  --aq-bg: light-dark(#f4f6fa, #101722);
+  --aq-surface: light-dark(#ffffff, #17212f);
+  --aq-text: light-dark(#1c2c43, #e7edf5);
+  --aq-subtle: light-dark(#627188, #a6b4c7);
+  --aq-border: light-dark(#e5eaf1, #2c394a);
+  --aq-blue: light-dark(#245dda, #85afff);
+  --aq-onblue: light-dark(#fff, #101722);
+  --aq-softblue: light-dark(#edf3ff, #203451);
+  --aq-orange: light-dark(#a85c12, #efbb7a);
+  --aq-green: light-dark(#227246, #8cd5aa);
+  --aq-teal: light-dark(#16877f, #79d4c9);
+  --aq-violet: light-dark(#6950aa, #c5afff);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--aq-text);
+  background: var(--aq-bg);
+  display: grid;
+  grid-template-columns: 166px minmax(0, 1fr);
+  border: 1px solid var(--aq-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#academic-clarity * {
+  box-sizing: border-box;
+}
+
+#academic-clarity h1,
+#academic-clarity h2,
+#academic-clarity h3,
+#academic-clarity p {
+  margin: 0;
+}
+
+#academic-clarity .aq-overview button,
+#academic-clarity .aq-stale button {
+  font: inherit;
+}
+
+#academic-clarity [hidden] {
+  display: none !important;
+}
+
+#academic-clarity .aq-side {
+  background: var(--aq-surface);
+  border-right: 1px solid var(--aq-border);
+  padding: 24px 14px;
+}
+
+#academic-clarity .aq-brand {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 500;
+  white-space: nowrap;
+  margin-bottom: 34px;
+}
+
+#academic-clarity .aq-brand > svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--aq-blue);
+}
+
+#academic-clarity .aq-navigation {
+  display: grid;
+  gap: 8px;
+}
+
+#academic-clarity .aq-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 7px;
+  color: var(--aq-subtle);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+#academic-clarity .aq-nav-current {
+  background: var(--aq-softblue);
+  color: var(--aq-blue);
+  font-weight: 500;
+}
+
+#academic-clarity .aq-nav > svg {
+  width: 17px;
+  height: 17px;
+  flex: none;
+}
+
+#academic-clarity .aq-workspace {
+  min-width: 0;
+}
+
+#academic-clarity .aq-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border-bottom: 1px solid var(--aq-border);
+  background: var(--aq-surface);
+  color: var(--aq-subtle);
+  font-size: 12px;
+}
+
+#academic-clarity .aq-chip {
+  background: var(--aq-bg);
+  color: var(--aq-subtle);
+  border-radius: 4px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+
+#academic-clarity .aq-content {
+  padding: 25px 26px 18px;
+}
+
+#academic-clarity .aq-content.is-flush {
+  padding: 0;
+}
+
+#academic-clarity .aq-content.is-flush > .aq-stale {
+  padding: 12px 24px 0;
+}
+
+#academic-clarity .aq-stale {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  color: var(--aq-orange);
+}
+
+#academic-clarity .aq-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+#academic-clarity .aq-overview h1 {
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+#academic-clarity .aq-identity {
+  color: var(--aq-subtle);
+  font-size: 12px;
+  margin-top: 7px;
+}
+
+#academic-clarity .aq-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border: 1px solid var(--aq-border);
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: var(--aq-surface);
+  color: var(--aq-text);
+  white-space: nowrap;
+}
+
+#academic-clarity .aq-button-primary {
+  background: var(--aq-blue);
+  color: var(--aq-onblue);
+  border-color: var(--aq-blue);
+}
+
+#academic-clarity .aq-link {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--aq-blue);
+  font-size: 12px;
+  white-space: nowrap;
+  text-align: left;
+}
+
+#academic-clarity .cursor-interaction {
+  cursor: pointer;
+}
+
+#academic-clarity .aq-overview button:focus-visible,
+#academic-clarity .aq-overview summary:focus-visible,
+#academic-clarity .aq-side a:focus-visible,
+#academic-clarity .aq-stale button:focus-visible {
+  outline: 2px solid var(--aq-blue);
+  outline-offset: 4px;
+}
+
+#academic-clarity .aq-grades-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+#academic-clarity .aq-grade-card {
+  background: var(--aq-surface);
+  border: 1px solid var(--aq-border);
+  border-radius: 9px;
+  padding: 20px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 211px;
+}
+
+#academic-clarity .aq-grade-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--aq-subtle);
+}
+
+#academic-clarity .aq-grade-tag {
+  font-size: 11px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--aq-bg);
+  white-space: nowrap;
+}
+
+#academic-clarity .aq-credit-value {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin: 19px 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#academic-clarity .aq-credit-value strong {
+  font-size: 42px;
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+#academic-clarity .aq-credit-value span {
+  font-size: 14px;
+  color: var(--aq-subtle);
+}
+
+#academic-clarity .aq-credit-small {
+  font-size: 12px;
+  color: var(--aq-subtle);
+  margin-top: 13px;
+}
+
+#academic-clarity .aq-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 8px;
+  background: var(--aq-bg);
+}
+
+#academic-clarity .aq-fill {
+  height: 100%;
+  background: var(--aq-blue);
+  border-radius: 8px;
+}
+
+#academic-clarity .aq-credit-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--aq-subtle);
+  margin-top: 8px;
+}
+
+#academic-clarity .aq-ring {
+  position: relative;
+  width: 108px;
+  height: 108px;
+  margin: 10px auto 5px;
+  flex: none;
+}
+
+#academic-clarity .aq-ring svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#academic-clarity .aq-ring-value {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+#academic-clarity .aq-ring-value strong {
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+#academic-clarity .aq-ring-value span {
+  font-size: 11px;
+  color: var(--aq-subtle);
+  margin-top: 3px;
+}
+
+#academic-clarity .aq-grade-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: var(--aq-subtle);
+}
+
+#academic-clarity .aq-grade-foot .aq-link {
+  font-size: 11px;
+}
+
+#academic-clarity .aq-gpa-value {
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: var(--aq-violet);
+  margin: 14px 0;
+}
+
+#academic-clarity .aq-substats {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--aq-subtle);
+  padding: 12px 2px 0;
+  margin-bottom: 5px;
+}
+
+#academic-clarity .aq-substats strong {
+  color: var(--aq-text);
+  font-weight: 500;
+  margin-left: 5px;
+}
+
+#academic-clarity .aq-section {
+  background: var(--aq-surface);
+  border: 1px solid var(--aq-border);
+  border-radius: 9px;
+  margin-top: 18px;
+  padding: 19px 21px;
+}
+
+#academic-clarity .aq-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#academic-clarity .aq-overview h2 {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+#academic-clarity .aq-task {
+  display: grid;
+  grid-template-columns: 8px minmax(0, 1fr) auto;
+  gap: 11px;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid var(--aq-border);
+}
+
+#academic-clarity .aq-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--aq-orange);
+  align-self: start;
+  margin-top: 8px;
+}
+
+#academic-clarity .aq-dot-blue {
+  background: var(--aq-blue);
+}
+
+#academic-clarity .aq-task h3 {
+  font-weight: 500;
+  font-size: 14px;
+}
+
+#academic-clarity .aq-task p {
+  font-size: 12px;
+  color: var(--aq-subtle);
+  margin-top: 4px;
+}
+
+#academic-clarity .aq-category {
+  padding: 13px 0;
+}
+
+#academic-clarity .aq-category + .aq-category {
+  border-top: 1px solid var(--aq-border);
+}
+
+#academic-clarity .aq-category-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+#academic-clarity .aq-category-header strong {
+  font-weight: 500;
+}
+
+#academic-clarity .aq-category-header span {
+  font-size: 12px;
+  color: var(--aq-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+#academic-clarity .aq-category .aq-track {
+  height: 5px;
+}
+
+#academic-clarity .aq-expand {
+  margin-top: 13px;
+  border-top: 1px solid var(--aq-border);
+  padding-top: 12px;
+}
+
+#academic-clarity .aq-expand-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--aq-blue);
+  font-size: 12px;
+  width: fit-content;
+  text-align: left;
+}
+
+#academic-clarity .aq-expand-arrow {
+  width: 12px;
+  height: 12px;
+  flex: none;
+}
+
+#academic-clarity .aq-expand-panel {
+  height: 0;
+  overflow: hidden;
+}
+
+#academic-clarity .aq-expand-body {
+  padding-top: 12px;
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+#academic-clarity .aq-expand-body .aq-table {
+  margin-top: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #academic-clarity .aq-expand-arrow,
+  #academic-clarity .aq-expand-panel,
+  #academic-clarity .aq-expand-body {
+    transition: none;
+  }
+}
+
+#academic-clarity .aq-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+#academic-clarity .aq-table th {
+  color: var(--aq-subtle);
+  font-weight: 400;
+  text-align: left;
+  padding: 9px 0;
+}
+
+#academic-clarity .aq-table td {
+  border-top: 1px solid var(--aq-border);
+  padding: 10px 0;
+}
+
+#academic-clarity .aq-table td:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+#academic-clarity .aq-table td:last-child,
+#academic-clarity .aq-table th:last-child {
+  text-align: right;
+}
+
+#academic-clarity .aq-unmet {
+  color: var(--aq-orange);
+}
+
+#academic-clarity .aq-met {
+  color: var(--aq-green);
+}
+
+#academic-clarity .aq-footer {
+  font-size: 11px;
+  color: var(--aq-subtle);
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+#academic-clarity .aq-detail {
+  border-left: 3px solid var(--aq-blue);
+  padding: 17px 19px;
+  margin-top: 18px;
+  background: var(--aq-surface);
+  border-radius: 4px;
+}
+
+#academic-clarity .aq-detail h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+#academic-clarity .aq-detail p {
+  font-size: 13px;
+  margin-top: 9px;
+  color: var(--aq-subtle);
+}
+
+#academic-clarity .aq-detail ul {
+  padding-left: 18px;
+  margin: 10px 0 0;
+  font-size: 13px;
+  color: var(--aq-subtle);
+}
+
+#academic-clarity .aq-detail li + li {
+  margin-top: 7px;
+}
+
+@media (max-width: 820px) {
+  #academic-clarity .aq-grades-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  #academic-clarity .aq-grade-credit {
+    grid-column: 1 / -1;
+    min-height: 175px;
+  }
+
+  #academic-clarity .aq-grade-card {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 760px) {
+  #academic-clarity {
+    grid-template-columns: 138px minmax(0, 1fr);
+  }
+
+  #academic-clarity .aq-side {
+    padding: 22px 9px;
+  }
+
+  #academic-clarity .aq-bar {
+    padding: 14px 20px;
+  }
+
+  #academic-clarity .aq-content {
+    padding: 22px 20px;
+  }
+
+  #academic-clarity .aq-heading {
+    align-items: flex-start;
+  }
+
+  #academic-clarity .aq-identity {
+    max-width: 210px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 0;
+  }
+
+  #academic-clarity {
+    display: block;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+
+  #academic-clarity .aq-side {
+    border-right: 0;
+    border-bottom: 1px solid var(--aq-border);
+    padding: 14px 15px;
+  }
+
+  #academic-clarity .aq-brand {
+    margin-bottom: 13px;
+  }
+
+  #academic-clarity .aq-navigation {
+    display: flex;
+    gap: 2px;
+    justify-content: space-between;
+  }
+
+  #academic-clarity .aq-nav {
+    font-size: 12px;
+    justify-content: center;
+    gap: 0;
+    padding: 8px 5px;
+    white-space: nowrap;
+  }
+
+  #academic-clarity .aq-nav > svg {
+    display: none;
+  }
+
+  #academic-clarity .aq-bar {
+    padding: 12px 16px;
+  }
+
+  #academic-clarity .aq-content {
+    padding: 20px 15px;
+  }
+
+  #academic-clarity .aq-heading {
+    display: block;
+  }
+
+  #academic-clarity .aq-heading > .aq-button {
+    margin-top: 14px;
+  }
+
+  #academic-clarity .aq-identity {
+    max-width: none;
+  }
+
+  #academic-clarity .aq-section {
+    padding: 17px 15px;
+  }
+
+  #academic-clarity .aq-task {
+    grid-template-columns: 6px minmax(0, 1fr);
+    gap: 9px;
+  }
+
+  #academic-clarity .aq-task > .aq-link {
+    grid-column: 2;
+    padding-top: 2px;
+  }
+
+  #academic-clarity .aq-table td:first-child {
+    max-width: 115px;
+    padding-right: 8px;
+  }
+
+  #academic-clarity .aq-credit-caption {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 360px) {
+  #academic-clarity .aq-grades-grid {
+    gap: 10px;
+  }
+
+  #academic-clarity .aq-grade-card {
+    padding: 14px;
+  }
+
+  #academic-clarity .aq-grade-head {
+    flex-wrap: wrap;
+  }
+
+  #academic-clarity .aq-grade-foot {
+    flex-wrap: wrap;
+  }
+
+  #academic-clarity .aq-ring {
+    width: 100px;
+    height: 100px;
+  }
+
+  #academic-clarity .aq-grade-tag {
+    font-size: 11px;
+  }
+}
+
+@media (pointer: coarse) {
+  #academic-clarity .aq-overview button,
+  #academic-clarity .aq-overview summary {
+    min-height: 44px;
+  }
+}
+
+@media print {
+  body {
+    padding: 0;
+    background: white;
+  }
+
+  #academic-clarity .aq-side,
+  #academic-clarity .aq-button,
+  #academic-clarity .aq-link {
+    display: none;
+  }
+
+  #academic-clarity {
+    display: block;
+    border: 0;
+  }
+}
