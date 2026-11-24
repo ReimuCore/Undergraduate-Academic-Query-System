@@ -6,11 +6,13 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
+    "test": "node --experimental-strip-types --test tests/personal-audit.test.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "element-plus": "^2.14.8",
+    "jszip": "^3.10.2",
     "pinia": "^4.1.0",
     "vue": "^3.5.44",
     "vue-router": "^5.5.0"

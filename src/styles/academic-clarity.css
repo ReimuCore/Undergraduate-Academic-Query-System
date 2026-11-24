@@ -83,6 +83,12 @@ body {
   gap: 8px;
 }
 
+#academic-clarity .aq-nav-caption {
+  color: var(--aq-subtle);
+  font-size: 11px;
+  padding: 10px 12px 0;
+}
+
 #academic-clarity .aq-nav {
   display: flex;
   align-items: center;

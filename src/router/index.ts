@@ -17,7 +17,13 @@ const router = createRouter({
       path: '/',
       component: AppLayout,
       children: [
-        { path: '', redirect: '/overview' },
+        { path: '', redirect: '/personal' },
+        {
+          path: 'personal',
+          name: 'personal',
+          component: () => import('@/views/PersonalView.vue'),
+          meta: { title: '个人学业分析' },
+        },
         {
           path: 'overview',
           name: 'overview',

@@ -9,6 +9,7 @@ import { useRoute, useRouter } from 'vue-router'
 const store = useAcademicStore()
 const route = useRoute()
 const router = useRouter()
+const personalRoute = computed(() => route.name === 'personal')
 
 const planLine = computed(() => {
   const plan = store.selectedPlan
@@ -37,11 +38,11 @@ function goAudit() {
     </aside>
     <div class="aq-workspace">
       <header class="aq-bar">
-        <span>{{ planLine }}</span>
-        <span class="aq-chip">演示数据</span>
+        <span>{{ personalRoute ? '个人学业分析' : planLine }}</span>
+        <span class="aq-chip">{{ personalRoute ? '本机试算' : '演示数据' }}</span>
       </header>
       <main v-loading="store.loading && !store.ready" :class="contentClass">
-        <p v-if="store.ready && store.reportStale" class="aq-stale">
+        <p v-if="!personalRoute && store.ready && store.reportStale" class="aq-stale">
           成绩或培养方案已变化，上次审核结果已过期。
           <button type="button" class="aq-link cursor-interaction" @click="goAudit">查看毕业审核</button>
         </p>
