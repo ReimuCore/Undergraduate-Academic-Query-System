@@ -4,9 +4,11 @@ import { computed, ref } from 'vue'
 import { auditProfile } from '@/personal/audit'
 import { assignRecords, parseGradeFile, parsePlanFile } from '@/personal/parseFiles'
 import { loadProfiles, removeProfile, saveProfile, selectProfile, selectedProfileId } from '@/personal/storage'
+import { useAcademicStore } from '@/stores/academic'
 import type { PersonalProfile, PersonalRecord } from '@/personal/types'
 
 const profiles = ref(loadProfiles())
+const academicStore = useAcademicStore()
 const activeId = ref(selectedProfileId())
 const active = computed(() => profiles.value.find((profile) => profile.id === activeId.value) ?? profiles.value[0]!)
 const result = computed(() => auditProfile(active.value))
@@ -88,6 +90,7 @@ function persistActive() {
   try {
     saveProfile(active.value)
     profiles.value = loadProfiles()
+    void academicStore.init()
   } catch {
     ElMessage.error('浏览器本地存储写入失败')
   }
@@ -100,6 +103,7 @@ function saveDraft() {
     activeId.value = draft.value.id
     profiles.value = loadProfiles()
     draft.value = null
+    void academicStore.init()
     ElMessage.success('个人档案已保存在本机浏览器')
   } catch {
     ElMessage.error('浏览器本地存储写入失败，档案未保存')
@@ -109,6 +113,7 @@ function saveDraft() {
 function switchProfile(id: string) {
   activeId.value = id
   selectProfile(id)
+  void academicStore.init()
 }
 
 async function deleteActive() {
@@ -118,6 +123,7 @@ async function deleteActive() {
     removeProfile(active.value.id)
     profiles.value = loadProfiles()
     activeId.value = 'demo-a'
+    void academicStore.init()
   } catch {
     return
   }

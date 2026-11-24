@@ -287,8 +287,31 @@ function exportReport() {
 </script>
 
 <template>
+  <div v-if="store.personalMode" class="au-main">
+    <div class="au-heading">
+      <div><h1>毕业审核</h1><p class="au-subtitle">{{ store.student?.name }} · 个人文件本机试算</p></div>
+      <button type="button" class="au-button" @click="store.exportReport">导出报告</button>
+    </div>
+    <div class="au-graduation">
+      <p>已获学分 / 毕业总学分</p>
+      <div class="au-grad-value">{{ store.report?.summary.recognizedCredits ?? 0 }} <span>/ {{ store.report?.summary.requiredCredits ?? 0 }}</span></div>
+      <p>总学分差额 {{ Math.max(0, (store.report?.summary.requiredCredits ?? 0) - (store.report?.summary.recognizedCredits ?? 0)) }} 学分；仍须逐项满足分类与必修要求。</p>
+    </div>
+    <section class="au-section">
+      <h2>毕业分类要求</h2>
+      <div v-for="item in store.report?.categoryProgress.filter((row) => row.countsTowardTotal)" :key="item.categoryId" class="au-quota-list">
+        {{ item.name }}：{{ item.recognizedCredits }} / {{ item.requiredCredits }} 学分，{{ item.status === 'met' ? '已满足' : '还差 ' + Math.max(0, (item.requiredCredits ?? 0) - item.recognizedCredits) + ' 学分' }}
+      </div>
+    </section>
+    <section class="au-section">
+      <h2>必修与课程对应</h2>
+      <p>未确认完成的必修课程 {{ store.report?.ruleResults.filter((row) => row.ruleType === 'required_courses' && row.status !== 'met').length ?? 0 }} 门；课程对应待核实 {{ new Set(store.attempts.filter((row) => row.recognitionStatus === 'pending').map((row) => row.courseCode)).size }} 门。</p>
+      <p>课程抵认及通识选修细则仍需人工核对，结果不等同于学校正式审核。</p>
+      <router-link to="/personal">返回个人学业分析核对课程</router-link>
+    </section>
+  </div>
   <div
-    v-if="audit"
+    v-else-if="audit"
     id="academic-audit-live"
     :style="{ '--au-current-risk': audit.stage.risk.color }"
   >

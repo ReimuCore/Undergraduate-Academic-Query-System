@@ -39,9 +39,10 @@ function goAudit() {
     <div class="aq-workspace">
       <header class="aq-bar">
         <span>{{ personalRoute ? '个人学业分析' : planLine }}</span>
-        <span class="aq-chip">{{ personalRoute ? '本机试算' : '演示数据' }}</span>
+        <span class="aq-chip">{{ store.personalMode ? '当前档案 · 本机试算' : '演示数据' }}</span>
       </header>
       <main v-loading="store.loading && !store.ready" :class="contentClass">
+        <p v-if="!personalRoute && store.personalMode" class="aq-stale">正在查看当前个人档案。课程对应和文件导入请到“个人学业分析”页操作；本页展示试算结果。</p>
         <p v-if="!personalRoute && store.ready && store.reportStale" class="aq-stale">
           成绩或培养方案已变化，上次审核结果已过期。
           <button type="button" class="aq-link cursor-interaction" @click="goAudit">查看毕业审核</button>

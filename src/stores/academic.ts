@@ -19,6 +19,7 @@ export const useAcademicStore = defineStore('academic', () => {
   const recordsVersion = ref(0)
   const report = ref<AppState['report']>(null)
   const importDialogOpen = ref(false)
+  const personalMode = ref(false)
 
   const selectedPlan = computed(() => plans.value.find((plan) => plan.id === student.value?.selectedPlanId) ?? null)
   const confirmedPlans = computed(() => plans.value.filter((plan) => plan.status === 'confirmed'))
@@ -33,6 +34,7 @@ export const useAcademicStore = defineStore('academic', () => {
   })
 
   function apply(state: AppState) {
+    personalMode.value = state.student.studentNumber === '本机档案'
     student.value = state.student
     attempts.value = state.attempts
     plans.value = state.plans
@@ -54,6 +56,10 @@ export const useAcademicStore = defineStore('academic', () => {
   }
 
   async function runMutation(task: () => Promise<AppState>, success?: string) {
+    if (personalMode.value) {
+      ElMessage.warning('个人档案请在“个人学业分析”页核对课程对应；其他页面目前只展示分析结果')
+      return
+    }
     loading.value = true
     try {
       apply(await task())
@@ -71,6 +77,10 @@ export const useAcademicStore = defineStore('academic', () => {
   }
 
   async function resetDemo() {
+    if (personalMode.value) {
+      ElMessage.warning('请在“个人学业分析”页切换或删除档案')
+      return
+    }
     try {
       await ElMessageBox.confirm(
         '将清除本机浏览器中保存的演示档案、课程、方案和审核报告，并恢复初始示例数据。',
@@ -99,6 +109,10 @@ export const useAcademicStore = defineStore('academic', () => {
   }
 
   async function importAttempts(rows: CourseAttempt[]) {
+    if (personalMode.value) {
+      ElMessage.warning('请在“个人学业分析”页导入文件')
+      return
+    }
     loading.value = true
     try {
       const result = await recordService.importAttempts(rows)
@@ -114,6 +128,10 @@ export const useAcademicStore = defineStore('academic', () => {
   }
 
   async function createDraft(planId: string) {
+    if (personalMode.value) {
+      ElMessage.warning('导入的个人培养方案目前只读')
+      throw new Error('导入的个人培养方案目前只读')
+    }
     loading.value = true
     try {
       const result = await curriculumService.createDraftFrom(planId)
@@ -138,6 +156,11 @@ export const useAcademicStore = defineStore('academic', () => {
   }
 
   async function executeAudit() {
+    if (personalMode.value) {
+      await init()
+      ElMessage.success('已按当前个人档案重新试算')
+      return
+    }
     if (auditing.value) return
     auditing.value = true
     try {
@@ -184,6 +207,7 @@ export const useAcademicStore = defineStore('academic', () => {
     recordsVersion,
     report,
     importDialogOpen,
+    personalMode,
     selectedPlan,
     confirmedPlans,
     reportStale,

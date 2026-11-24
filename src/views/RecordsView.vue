@@ -51,6 +51,10 @@ const statusLabels: Record<RecordStatus, string> = {
   studying: '在修',
 }
 
+function statusLabel(value: RecordStatus) {
+  return store.personalMode && value === 'studying' ? '成绩待确认' : statusLabels[value]
+}
+
 const passLevels = ['及格', '优秀', '良好', '中等']
 
 const mappingByCode = computed(() => {
@@ -381,9 +385,9 @@ async function saveRecord() {
       <div class="ar-heading">
         <div>
           <h1>学业档案</h1>
-          <p class="ar-subtitle">查看修读结果，管理成绩记录</p>
+          <p class="ar-subtitle">{{ store.personalMode ? '查看当前档案的修读结果' : '查看修读结果，管理成绩记录' }}</p>
         </div>
-        <div class="ar-actions">
+        <div v-if="!store.personalMode" class="ar-actions">
           <button type="button" class="ar-button cursor-interaction" @click="openEditor(null)">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
             新增记录
@@ -405,7 +409,7 @@ async function saveRecord() {
             :aria-pressed="status === item.id"
             @click="status = item.id"
           >
-            {{ item.label }}<span>{{ counts[item.id] }}</span>
+            {{ item.id === 'studying' && store.personalMode ? '成绩待确认' : item.label }}<span>{{ counts[item.id] }}</span>
           </button>
         </div>
 
@@ -497,7 +501,7 @@ async function saveRecord() {
                 <div v-if="gradeNote(row)" class="ar-grade-note">{{ gradeNote(row) }}</div>
               </td>
               <td class="ar-status">
-                <span class="ar-badge" :class="`ar-badge-${recordStatus(row)}`">{{ statusLabels[recordStatus(row)] }}</span>
+                <span class="ar-badge" :class="`ar-badge-${recordStatus(row)}`">{{ statusLabel(recordStatus(row)) }}</span>
               </td>
               <td class="ar-row-action">
                 <button type="button" class="ar-link cursor-interaction" :aria-label="`查看${row.courseName}详情`" @click="openDetail(row)">详情</button>
@@ -549,7 +553,7 @@ async function saveRecord() {
         <div class="ar-detail-top">
           <div>
             <p>{{ selected.courseCode }} · {{ selected.originalCredits }}学分</p>
-            <span class="ar-badge" :class="`ar-badge-${recordStatus(selected)}`">{{ statusLabels[recordStatus(selected)] }}</span>
+            <span class="ar-badge" :class="`ar-badge-${recordStatus(selected)}`">{{ statusLabel(recordStatus(selected)) }}</span>
           </div>
           <div>
             <p>最终成绩</p>
@@ -565,7 +569,7 @@ async function saveRecord() {
         <div v-if="selectedReason" class="ar-detail-message">课程对应待核实：{{ selectedReason }}</div>
       </div>
       <div class="ar-dialog-footer">
-        <button type="button" class="ar-button cursor-interaction" @click="openEditor(selected)">编辑记录</button>
+        <button v-if="!store.personalMode" type="button" class="ar-button cursor-interaction" @click="openEditor(selected)">编辑记录</button>
         <button type="button" class="ar-button ar-primary cursor-interaction" @click="closeDialog(detailDialog)">完成</button>
       </div>
     </dialog>

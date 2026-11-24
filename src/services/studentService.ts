@@ -1,4 +1,6 @@
 import type { AppState } from '@/types'
+import { legacyState } from '@/personal/legacyState'
+import { loadProfiles, selectedProfileId } from '@/personal/storage'
 import { markReportStale, readState, resetToSeed, updateState } from './repository'
 import { wait } from './wait'
 
@@ -6,7 +8,9 @@ import { wait } from './wait'
 
 export async function loadState(): Promise<AppState> {
   await wait(80)
-  return structuredClone(readState())
+  const profiles = loadProfiles()
+  const profile = profiles.find((item) => item.id === selectedProfileId()) ?? profiles[0]
+  return profile ? legacyState(profile) : structuredClone(readState())
 }
 
 export async function resetDemo(): Promise<AppState> {

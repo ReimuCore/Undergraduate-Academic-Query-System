@@ -18,7 +18,7 @@ function current(path: string) {
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
       个人学业分析
     </router-link>
-    <span class="aq-nav-caption">原型演示页面</span>
+    <span class="aq-nav-caption">当前档案的详细视图</span>
     <router-link to="/overview" class="aq-nav" :class="{ 'aq-nav-current': current('/overview') }" :aria-current="current('/overview') ? 'page' : undefined">
       <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"></rect><rect width="7" height="5" x="14" y="3" rx="1"></rect><rect width="7" height="9" x="14" y="12" rx="1"></rect><rect width="7" height="5" x="3" y="16" rx="1"></rect></svg>
       学业概览

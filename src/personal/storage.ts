@@ -17,14 +17,14 @@ function demoProfiles(): PersonalProfile[] {
       name: plan.name,
       version: plan.version,
       totalRequiredCredits: plan.totalRequiredCredits,
-      categories: plan.categories.filter((category) => category.countsTowardTotal && category.requiredCredits != null)
+      categories: plan.categories.filter((category) => ['classroom', 'practical'].includes(category.id) && category.requiredCredits != null)
         .map((category) => ({ id: category.id, name: category.name, requiredCredits: category.requiredCredits! })),
       courses: plan.courses.map((course) => ({
         code: course.code,
         name: course.name,
         credits: course.credits,
         suggestedTerm: course.suggestedSemester,
-        categoryId: course.categoryId,
+        categoryId: course.categoryId === 'practical' ? 'practical' : 'classroom',
         required: course.courseType === 'required',
       })),
       sourceFile: '内置演示方案',
@@ -42,7 +42,7 @@ function demoProfiles(): PersonalProfile[] {
         examType: '演示记录',
         sourceCategory: course?.categoryId ?? '',
         invalid: false,
-        categoryId: course?.categoryId ?? null,
+        categoryId: course ? (course.categoryId === 'practical' ? 'practical' : 'classroom') : null,
         matchedPlanCode: course?.code ?? null,
         assignmentSource: course ? 'plan' : null,
       }

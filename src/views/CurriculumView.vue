@@ -71,6 +71,7 @@ const snapshotDate = computed(() => {
 
 const sourceLines = computed(() => {
   const plan = browsingPlan.value
+  if (store.personalMode) return [plan?.note ?? '由个人文件导入', '分类学分根据当前档案试算；课程抵认及通识选修细则仍需人工核对。']
   const classroom = plan?.categories.find((category) => category.id === 'classroom')
   const practical = plan?.categories.find((category) => category.id === 'practical')
   const children = plan?.categories.filter((category) => category.parentId === 'classroom') ?? []
@@ -88,6 +89,7 @@ const sourceLines = computed(() => {
 
 const applicabilityLines = computed(() => {
   const plan = browsingPlan.value
+  if (store.personalMode) return [`当前档案：${store.student?.name ?? '—'}`, `方案：${plan?.name ?? '—'}（${planVersionLabel(plan?.version)}版）`, '正式适用与课程抵认由学校确认。']
   const student = store.student
   return [
     `匿名档案：${student?.name ?? '—'}，${student?.enrollmentYear ?? '—'}级。`,
@@ -100,6 +102,7 @@ const applicabilityLines = computed(() => {
 const evidenceItems = computed(() => {
   const category = selectedCategory.value
   if (!category) return []
+  if (store.personalMode) return [`${category.name}：要求 ${formatCredit(category.requiredCredits)} 学分，已计入 ${formatCredit(category.sourceEarnedCredits)} 学分。`, '数据来自当前导入的个人档案；课程抵认仍需学校确认。']
   return evidenceLines(category, categories.value, snapshotDate.value)
 })
 
@@ -323,7 +326,7 @@ function courseStatusLine(course: PlanCourse) {
         </div>
         <div class="cp-actions">
           <button type="button" class="cp-button cursor-interaction" @click="openDialog('source')">查看来源</button>
-          <button type="button" class="cp-button cursor-interaction" @click="openManager">方案管理</button>
+          <button v-if="!store.personalMode" type="button" class="cp-button cursor-interaction" @click="openManager">方案管理</button>
         </div>
       </div>
 
