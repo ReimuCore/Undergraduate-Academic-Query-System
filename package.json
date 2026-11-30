@@ -6,11 +6,21 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "start": "node scripts/server.mjs",
+    "test:server": "node --test scripts/server.test.mjs",
+    "llm:check": "node scripts/llm/check.mjs",
+    "llm:refine": "node scripts/llm/refine-rules.mjs",
+    "llm:view": "node scripts/llm/viewer.mjs",
+    "transcript:check": "node scripts/transcript/check.mjs",
+    "test:transcript": "node --test scripts/transcript/transcript.test.mjs scripts/transcript/classification.test.mjs scripts/transcript/name-match.test.mjs scripts/transcript/physical-education.test.mjs scripts/transcript/course-composition.test.mjs",
+    "test:curriculum": "node --test scripts/llm/validate.test.mjs scripts/llm/structured-audit.test.mjs scripts/llm/client.test.mjs",
+    "test:application": "node --test scripts/transcript/application.test.mjs scripts/transcript/import-draft.test.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",
     "element-plus": "^2.14.8",
+    "jszip": "^3.10.2",
     "pinia": "^4.1.0",
     "vue": "^3.5.44",
     "vue-router": "^5.5.0"
@@ -19,6 +29,9 @@
     "@types/node": "^24.19.2",
     "@vitejs/plugin-vue": "^6.0.10",
     "@vue/tsconfig": "^0.9.1",
+    "@xmldom/xmldom": "^0.9.12",
+    "ajv": "^8.20.0",
+    "pdfjs-dist": "^6.5.438",
     "typescript": "~6.0.3",
     "vite": "^8.3.6",
     "vue-tsc": "^3.3.14"

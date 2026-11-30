@@ -44,13 +44,11 @@ export function studyStatusLabel(value: string | null | undefined) {
   return labels[value] ?? value
 }
 
-/** 空值显示为未提供。数字 0 会保留。 */
 export function displayProvided(value: string | number | null | undefined) {
   if (value === null || value === undefined || value === '') return '未提供'
   return String(value)
 }
 
-/** 成绩空值显示为破折号，0 和文字成绩原样保留。 */
 export function formatScore(value: number | string | null | undefined) {
   if (value === null || value === undefined || value === '') return '—'
   return String(value)
@@ -68,7 +66,7 @@ export function countOrUnknown(value: number | null | undefined) {
 }
 
 export function planVersionLabel(version: string | null | undefined) {
-  if (!version) return ''
+  if (!version || version === '-') return '-'
   return version.endsWith('版') ? version : `${version}版`
 }
 
@@ -95,6 +93,7 @@ export function courseKindLabel(value: CourseKind) {
 
 export function ruleTypeLabel(value: RuleType) {
   const labels: Record<RuleType, string> = {
+    expression: '结构化规则',
     credits: '最低学分',
     required_courses: '指定必修课',
     min_courses: '最低门数',
@@ -104,6 +103,7 @@ export function ruleTypeLabel(value: RuleType) {
 }
 
 export function formatMeasure(value: number, unit: MeasureUnit) {
+  if (unit === 'percent') return `${value}%`
   if (unit === 'credit') return `${value} 学分`
   if (unit === 'course') return `${value} 门`
   return '—'

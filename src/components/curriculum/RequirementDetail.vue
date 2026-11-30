@@ -17,12 +17,12 @@ const props = defineProps<{
   categories: CourseCategory[]
   courses: PlanCourse[]
   resetKey: number
+  evidence: string[]
 }>()
 
 const emit = defineEmits<{
   select: [id: string]
   openCourse: [course: PlanCourse]
-  openEvidence: []
 }>()
 
 const chain = computed(() => [...ancestorIds(props.categories, props.category.id), props.category.id])
@@ -58,6 +58,7 @@ function titleOf(id: string) {
       <h2 id="cp-category-title">{{ categoryTitle(category) }}</h2>
       <span v-if="statusLabel" :class="categoryBadgeClass(category)">{{ statusLabel }}</span>
     </div>
+    <p v-if="category.completionCourseId" class="cp-caption completion-progress">必修 {{ courses.length }} 门 · 已通过 {{ courses.filter(course => course.studyStatus === 'passed').length }} 门</p>
     <div class="cp-rule">
       <div v-show="showCredits" class="cp-stats">
         <div class="cp-stat">
@@ -89,7 +90,10 @@ function titleOf(id: string) {
         <div class="cp-rule-fill" :style="{ width: `${percent}%` }"></div>
       </div>
       <div class="cp-rule-bottom">
-        <button type="button" class="cp-link cursor-interaction" @click="emit('openEvidence')">查看规则依据</button>
+        <el-popover :trigger="['hover', 'focus']" placement="bottom-start" :width="300" :show-after="120">
+          <template #reference><button id="cp-rule-evidence" type="button" class="cp-link cursor-interaction">查看规则依据</button></template>
+          <p v-for="line in evidence" :key="line">{{ line }}</p>
+        </el-popover>
       </div>
     </div>
     <section v-show="children.length > 0" class="cp-child-section" aria-label="子类要求">
@@ -119,3 +123,7 @@ function titleOf(id: string) {
     />
   </section>
 </template>
+
+<style scoped>
+.completion-progress { padding: 0 18px; }
+</style>

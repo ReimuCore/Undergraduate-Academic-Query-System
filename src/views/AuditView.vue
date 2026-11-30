@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
-import { CURRENT_ACADEMIC_YEAR, auditCourseRecords, calculateAcademicAudit, descendantRecords } from '@/services/academicAudit'
+import { computed, nextTick, ref } from 'vue'
+import { auditCourseRecords, calculateAcademicAudit, descendantRecords } from '@/services/academicAudit'
 import type { AuditCourseRecord, AuditStudyStatus } from '@/services/academicAudit'
 import { useAcademicStore } from '@/stores/academic'
 import type { AttemptInput, PlanCourse } from '@/types'
-import { formatAcademicTerm } from '@/utils/format'
+import { formatAcademicTerm, ruleStatusLabel } from '@/utils/format'
+import { flattenRuleEvaluation } from '@/services/structuredAudit'
+import CourseNameNotice from '@/components/CourseNameNotice.vue'
 
 const store = useAcademicStore()
-const route = useRoute()
-const search = ref('')
 const filter = ref<'backlog' | 'failed' | 'not_taken' | 'studying'>('backlog')
 const openYears = ref<string[]>([])
-const conditionsOpen = ref(false)
 const feedback = ref('')
 const editError = ref('')
 const editingId = ref('')
@@ -27,8 +25,17 @@ const editorDialog = ref<HTMLDialogElement | null>(null)
 const audit = computed(() => {
   const plan = store.selectedPlan
   if (!plan) return null
-  return calculateAcademicAudit(plan, store.attempts)
+  const date = new Date()
+  const year = date.getFullYear() - (date.getMonth() < 8 ? 1 : 0)
+  return calculateAcademicAudit(plan, store.attempts, year + '-' + (year + 1), store.report?.ruleResults)
 })
+
+const requiredChecks = computed(() => store.personalMode
+  ? (store.report?.ruleResults ?? []).flatMap((rule) => rule.courseChecks).filter((course) => course.state !== 'completed')
+  : [])
+const pendingRules = computed(() => store.personalMode
+  ? (store.report?.ruleResults ?? []).filter((rule) => rule.ruleType === 'unsupported' || rule.status === 'pending')
+  : [])
 
 const records = computed(() => {
   const plan = store.selectedPlan
@@ -50,12 +57,7 @@ const visibleRows = computed(() => {
   const current = audit.value
   if (!current) return []
   const pool = filter.value === 'studying' ? current.studying : current.backlog
-  const keyword = search.value.trim().toLowerCase()
-  return pool.filter((row) => {
-    const statusMatches = filter.value === 'backlog' || filter.value === 'studying' || row.studyStatus === filter.value
-    const text = `${row.courseName} ${row.courseCode}`.toLowerCase()
-    return statusMatches && (!keyword || text.includes(keyword))
-  })
+  return pool.filter((row) => filter.value === 'backlog' || filter.value === 'studying' || row.studyStatus === filter.value)
 })
 
 const yearGroups = computed(() => {
@@ -91,21 +93,11 @@ const methodItems = computed(() => {
     '这是总量比较。其他类别超额学分可能提高比例，必修未完成与分类条件仍单独列出，转绿也不代表毕业条件全部满足。',
     '选修阶段额度暂按“已到建议学年的课程池学分与本组要求取较小值”估算；方向二选一只计一次。',
     '95%及以上绿色、60%及以下深红，中间连续变色。这两个阈值是进度提示，不是学校规定。',
-    '通识、个性化等要求缺少建议学年，未擅自补齐时间。课堂教学父子要求另有8学分差异，也未虚构其学年。',
+    '缺少建议学年的要求暂不列入阶段目标，仍会参与毕业审核。',
     '未修和在修不计已获学分；低于60分不计通过。文字成绩沿源修读状态处理，不擅自换算分数。',
-    '姓名、入学年级与方案适用关系含演示设定。此页按原始建议学年比较，不据此推断真实在读年级。',
+    '方案只标明相对学期时，根据导入时填写的入学年级计算建议学年。',
   ]
 })
-
-watch(() => yearGroups.value.map((group) => group.year).join('|'), (key) => {
-  const years = key ? key.split('|') : []
-  const first = years[0]
-  if (first && !years.some((year) => openYears.value.includes(year))) openYears.value = [...openYears.value, first]
-}, { immediate: true })
-
-watch(() => route.query.category, (category) => {
-  if (typeof category === 'string' && category) revealConditions()
-}, { immediate: true })
 
 function formatCredit(value: number | null | undefined) {
   if (value == null || !Number.isFinite(value)) return '—'
@@ -142,14 +134,6 @@ function yearOpen(year: string) {
 
 function toggleYear(year: string) {
   openYears.value = yearOpen(year) ? openYears.value.filter((item) => item !== year) : [...openYears.value, year]
-}
-
-function revealConditions() {
-  conditionsOpen.value = true
-  const motion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  void nextTick(() => {
-    document.getElementById('au-conditions-toggle')?.scrollIntoView({ behavior: motion ? 'instant' : 'smooth', block: 'nearest' })
-  })
 }
 
 function showDialog(dialog: HTMLDialogElement | null) {
@@ -196,20 +180,21 @@ function parseSuggested(value: string | null | undefined) {
   return { year: match[1] ?? null, semester: Number(match[2]) }
 }
 
-function buildInput(course: PlanCourse, status: 'graded' | 'studying', score: number): AttemptInput {
-  const existing = store.attempts.find((item) => item.id === course.id) ?? [...store.attempts].reverse().find((item) => item.courseCode === course.code)
+function buildInput(course: PlanCourse, status: 'graded' | 'studying', score: number, existing?: typeof store.attempts[number]): AttemptInput {
   const parsed = parseSuggested(course.suggestedSemester)
   const passed = status === 'graded' && score >= 60
+  const credits = existing?.originalCredits ?? course.credits
+  const recognition = store.personalMode ? (passed && credits > 0 ? 'recognized' : 'unspecified') : existing?.recognitionStatus ?? 'unspecified'
   return {
-    courseCode: course.code,
-    courseName: course.name,
-    originalCredits: course.credits,
+    courseCode: store.personalMode ? existing?.courseCode ?? course.code : course.code,
+    courseName: store.personalMode ? existing?.courseName ?? course.name : course.name,
+    originalCredits: store.personalMode ? credits : course.credits,
     semester: existing?.semester || formatAcademicTerm(parsed.year, parsed.semester) || '时间待核实',
     gradeDisplay: status === 'graded' ? String(score) : '',
     outcome: status === 'graded' ? (passed ? 'passed' : 'failed') : 'in_progress',
-    recognitionStatus: existing?.recognitionStatus ?? 'unspecified',
-    recognizedCourseId: existing?.recognizedCourseId ?? null,
-    recognizedCredits: existing?.recognizedCredits ?? 0,
+    recognitionStatus: recognition,
+    recognizedCourseId: store.personalMode ? course.id : existing?.recognizedCourseId ?? null,
+    recognizedCredits: store.personalMode ? (recognition === 'recognized' ? credits : 0) : existing?.recognizedCredits ?? 0,
     reason: existing?.reason ?? '',
     source: existing?.source || '学业情况查询',
     categoryId: course.categoryId,
@@ -244,8 +229,10 @@ async function saveEditor() {
         editError.value = '请填写0–100之间的最终成绩。'
         return
       }
-      const existing = store.attempts.find((item) => item.id === course.id) ?? [...store.attempts].reverse().find((item) => item.courseCode === course.code)
-      const input = JSON.parse(JSON.stringify(buildInput(course, editStatus.value, score))) as AttemptInput
+      const existing = store.personalMode
+        ? store.attempts.find((item) => item.id === row.attemptId)
+        : store.attempts.find((item) => item.id === course.id) ?? [...store.attempts].reverse().find((item) => item.courseCode === course.code)
+      const input = JSON.parse(JSON.stringify(buildInput(course, editStatus.value, score, existing))) as AttemptInput
       await store.saveAttempt(input, existing?.id)
     }
     feedback.value = `${course.name}记录已更新，进度与清单已同步重算。`
@@ -271,9 +258,21 @@ function exportReport() {
     ['当前已获总学分', current.stage.earned],
     ['阶段总量进度', current.stage.ratio == null ? '暂无目标' : `${current.stage.ratio.toFixed(1)}%`],
     ['毕业总学分', `${current.graduation.earned}/${current.graduation.required}`],
+    [], ['毕业分类要求', '已获学分', '要求学分', '状态'],
+    ...current.graduation.classifications.map(item => [item.name, item.earned, item.required, item.note]),
+    [], ['未纳入阶段估算的要求', '毕业学分要求', '原因'],
+    ...current.unplannedRequirements.map(item => [item.name, item.credits, item.reason]),
+    [], ['规则路径', '状态', '当前值', '要求值', '单位', '说明'],
+    ...(store.report?.ruleResults ?? []).flatMap(rule => rule.evaluation ? flattenRuleEvaluation(rule.evaluation).map(item => [item.path, ruleStatusLabel(item.status), item.actual, item.required, item.unit, item.explanation]) : [[rule.name, ruleStatusLabel(rule.status), rule.actualValue, rule.requiredValue, rule.unit, rule.explanation]]),
     [],
     ['往年建议修读的必修课程', '课程代码', '学分', '建议学年', '当前记录', '最终成绩'],
     ...current.backlog.concat(current.studying).map((row) => [row.courseName, row.courseCode, row.credits, row.suggestedAcademicYear, statusText(row.studyStatus), row.maximumGrade ?? '']),
+    ...(store.personalMode ? [
+      [],
+      ['尚未确认完成的必修课程', '课程代码', '学分', '说明'],
+      ...requiredChecks.value.map((course) => [course.name, course.code, course.credits, course.detail]),
+      ...pendingRules.value.map((rule) => [rule.name, rule.explanation]),
+    ] : []),
   ]
   const content = rows.map((row) => row.map(csvCell).join(',')).join('\r\n')
   const blob = new Blob(['\uFEFF', content], { type: 'text/csv;charset=utf-8' })
@@ -296,7 +295,6 @@ function exportReport() {
       <div class="au-heading">
         <div>
           <h1>毕业审核</h1>
-          <p class="au-subtitle">跟踪当前学业进度，成绩与方案变化后自动更新</p>
         </div>
         <div class="au-actions">
           <button type="button" class="au-button" @click="openMethod">计算口径</button>
@@ -304,26 +302,26 @@ function exportReport() {
         </div>
       </div>
       <div class="au-context">
-        <span>当前学年 {{ displayYear(CURRENT_ACADEMIC_YEAR) }} · 统计往年建议修读目标</span>
         <span class="au-live">已自动计算</span>
       </div>
       <section class="au-hero" aria-label="阶段学分进度与毕业总学分">
         <div class="au-stage">
-          <div class="au-small-heading">阶段学分进度<span class="au-estimate">估算</span></div>
+          <div class="au-small-heading">阶段学分进度</div>
           <div class="au-risk-number">
             <div class="au-percent">{{ audit.stage.ratio == null ? '—' : audit.stage.ratio.toFixed(1) }}<span>%</span></div>
             <span class="au-risk-badge">{{ audit.stage.risk.label }}</span>
           </div>
           <div class="au-stage-stats">
-            <div class="au-stage-stat"><p>往年建议目标</p><strong>{{ formatCredit(audit.stage.target) }}</strong><span>学分</span></div>
+            <el-popover :trigger="['hover', 'focus']" placement="bottom-start" :fallback-placements="['bottom-end', 'bottom']" :width="280" :show-after="120" content="该建议目标仅包括必修课程和部分选修课程，因此照常偏低。">
+              <template #reference><div class="au-stage-stat au-stage-target" tabindex="0"><p>往年建议目标</p><strong>{{ formatCredit(audit.stage.target) }}</strong><span>学分</span></div></template>
+            </el-popover>
             <div class="au-stage-stat"><p>当前已获总学分</p><strong>{{ formatCredit(audit.stage.earned) }}</strong><span>学分</span></div>
             <div class="au-stage-stat"><p>阶段总量差额</p><strong>{{ formatCredit(audit.stage.missing) }}</strong><span>学分</span></div>
           </div>
-          <p class="au-stage-note">部分要求缺少建议学年，阶段目标按已知部分估算。</p>
         </div>
         <div class="au-graduation">
           <p class="au-small-heading">毕业总学分</p>
-          <div class="au-grad-value">{{ formatCredit(audit.graduation.earned) }} <span>/ {{ formatCredit(audit.graduation.required) }}</span></div>
+          <div class="au-grad-value">{{ formatCredit(audit.graduation.earned) }} <span>/ {{ store.selectedPlan?.totalCreditsKnown === false ? '-' : formatCredit(audit.graduation.required) }}</span></div>
           <div
             class="au-grad-track"
             role="progressbar"
@@ -334,9 +332,6 @@ function exportReport() {
           >
             <div class="au-grad-fill" :style="{ width: `${gradWidth}%` }"></div>
           </div>
-          <p class="au-grad-caption">距离总学分要求还差 <strong>{{ formatCredit(audit.graduation.missing) }}</strong> 学分</p>
-          <p class="au-grad-note">总量进度转绿后，仍需完成具体课程与分类条件。</p>
-          <button type="button" class="au-link" @click="revealConditions">查看毕业分类要求</button>
         </div>
       </section>
 
@@ -344,12 +339,7 @@ function exportReport() {
         <div class="au-section-head">
           <div>
             <h2 id="au-backlog-title">往年必修待完成</h2>
-            <p class="au-section-note">
-              <strong>{{ audit.backlog.length }}门 · {{ formatCredit(audit.breakdown.backlogCredits) }}学分</strong>
-              未通过或未修<template v-if="audit.studying.length">，另有{{ audit.studying.length }}门在修</template>
-            </p>
           </div>
-          <input v-model="search" class="au-search" type="search" aria-label="搜索往年待完成课程名称或代码" placeholder="搜索课程或代码">
         </div>
         <div class="au-filters" role="group" aria-label="筛选往年课程状态">
           <button type="button" class="au-filter" :aria-pressed="filter === 'backlog'" @click="filter = 'backlog'">待完成<span>{{ counts.backlog }}</span></button>
@@ -359,7 +349,7 @@ function exportReport() {
         </div>
         <div>
           <p v-if="yearGroups.length === 0" class="au-empty">
-            {{ search.trim() ? '没有匹配的课程。' : filter === 'studying' ? '往年必修目前没有在修记录。' : '当前筛选下没有往年待完成课程。' }}
+            {{ filter === 'studying' ? '往年必修目前没有在修记录。' : '当前筛选下没有往年待完成课程。' }}
           </p>
           <section v-for="group in yearGroups" :key="group.year" class="au-year">
             <button
@@ -379,11 +369,10 @@ function exportReport() {
               <div class="au-year-clip">
                 <table class="au-table" :aria-label="`${group.year}学年往年必修课程`">
                   <colgroup><col><col><col><col></colgroup>
-                  <thead><tr><th scope="col">课程</th><th scope="col">学分</th><th scope="col">当前记录</th><th scope="col">操作</th></tr></thead>
                   <tbody>
                     <tr v-for="row in group.rows" :key="row.id">
                       <td class="au-course-cell">
-                        <div class="au-course-name">{{ row.courseName }}</div>
+                        <div class="au-course-name">{{ row.courseName }}<CourseNameNotice :course-id="row.id" /></div>
                         <div class="au-course-meta">{{ row.courseCode }} · 建议第{{ row.suggestedSemester || '—' }}学期<span class="au-mobile-credit"> · {{ formatCredit(row.credits) }}学分</span></div>
                       </td>
                       <td class="au-credit-cell">{{ formatCredit(row.credits) }}</td>
@@ -404,10 +393,8 @@ function exportReport() {
       <section class="au-box" aria-labelledby="au-quota-title">
         <div class="au-section-head">
           <div>
-            <h2 id="au-quota-title">选修额度</h2>
-            <p class="au-section-note">
-              {{ pendingQuotas.length ? `按分组补足，当前阶段待修${formatCredit(audit.breakdown.quotaMissing)}学分；无需修完整个选修池` : '已知阶段选修额度已满足。' }}
-            </p>
+            <h2 id="au-quota-title">选修课程</h2>
+            <p class="au-section-note">待修 {{ formatCredit(audit.breakdown.quotaMissing) }} 学分</p>
           </div>
         </div>
         <div class="au-quota-list">
@@ -416,29 +403,21 @@ function exportReport() {
               {{ unit.name }}
               <small>{{ unit.kind === 'alternative' ? '两个方向任选其一，额度只计一次' : '按本组额度选修' }}</small>
             </div>
-            <div class="au-quota-values">已获 {{ formatCredit(unit.earned) }} / {{ formatCredit(unit.target) }}<br>待修 <strong>{{ formatCredit(unit.missing) }}学分</strong></div>
+            <div class="au-quota-values">{{ formatCredit(unit.earned) }} / {{ formatCredit(unit.target) }}<br>待修 <strong>{{ formatCredit(unit.missing) }}学分</strong></div>
             <button type="button" class="au-link" @click="openQuota(unit.id, unit.name)">查看课程</button>
           </div>
         </div>
       </section>
 
-      <section class="au-box" aria-label="毕业分类要求">
-        <button id="au-conditions-toggle" type="button" class="au-classification-toggle" :aria-expanded="conditionsOpen" aria-controls="au-conditions" @click="conditionsOpen = !conditionsOpen">
-          <span>毕业分类要求</span>
-          <span>{{ conditionsOpen ? '收起' : '展开查看' }}</span>
-        </button>
-        <div id="au-conditions" class="au-conditions" :data-open="conditionsOpen" :inert="conditionsOpen ? undefined : true">
-          <div class="au-condition-clip">
-            <div v-for="item in audit.graduation.classifications" :key="item.id" class="au-condition-row">
-              <span>{{ item.name }}</span>
-              <span class="au-condition-ratio">{{ formatCredit(item.earned) }} / {{ formatCredit(item.required) }}学分</span>
-              <span class="au-condition-status" :class="{ 'is-met': item.met }">{{ item.note }}</span>
-            </div>
-          </div>
+      <section v-if="requiredChecks.length" class="au-box" aria-labelledby="au-import-required">
+        <div class="au-section-head"><h2 id="au-import-required">尚未确认完成的必修课（{{ requiredChecks.length }}）</h2></div>
+        <div v-for="course in requiredChecks" :key="course.courseId" class="au-condition-row">
+          <span>{{ course.name }}<CourseNameNotice :course-id="course.courseId" /> · {{ course.code }}</span>
+          <span class="au-condition-ratio">{{ formatCredit(course.credits) }} 学分</span>
+          <span class="au-condition-status">{{ course.detail.startsWith('已修读但未通过') ? '未通过' : course.detail }}</span>
         </div>
       </section>
       <p v-show="feedback" class="au-feedback" role="status">{{ feedback }}</p>
-      <p class="au-footer">当前学年不列入往年待完成清单；预警颜色用于提示进度，具体毕业条件分别检查。</p>
     </main>
 
     <dialog ref="infoDialog" class="au-dialog" aria-labelledby="au-info-title" @click="closeIfBackdrop">
@@ -493,3 +472,12 @@ function exportReport() {
     </dialog>
   </div>
 </template>
+
+<style scoped>
+#academic-audit-live .au-rule-review { grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr) auto; align-items: start; }
+.au-rule-review > span:nth-child(2) { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6; }
+#academic-audit-live .au-unplanned-row { grid-template-columns: minmax(140px, 1fr) 70px minmax(0, 2fr); }
+@media (max-width: 640px) {
+  #academic-audit-live .au-rule-review, #academic-audit-live .au-unplanned-row { grid-template-columns: 1fr; }
+}
+</style>

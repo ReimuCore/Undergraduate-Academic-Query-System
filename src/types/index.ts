@@ -1,4 +1,4 @@
-/** 本地演示数据的结构版本。不兼容时丢弃缓存并恢复示例档案。 */
+/** 本地档案的结构版本。不兼容时回到未导入状态。 */
 export const SCHEMA_VERSION = 3
 
 export const STORAGE_KEY = 'uaqs.academic.v3'
@@ -9,25 +9,18 @@ export type AttemptOutcome = 'passed' | 'failed' | 'in_progress' | 'pending_grad
 /** 认定状态。unspecified 表示该字段没有提供。 */
 export type RecognitionStatus = 'recognized' | 'pending' | 'excluded' | 'unspecified'
 
-/** 数字、文字或空值。 */
 export type ScoreValue = number | string | null
 
 export type AuditBasis = 'source_snapshot' | 'local_simulation'
 
-/** 单条毕业规则的审核结论。 */
 export type RuleStatus = 'met' | 'unmet' | 'pending'
 
 export type PlanStatus = 'draft' | 'confirmed'
 
-/**
- * credits：类别最低学分
- * required_courses：指定必修课
- * min_courses：最低门数
- * unsupported：演示计算器未实现，审核时保持待确认
- */
-export type RuleType = 'credits' | 'required_courses' | 'min_courses' | 'unsupported'
+/** unsupported 保持待确认，不视为满足。 */
+export type RuleType = 'credits' | 'required_courses' | 'min_courses' | 'unsupported' | 'expression'
 
-export type MeasureUnit = 'credit' | 'course' | 'none'
+export type MeasureUnit = 'credit' | 'course' | 'percent' | 'none'
 
 export type CourseKind = 'required' | 'elective'
 
@@ -39,7 +32,6 @@ export interface StudentProfile {
   major: string | null
   enrollmentYear: number | null
   selectedPlanId: string
-  /** 没有绩点时为 null。 */
   gpa: number | null
 }
 
@@ -50,15 +42,10 @@ export interface CourseAttempt {
   courseName: string
   originalCredits: number
   semester: string
-  /** 数字或“优秀”“合格”等文字。 */
   gradeDisplay: string
   outcome: AttemptOutcome
   recognitionStatus: RecognitionStatus
-  /**
-   * 认定到的方案课程 id。
-   * 已认定时必须由用户显式选择；不按课程名称自动匹配。
-   * 不计入的记录也可以保存对应课程，仅用于追溯，不计学分。
-   */
+  /** 对应的方案课程；excluded 记录可保留关联，但不计学分。 */
   recognizedCourseId: string | null
   recognizedCredits: number
   reason: string
@@ -78,6 +65,22 @@ export interface CourseAttempt {
   courseNature: string | null
   studyStatusSource: string | null
   requirementGroupPath: string[]
+  /** 教务原始记录标识；同一课程的多次考试各自保留。 */
+  sourceRecordId?: string
+  transcriptMatch?: 'matched' | 'name_match' | 'physical_education' | 'component' | 'category' | 'open_elective' | 'outside_plan' | 'review' | 'manual'
+  /** 仅计算时生成，不写入原始成绩。 */
+  derivedFromCourseIds?: string[]
+  codeMismatchPending?: boolean
+  nameMismatchPending?: boolean
+  transcriptNotes?: string[]
+  transcriptFields?: Record<string, string>
+  sourceCourseGroup?: string | null
+  examType?: string | null
+  weightedGradePoint?: number | null
+  gradeNote?: string | null
+  teachingClass?: string | null
+  candidateCourseIds?: string[]
+  classificationReview?: string | null
 }
 
 export interface SourceReference {
@@ -85,11 +88,12 @@ export interface SourceReference {
   fileName: string
   location: string
   excerpt: string
-  /** 始终为示例摘录，不表示学校正式文件。 */
-  isDemo: true
+  isDemo: boolean
 }
 
 export interface CourseCategory {
+  completionCourseId?: string
+  academicRole?: 'classroom' | 'practical' | 'professional_elective' | 'general_elective' | 'personalized'
   id: string
   name: string
   parentId: string | null
@@ -99,6 +103,8 @@ export interface CourseCategory {
   description: string
   sourceEarnedCredits?: number | null
   sourceMissingCredits?: number | null
+  sourceCourseCount?: number | null
+  sourcePassedCourseCount?: number | null
   childOperator?: 'AND' | 'OR' | null
   sourceIndicator?: string | null
   showCreditValues?: boolean
@@ -112,6 +118,15 @@ export interface CourseGroup {
 }
 
 export interface PlanCourse {
+  completionParentId?: string
+  completionChildIds?: string[]
+  recordKind?: 'catalog_only' | 'course_summary'
+  requirementGroupPath?: string[]
+  transcriptSummary?: {
+    recordCount: number; bestAttemptId: string | null; maximumGrade: ScoreValue; makeupGrade: ScoreValue; retakeGrade: ScoreValue
+    gradePoint: number | null; gradeAcademicYear: string | null; gradeSemester: number | null
+  }
+  creditsKnown?: boolean
   id: string
   code: string
   name: string
@@ -123,9 +138,13 @@ export interface PlanCourse {
   sourceCourseCategory?: string | null
   studyStatus?: string | null
   courseNatureLabel?: string | null
+  /** 成绩单上的课程按类别计入，没有对应的方案课程。 */
+  importedExtra?: boolean
 }
 
 export interface GraduationRule {
+  completionCourseId?: string
+  expression?: import('./structured').RuleExpression
   id: string
   categoryId: string
   name: string
@@ -140,6 +159,10 @@ export interface GraduationRule {
 }
 
 export interface CurriculumPlan {
+  structured?: import('./structured').StructuredPlan
+  rootCategoryId?: string
+  totalCreditsKnown?: boolean
+  ruleSelections?: Record<string, number>
   id: string
   name: string
   major: string
@@ -179,6 +202,7 @@ export interface RelatedAttemptInfo {
 }
 
 export interface AuditRuleResult {
+  evaluation?: import('./structured').RuleEvaluation
   ruleId: string
   categoryId: string
   categoryName: string
@@ -196,6 +220,7 @@ export interface AuditRuleResult {
 }
 
 export interface CategoryProgress {
+  courseCounts?: CourseStatusCounts
   categoryId: string
   name: string
   requiredCredits: number | null
@@ -266,6 +291,7 @@ export interface AuditReport {
 }
 
 export interface AppState {
+  importRevision?: number
   schemaVersion: number
   student: StudentProfile
   attempts: CourseAttempt[]
@@ -287,6 +313,19 @@ export interface AttemptInput {
   recognizedCredits: number
   reason: string
   source: string
+  sourceRecordId?: string
+  transcriptMatch?: CourseAttempt['transcriptMatch']
+  codeMismatchPending?: boolean
+  nameMismatchPending?: boolean
+  transcriptNotes?: string[]
+  transcriptFields?: Record<string, string>
+  sourceCourseGroup?: string | null
+  examType?: string | null
+  weightedGradePoint?: number | null
+  gradeNote?: string | null
+  teachingClass?: string | null
+  candidateCourseIds?: string[]
+  classificationReview?: string | null
   categoryId: string
   maximumGrade?: ScoreValue
   grade?: ScoreValue

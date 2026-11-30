@@ -1,23 +1,26 @@
 <script setup lang="ts">
 import { calculatePassedAverage } from '@/services/scoreStats'
+import { inferStudentIdentity } from '@/services/imports/classification'
 import { useAcademicStore } from '@/stores/academic'
 import { computed, onUnmounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
 
 const store = useAcademicStore()
 const router = useRouter()
-const detailId = ref<'mean' | 'gpa' | null>(null)
-const lastTrigger = ref<HTMLElement | null>(null)
+const meanPopover = ref<{ hide: () => void } | null>(null)
+const gpaPopover = ref<{ hide: () => void } | null>(null)
 
 const summary = computed(() => store.report?.summary ?? null)
 const progress = computed(() => store.report?.categoryProgress ?? [])
-const average = computed(() => calculatePassedAverage(store.attempts))
+const average = computed(() => calculatePassedAverage(store.attempts, store.selectedPlan ?? undefined))
 
-const identityLine = computed(() => {
+const identity = computed(() => {
   const student = store.student
-  if (!student) return ''
-  const year = student.enrollmentYear == null ? '' : `${student.enrollmentYear}级`
-  return [student.name, student.major, year].filter(Boolean).join(' · ')
+  return {
+    name: inferStudentIdentity(store.attempts).name || student?.name || '-',
+    major: student?.major || store.selectedPlan?.major || '-',
+    year: student?.enrollmentYear == null ? '-' : `${student.enrollmentYear}级`,
+  }
 })
 
 const creditPercent = computed(() => {
@@ -40,7 +43,6 @@ const ringDash = computed(() => {
 })
 
 const gpaValue = computed(() => summary.value?.gpa ?? store.student?.gpa ?? null)
-const gpaSource = computed(() => (summary.value?.basis === 'local_simulation' || store.reportStale ? '快照值' : '教务记录'))
 const studyingCount = computed(() => summary.value?.courseCounts?.studying ?? 0)
 const mappingCount = computed(() => summary.value?.pendingRecognitionCount ?? 0)
 
@@ -48,18 +50,21 @@ function categoryOf(id: string) {
   return progress.value.find((item) => item.categoryId === id) ?? null
 }
 
-const topGroups = computed(() => ['classroom', 'practical'].map((id) => categoryOf(id)).filter((item) => item != null))
+const topGroups = computed(() => {
+  const plan = store.selectedPlan
+  if (plan?.structured) return progress.value.filter(item => plan.categories.some(category => category.id === item.categoryId && category.parentId === plan.rootCategoryId))
+  return ['classroom', 'practical'].map(id => categoryOf(id)).filter(item => item != null)
+})
 
 const classroomChildren = computed(() => {
   const ids = new Set(
-    (store.selectedPlan?.categories ?? []).filter((item) => item.parentId === 'classroom').map((item) => item.id),
+    (store.selectedPlan?.categories ?? []).filter((item) => item.parentId === (store.selectedPlan?.categories.find(category => category.academicRole === 'classroom')?.id ?? 'classroom')).map((item) => item.id),
   )
   return progress.value.filter((item) => ids.has(item.categoryId))
 })
 
-function childStatus(id: string, earned: number, required: number | null, status: string) {
+function childStatus(id: string, _earned: number, _required: number | null, status: string) {
   if (id === 'general_elective' && categoryOf('five_histories')?.status === 'unmet') return '缺五史课'
-  if (required != null && earned + 0.001 >= required && status !== 'unmet') return '已满足'
   if (status === 'met') return '已满足'
   if (status === 'pending') return '待核实'
   return '未满足'
@@ -83,61 +88,12 @@ interface FocusItem {
 }
 
 const focusItems = computed<FocusItem[]>(() => {
-  const items: FocusItem[] = []
-  const five = categoryOf('five_histories')
-  const general = categoryOf('general_elective')
-  if (five?.requiredCredits != null && five.recognizedCredits + 0.001 < five.requiredCredits) {
-    const gap = Math.round((five.requiredCredits - five.recognizedCredits) * 10) / 10
-    const generalMet = general?.requiredCredits != null && general.recognizedCredits + 0.001 >= general.requiredCredits
-    items.push({
-      id: 'five-histories',
-      title: `五史课待修 ${gap} 学分`,
-      detail: generalMet ? '通识总学分已够，仍需完成这一类别。' : '这一类别尚未完成。',
-      action: '查看要求',
-      categoryId: 'five_histories',
-    })
-  }
-  if (mappingCount.value > 0) {
-    items.push({
-      id: 'mappings',
-      title: `核实 ${mappingCount.value} 组课程对应`,
-      detail: '部分已修课程与方案中的课程代码不同。',
-      action: '查看课程',
-      categoryId: 'major',
-    })
-  }
-  const internship = practiceState('CST035')
-  const thesis = practiceState('CST063')
-  if (internship !== 'passed' || thesis !== 'passed') {
-    const internshipText = internship === 'passed' ? '' : internship === 'not_taken' ? '毕业实习未修' : '毕业实习未通过'
-    const thesisText = thesis === 'passed' ? '' : thesis === 'not_taken' ? '毕业设计未修' : '毕业设计未通过'
-    const title = internship !== 'passed' && thesis !== 'passed'
-      ? '毕业实习与毕业设计尚未完成'
-      : internship !== 'passed'
-        ? '毕业实习尚未完成'
-        : '毕业设计尚未完成'
-    items.push({
-      id: 'practice',
-      title,
-      detail: `${[internshipText, thesisText].filter(Boolean).join('，')}。`,
-      action: '查看实践要求',
-      categoryId: 'practical',
-    })
-  }
-  return items.slice(0, 3)
+  const pending = mappingCount.value
+  const rules = store.report?.ruleResults.filter(rule => rule.status !== 'met') ?? []
+  const items = rules.slice(0, pending ? 2 : 3).map(rule => ({ id: rule.ruleId, title: rule.name, detail: rule.explanation, action: '查看审核', categoryId: rule.categoryId }))
+  if (pending) items.unshift({ id: 'mappings', title: '核对 ' + pending + ' 门课程的对应关系', detail: '确认后更新各页的学分与进度。', action: '核对课程', categoryId: '' })
+  return items
 })
-
-function practiceState(code: string) {
-  const attempt = store.attempts.find((item) => item.courseCode === code)
-  if (attempt?.outcome === 'passed') return 'passed'
-  if (attempt?.outcome === 'failed') return 'failed'
-  if (attempt?.outcome === 'in_progress') return 'studying'
-  const course = store.selectedPlan?.courses.find((item) => item.code === code)
-  if (course?.studyStatus === 'passed') return 'passed'
-  if (course?.studyStatus === 'failed') return 'failed'
-  if (course?.studyStatus === 'studying') return 'studying'
-  return 'not_taken'
-}
 
 const classroomOpen = ref(false)
 const panelRef = ref<HTMLElement | null>(null)
@@ -230,46 +186,15 @@ function openAudit(categoryId?: string) {
   void router.push(categoryId ? { path: '/audit', query: { tab: 'details', category: categoryId } } : '/audit')
 }
 
-function openDetail(id: 'mean' | 'gpa', event: MouseEvent) {
-  detailId.value = id
-  lastTrigger.value = event.currentTarget instanceof HTMLElement ? event.currentTarget : null
-}
-
-function closeDetail() {
-  detailId.value = null
-  lastTrigger.value?.focus()
+function openFocus(item: FocusItem) {
+  if (store.personalMode && item.id === 'mappings') void router.push('/personal')
+  else openAudit(item.categoryId)
 }
 
 function formatScore(value: number | null) {
   return value == null ? '—' : value.toFixed(2)
 }
 
-const detailTitle = computed(() => {
-  if (detailId.value === 'mean') return '已通过课程均分的统计口径'
-  if (detailId.value === 'gpa') return '平均学分绩点来源'
-  return ''
-})
-
-const detailLines = computed(() => {
-  if (detailId.value === 'mean') {
-    const row = average.value
-    if (row.average == null) return ['当前没有可计入均分的课程。未过、未修、在修不参与。']
-    return [
-      `仅纳入状态为已修、最大成绩为60分及以上有效数值、学分大于0的课程。当前共${row.courseCount}门，${row.credits}学分。`,
-      `按“最大成绩×课程学分”的合计除以纳入课程的学分合计，${row.weightedTotal}÷${row.credits}=${formatScore(row.average)}分。`,
-      '未过、未修、在修课程全部排除。补考或重修通过的课程采用该行最大成绩，不使用未通过的首次成绩重复计入。',
-      '“及格”“优秀”等文字成绩没有确定的百分制换算规则，暂不计入数值均分；0学分课程不参与学分加权。',
-    ]
-  }
-  if (detailId.value === 'gpa') {
-    return [
-      `${formatScore(gpaValue.value)}来自${store.recordsUpdatedAt}学业情况页面的GPA汇总。`,
-      '当前缺少完整的官方绩点统计和课程重修计入规则，因此保留教务记录值。',
-      '均分试算与教务GPA各自保留统计口径，不将两者直接换算。',
-    ]
-  }
-  return []
-})
 </script>
 
 <template>
@@ -277,26 +202,24 @@ const detailLines = computed(() => {
     <div class="aq-heading">
       <div>
         <h1>学业概览</h1>
-        <p class="aq-identity">{{ identityLine }}</p>
+        <p class="aq-identity" style="display: flex; flex-wrap: wrap; gap: 4px 18px"><span>{{ identity.name }}</span><span>{{ identity.major }}</span><span>{{ identity.year }}</span></p>
       </div>
-      <button type="button" class="aq-button aq-button-primary cursor-interaction" @click="openAudit()">查看毕业审核</button>
     </div>
 
     <template v-if="summary">
       <section class="aq-grades-grid" aria-label="学分与学习成绩">
         <article class="aq-grade-card aq-grade-credit">
           <p class="aq-grade-head">已获学分 / 毕业要求</p>
-          <div class="aq-credit-value"><strong>{{ summary.recognizedCredits }}</strong><span>/ {{ summary.requiredCredits }} 学分</span></div>
+          <div class="aq-credit-value"><strong>{{ summary.recognizedCredits }}</strong><span>/ {{ store.selectedPlan?.totalCreditsKnown === false ? '-' : summary.requiredCredits }} 学分</span></div>
           <div>
             <div class="aq-track" role="progressbar" aria-label="学分完成进度" :aria-valuenow="summary.recognizedCredits" aria-valuemin="0" :aria-valuemax="summary.requiredCredits">
               <div class="aq-fill" :style="{ width: barWidth(summary.recognizedCredits, summary.requiredCredits) }"></div>
             </div>
-            <div class="aq-credit-caption"><span>完成 {{ creditPercent }}%</span><span>差额 {{ creditGap }}</span></div>
-            <p class="aq-credit-small">在修学分尚未计入</p>
+            <div class="aq-credit-caption"><span>完成 {{ store.selectedPlan?.totalCreditsKnown === false ? '-' : creditPercent + '%' }}</span><span>差额 {{ store.selectedPlan?.totalCreditsKnown === false ? '-' : creditGap }}</span></div>
           </div>
         </article>
         <article class="aq-grade-card">
-          <div class="aq-grade-head"><span>已通过课程均分</span><span class="aq-grade-tag">试算</span></div>
+          <div class="aq-grade-head"><span>已通过课程均分</span></div>
           <div class="aq-ring">
             <svg viewBox="0 0 120 120" role="img" :aria-label="`已通过课程学分加权均分${formatScore(average.average)}分，仅纳入60分及以上的有效数值成绩`">
               <circle cx="60" cy="60" r="50" fill="none" stroke="var(--aq-bg)" stroke-width="7"></circle>
@@ -304,12 +227,25 @@ const detailLines = computed(() => {
             </svg>
             <div class="aq-ring-value" aria-hidden="true"><strong>{{ formatScore(average.average) }}</strong><span v-if="average.average != null">分 / 100</span></div>
           </div>
-          <div class="aq-grade-foot"><span>学分加权</span><button type="button" class="aq-link cursor-interaction" @click="openDetail('mean', $event)">统计口径</button></div>
+          <div class="aq-grade-foot aq-grade-actions">
+            <el-popover ref="meanPopover" :trigger="['hover', 'focus', 'click']" placement="bottom-end" :width="280" :show-after="120" :hide-after="100" popper-class="overview-score-popover">
+              <template #reference><button type="button" class="aq-link cursor-interaction" @keydown.esc="meanPopover?.hide()">统计口径</button></template>
+              <p>每门课取最高分，再按学分算平均。学分越多，占比越大。</p>
+              <p>只算已通过的数字成绩，文字成绩和 0 学分课程不计入。</p>
+            </el-popover>
+          </div>
         </article>
         <article class="aq-grade-card">
-          <div class="aq-grade-head"><span>平均学分绩点</span><span class="aq-grade-tag">GPA</span></div>
+          <div class="aq-grade-head"><span>平均学分绩点</span></div>
           <div class="aq-gpa-value">{{ gpaValue ?? '—' }}</div>
-          <div class="aq-grade-foot"><span>{{ gpaSource }}</span><button type="button" class="aq-link cursor-interaction" @click="openDetail('gpa', $event)">查看来源</button></div>
+          <div class="aq-grade-foot aq-grade-actions">
+            <el-popover ref="gpaPopover" :trigger="['hover', 'focus', 'click']" placement="bottom-end" :width="280" :show-after="120" :hide-after="100" popper-class="overview-score-popover">
+              <template #reference><button type="button" class="aq-link cursor-interaction" @keydown.esc="gpaPopover?.hide()">查看来源</button></template>
+              <p>取成绩单中每门课最高分对应的绩点，再按学分算平均。</p>
+              <p>未通过的课程也计入；作废、缓考等未出分记录不计入。</p>
+              <p v-if="gpaValue == null">部分课程缺少绩点，暂无法计算。</p>
+            </el-popover>
+          </div>
         </article>
       </section>
       <div class="aq-substats">
@@ -327,17 +263,8 @@ const detailLines = computed(() => {
             <h3>{{ item.title }}</h3>
             <p>{{ item.detail }}</p>
           </div>
-          <button type="button" class="aq-link cursor-interaction" @click="openAudit(item.categoryId)">{{ item.action }}</button>
+          <button type="button" class="aq-link cursor-interaction" @click="openFocus(item)">{{ item.action }}</button>
         </div>
-      </section>
-      <section class="aq-detail" :hidden="detailId == null" aria-live="polite">
-        <div class="aq-section-head">
-          <h3>{{ detailTitle }}</h3>
-          <button type="button" class="aq-link cursor-interaction" @click="closeDetail">收起</button>
-        </div>
-        <ul>
-          <li v-for="line in detailLines" :key="line">{{ line }}</li>
-        </ul>
       </section>
       <section class="aq-section" aria-labelledby="aq-progress-title">
         <div class="aq-section-head"><h2 id="aq-progress-title">课程类别进度</h2></div>
@@ -347,7 +274,7 @@ const detailLines = computed(() => {
             <div class="aq-fill" :style="{ width: barWidth(item.recognizedCredits, item.requiredCredits) }"></div>
           </div>
         </div>
-        <div class="aq-expand" :class="{ 'is-open': classroomOpen }">
+      <div v-if="classroomChildren.length" class="aq-expand" :class="{ 'is-open': classroomOpen }">
           <button type="button" class="aq-expand-toggle cursor-interaction" :aria-expanded="classroomOpen" @click="toggleClassroom">
             <svg ref="arrowRef" class="aq-expand-arrow" xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
             展开课堂教学分类
@@ -372,10 +299,13 @@ const detailLines = computed(() => {
           </div>
         </div>
       </section>
-      <footer class="aq-footer">
-        <span>数据更新于 {{ store.recordsUpdatedAt }}</span>
-        <span>模拟审核结果仅供学业安排参考</span>
-      </footer>
     </template>
   </div>
 </template>
+
+<style>
+#academic-clarity .aq-grade-actions { justify-content: flex-end; }
+.overview-score-popover { max-width: calc(100vw - 24px); }
+.overview-score-popover p { margin: 0; font-size: 12px; line-height: 1.7; }
+.overview-score-popover p + p { margin-top: 8px; }
+</style>

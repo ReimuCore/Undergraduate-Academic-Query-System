@@ -52,6 +52,7 @@ export function categoryStatusText(category: CourseCategory) {
   if (planNodeKind(category) === 'information') return '待核实'
   if (category.showCreditValues !== true) return '课程分组'
   if (category.sourceIndicator === 'node_not_passed') return '子类未满足'
+  if (category.sourceIndicator === 'rules_pending') return '细则待核对'
   return creditsMet(category) ? '学分已满足' : '学分未满'
 }
 
@@ -66,10 +67,8 @@ export function categoryDescription(category: CourseCategory, childCount: number
   if (kind === 'information') return '完成情况请在实践教学中查看；活动认定结果待核实。'
   if (kind === 'course_collection') return '此处展示未归入主修分组的其他课程记录。'
   if (category.showCreditValues !== true) return '选择下方子类，查看对应的学分要求和课程。'
-  if (category.id === 'general_elective') return '总学分已满足，仍需完成五史课1学分。'
-  if (category.childOperator === 'OR') return '以下两个方向任选其一完成，当前尚未指定方向。'
+  if (category.childOperator === 'OR') return '以下分支任选其一满足，具体选择关系见学分细则规则树。'
   if (childCount > 0) return '各子类条件需分别满足，不能仅用其他类别的超额学分抵扣。'
-  if (category.id === 'personalized') return '本类别学分要求已满足；课程池中仍可包含未通过记录。'
   return '按本组最低学分要求完成，在修课程通过后计入已获学分。'
 }
 

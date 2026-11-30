@@ -11,6 +11,16 @@ node_modules
 dist
 dist-ssr
 *.local
+.local/
+llm.config.local.json
+.env
+.env.*
+!.env.example
+
+# Local comparison checkout and duplicate delivery copies
+/personal-file-import/
+/项目交付资料/
+/测试数据/*.zip
 
 # Editor directories and files
 .vscode/*

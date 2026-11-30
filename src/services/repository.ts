@@ -1,22 +1,106 @@
-import { createSeedState } from '@/mocks/demoData'
-import { migrateDemoMetadata } from '@/mocks/snapshotData'
+import { createEmptyState, hasImportedFiles } from './emptyState'
 import { SCHEMA_VERSION, STORAGE_KEY } from '@/types'
 import type { AppState, AuditReport, CourseAttempt, CurriculumPlan, StudentProfile } from '@/types'
+import { refreshImportedReport } from './imports/personalReport'
+import { IMPORT_REVISION } from './imports/classification'
 
 let memory: AppState | null = null
+const PERSONAL_KEY = 'uaqs.academic.profiles.v1'
+let activePersonalId: string | null | undefined
+
+interface SavedProfiles {
+  selectedId: string | null
+  profiles: AppState[]
+}
+
+function readProfiles(): SavedProfiles {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(PERSONAL_KEY) || '{}') as Partial<SavedProfiles> | null
+    const profiles = Array.isArray(parsed?.profiles) ? parsed.profiles.filter(isAppState).filter(hasImportedFiles) : []
+    const selectedId = profiles.find((state) => state.student.id === parsed?.selectedId)?.student.id ?? null
+    let upgraded = false
+    for (const profile of profiles) if (profile.importRevision !== IMPORT_REVISION) {
+      refreshImportedReport(profile); upgraded = true
+    }
+    if (upgraded) {
+      try { writeProfiles({ selectedId, profiles }) }
+      catch { /* 存储暂不可写时仍展示当前档案，不把升级失败当作没有档案。 */ }
+    }
+    return { selectedId, profiles }
+  } catch {
+    return { selectedId: null, profiles: [] }
+  }
+}
+
+function writeProfiles(value: SavedProfiles) {
+  try {
+    localStorage.setItem(PERSONAL_KEY, JSON.stringify(value))
+  } catch {
+    throw new Error('无法写入浏览器本地存储，档案没有保存')
+  }
+}
+
+export function listProfiles() {
+  return readProfiles().profiles.map(({ student }) => ({ id: student.id, name: student.name }))
+}
+
+export function selectProfile(id: string | null) {
+  const saved = readProfiles()
+  if (id && !saved.profiles.some((state) => state.student.id === id)) throw new Error('找不到该个人档案')
+  writeProfiles({ ...saved, selectedId: id })
+  activePersonalId = id
+  return structuredClone(readState())
+}
+
+export function addProfile(state: AppState) {
+  if (!hasImportedFiles(state)) throw new Error('请先导入培养方案和成绩单')
+  const saved = readProfiles()
+  const next = structuredClone(state)
+  if (saved.profiles.some(profile => profile.student.id === next.student.id)) throw new Error('该档案已保存，请重新解析后再导入')
+  refreshImportedReport(next)
+  writeProfiles({ selectedId: next.student.id, profiles: [...saved.profiles, next] })
+  activePersonalId = next.student.id
+  return next
+}
+
+export function deleteProfile(id: string) {
+  const saved = readProfiles()
+  const current = activePersonalId === undefined ? saved.selectedId : activePersonalId
+  const profiles = saved.profiles.filter((state) => state.student.id !== id)
+  const selectedId = saved.selectedId === id ? null : saved.selectedId
+  writeProfiles({ selectedId, profiles })
+  activePersonalId = current === id ? null : current
+  return structuredClone(readState())
+}
 
 export function readState() {
   if (!memory) memory = loadFromStorage()
+  const saved = readProfiles()
+  if (activePersonalId === undefined) activePersonalId = saved.selectedId
+  if (activePersonalId) {
+    const personal = saved.profiles.find((state) => state.student.id === activePersonalId)
+    if (!personal) throw new Error('当前档案已被删除，请切换档案')
+    return personal
+  }
   return memory
 }
 
 export function writeState(state: AppState) {
-  memory = state
+  if (activePersonalId) {
+    const saved = readProfiles()
+    if (state.student.id !== activePersonalId || !saved.profiles.some((profile) => profile.student.id === activePersonalId)) {
+      throw new Error('当前档案已变化，请重新操作')
+    }
+    refreshImportedReport(state)
+    writeProfiles({ ...saved, profiles: saved.profiles.map((profile) => profile.student.id === activePersonalId ? state : profile) })
+    return
+  }
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch {
-    throw new Error('无法写入浏览器本地存储，演示数据没有保存成功')
+    throw new Error('无法写入浏览器本地存储，数据没有保存成功')
   }
+  memory = state
 }
 
 export function updateState(mutator: (draft: AppState) => void) {
@@ -24,12 +108,6 @@ export function updateState(mutator: (draft: AppState) => void) {
   mutator(draft)
   writeState(draft)
   return structuredClone(draft)
-}
-
-export function resetToSeed() {
-  const seed = createSeedState()
-  writeState(seed)
-  return structuredClone(seed)
 }
 
 /** 成绩变化后只把旧报告标成过期，不在这里改写审核结论。 */
@@ -47,31 +125,23 @@ export function markReportStale(state: AppState) {
 function loadFromStorage(): AppState {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
-    if (!raw) return persistSeed()
+    if (!raw) return persistEmpty()
     const parsed: unknown = JSON.parse(raw)
-    if (!isAppState(parsed)) return persistSeed()
-    const migrated = migrateDemoMetadata(parsed)
-    if (JSON.stringify(migrated) !== raw) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated))
-      } catch {
-        // 迁移结果仍可在本次打开时使用。
-      }
-    }
-    return migrated
+    if (!isAppState(parsed) || !hasImportedFiles(parsed)) return persistEmpty()
+    return parsed
   } catch {
-    return persistSeed()
+    return persistEmpty()
   }
 }
 
-function persistSeed() {
-  const seed = createSeedState()
+function persistEmpty() {
+  const state = createEmptyState()
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(seed))
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state))
   } catch {
-    // 存储不可用时仍返回内存中的示例，页面可以继续演示。
+    // 存储不可用时仍展示空白占位状态。
   }
-  return seed
+  return state
 }
 
 function isAppState(value: unknown): value is AppState {
@@ -89,7 +159,7 @@ function isAppState(value: unknown): value is AppState {
 function isStudent(value: unknown): value is StudentProfile {
   if (!value || typeof value !== 'object') return false
   const student = value as StudentProfile
-  return Boolean(student.id && student.name && student.studentNumber && student.selectedPlanId)
+  return Boolean(student.id && student.name && student.studentNumber && typeof student.selectedPlanId === 'string')
 }
 
 function isAttempt(value: unknown): value is CourseAttempt {

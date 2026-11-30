@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { snapshotFieldsOf } from '@/mocks/snapshotData'
+import { attemptFieldsOf } from '@/utils/attempt'
 import { useAcademicStore } from '@/stores/academic'
 import type { AttemptInput, AttemptOutcome, CourseAttempt, RecognitionStatus, ScoreValue } from '@/types'
 import { useIsNarrow } from '@/composables/useIsNarrow'
@@ -28,7 +28,7 @@ const emptyForm = (): AttemptInput => ({
   recognizedCourseId: null,
   recognizedCredits: 0,
   reason: '',
-  source: '手动录入（示例）',
+  source: '手动录入',
   categoryId: store.selectedPlan?.categories[0]?.id ?? '',
 })
 
@@ -39,7 +39,7 @@ const visible = computed({
 })
 const width = computed(() => (isNarrow.value ? '94%' : '680px'))
 const title = computed(() => (props.attempt ? '编辑修读记录' : '新增修读记录'))
-const semesterOptions = ['2023-2024-1', '2023-2024-2', '2024-2025-1', '2024-2025-2', '2025-2026-1', '2025-2026-2']
+const semesterOptions = computed(() => [...new Set(store.attempts.map(row => row.semester).filter(Boolean))])
 const outcomeOptions: AttemptOutcome[] = ['passed', 'failed', 'in_progress', 'pending_grade']
 const recognitionOptions: RecognitionStatus[] = ['unspecified', 'recognized', 'pending', 'excluded']
 
@@ -85,7 +85,7 @@ async function submit() {
   if (errors.value.length > 0) return
   try {
     await store.saveAttempt({
-      ...snapshotFieldsOf(props.attempt),
+      ...attemptFieldsOf(props.attempt),
       ...form,
       grade: parseScore(form.gradeDisplay),
     }, props.attempt?.id)

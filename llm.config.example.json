@@ -1,0 +1,11 @@
+{
+  "baseUrl": "",
+  "model": "",
+  "apiKey": "",
+  "apiKeyEnv": "UAQS_LLM_API_KEY",
+  "responseFormat": "json_object",
+  "reasoningEffort": null,
+  "maxTokens": 16384,
+  "temperature": 0,
+  "timeoutMs": 180000
+}

@@ -1,17 +1,65 @@
 import type { AppState } from '@/types'
-import { markReportStale, readState, resetToSeed, updateState } from './repository'
+import { assignCourse } from './imports/personalState'
+import { addProfile, deleteProfile, listProfiles, markRecordsChanged, markReportStale, readState, selectProfile, updateState } from './repository'
 import { wait } from './wait'
+import { findRuleExpression } from './structuredAudit'
+import { confirmCourseNameMatch } from './imports/classification'
 
-/** 学生档案与全量快照。接入 FastAPI 时替换本文件，页面继续调用这些函数。 */
+export function confirmCourseNameMapping(code: string, targetId: string) {
+  return updateState(state => {
+    const plan = state.plans.find(plan => plan.id === state.student.selectedPlanId)
+    if (!plan) throw new Error('当前档案没有培养方案')
+    confirmCourseNameMatch(plan, state.attempts, code, targetId)
+    markRecordsChanged(state)
+  })
+}
+
+export function updateImportedProfileInfo(name: string, institution?: string) {
+  return updateState(state => {
+    state.student.name = name.trim() || state.student.name
+    if (institution != null) state.student.institution = institution.trim() || '-'
+    markRecordsChanged(state)
+  })
+}
+
 
 export async function loadState(): Promise<AppState> {
   await wait(80)
   return structuredClone(readState())
 }
 
-export async function resetDemo(): Promise<AppState> {
-  await wait(200)
-  return resetToSeed()
+export { listProfiles }
+
+export function switchProfile(id: string | null) {
+  return selectProfile(id)
+}
+
+export function saveImportedProfile(state: AppState) {
+  return addProfile(state)
+}
+
+export function removeImportedProfile(id: string) {
+  return deleteProfile(id)
+}
+
+export function updateCourseMapping(code: string, courseId: string, categoryId: string) {
+  return updateState((state) => {
+    assignCourse(state, code, courseId, categoryId)
+    markRecordsChanged(state)
+  })
+}
+
+export function updateRuleSelection(ruleId: string, index: number | null) {
+  return updateState(state => {
+    const plan = state.plans.find(plan => plan.id === state.student.selectedPlanId)
+    const expression = plan ? findRuleExpression(plan, ruleId) : null
+    if (!plan || expression?.op !== 'OR') throw new Error('找不到可选择的规则分支')
+    if (index != null && (!Number.isInteger(index) || index < 0 || index >= expression.children.length)) throw new Error('规则分支无效')
+    plan.ruleSelections ??= {}
+    if (index == null) delete plan.ruleSelections[ruleId]
+    else plan.ruleSelections[ruleId] = index
+    markRecordsChanged(state)
+  })
 }
 
 export async function selectPlan(planId: string): Promise<AppState> {

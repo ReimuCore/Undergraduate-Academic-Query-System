@@ -1,18 +1,21 @@
 import type { AppState } from '@/types'
 import { displayProvided, formatMeasure, formatNow, planVersionLabel, ruleStatusLabel } from '@/utils/format'
-import { calculateSnapshotAudit } from '@/mocks/snapshotData'
+import { calculateAudit } from './auditCalculator'
 import { updateState } from './repository'
 import { wait } from './wait'
+import { isImportedPlan } from './imports/personalState'
 
-/** 审核与导出。接入 FastAPI 后，runAudit 改为请求后端，不再调用本地计算器。 */
 
 export async function runAudit() {
   await wait(700)
   return updateState((state) => {
     const plan = state.plans.find((item) => item.id === state.student.selectedPlanId)
     if (!plan) throw new Error('还没有选择培养方案')
+    if (!state.attempts.length) throw new Error('请先导入成绩单')
     if (plan.status !== 'confirmed') throw new Error('只能对已确认的培养方案执行审核')
-    state.report = calculateSnapshotAudit({
+    if (isImportedPlan(plan)) return // 保存个人档案时会重算。
+    state.report = calculateAudit({
+      student: state.student,
       attempts: state.attempts,
       plan,
       recordsVersion: state.recordsVersion,

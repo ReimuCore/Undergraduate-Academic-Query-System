@@ -13,6 +13,9 @@ import type {
 } from '@/types'
 import { createId } from '@/utils/id'
 import { formatNow } from '@/utils/format'
+import { isImportedPlan } from './imports/personalState'
+import { effectiveCourseAttempts, groupAttempts } from './transcript'
+import { evaluateStructuredPlan, structuredCategoryStates } from './structuredAudit'
 
 export interface AuditInput {
   student: StudentProfile
@@ -29,14 +32,12 @@ interface CountedCredit {
   attempt: CourseAttempt
 }
 
-/**
- * 演示用审核计算器。
- * 只统计“已通过 + 已认定”的记录；同一方案课程只计一次；待确认学分不计入。
- * 未实现的规则返回 pending，调用方应整体替换为后端审核结果。
- */
+/** 仅累计通过且已认定的课程；同课去重，未支持的规则保持 pending。 */
 export function calculateAudit(input: AuditInput): AuditReport {
+  input = { ...input, attempts: effectiveCourseAttempts(input.attempts, input.plan) }
+  if (input.plan.structured) return calculateStructuredAudit(input)
   const { attempts, plan } = input
-  const counted = collectCountedCredits(attempts)
+  const counted = collectCountedCredits(attempts, plan)
   const ruleResults = plan.rules.map((rule) => evaluateRule(rule, plan, attempts, counted))
   const categoryProgress = plan.categories.map((category) =>
     buildCategoryProgress(category, plan, attempts, counted, ruleResults),
@@ -73,11 +74,50 @@ export function calculateAudit(input: AuditInput): AuditReport {
   }
 }
 
-/** 同一认定课程保留学期较晚的一条已通过记录，避免重修重复计分。 */
-function collectCountedCredits(attempts: CourseAttempt[]) {
+function calculateStructuredAudit(input: AuditInput): AuditReport {
+  const { plan, attempts } = input, evaluated = evaluateStructuredPlan(plan, attempts), counted = collectCountedCredits(attempts, plan)
+  const ruleResults: AuditRuleResult[] = plan.rules.map(rule => {
+    if (!rule.expression) return evaluateRule(rule, plan, attempts, counted)
+    const evaluation = evaluated.evaluations.get(rule.id)!
+    return {
+      ruleId: rule.id, categoryId: rule.categoryId, categoryName: plan.categories.find(category => category.id === rule.categoryId)?.name ?? '培养要求',
+      name: rule.name, ruleType: 'expression', status: evaluation.status, requiredValue: evaluation.required ?? 0, actualValue: evaluation.actual ?? 0,
+      gapValue: Math.max(0, (evaluation.required ?? 0) - (evaluation.actual ?? 0)), unit: evaluation.unit, explanation: evaluation.explanation,
+      evaluation, sourceId: rule.sourceId, courseChecks: [], relatedAttempts: attempts.filter(attempt => attempt.recognizedCourseId && evaluation.courseIds.includes(attempt.recognizedCourseId)).map(attempt => describeAttempt(attempt, counted)),
+    }
+  })
+  const review = [...plan.structured!.issues.map(issue => issue.message)]
+  const nameMatches = new Set(attempts.filter(row => row.codeMismatchPending).map(row => row.courseCode))
+  if (nameMatches.size) review.push(nameMatches.size + ' 门同名异码课程待确认，当前按自动对应关系试算，点击课程名后的黄色圆点确认')
+  if (plan.totalCreditsKnown === false) review.push('原文毕业总学分尚未确定')
+  if (plan.courses.some(course => course.creditsKnown === false)) review.push('部分课程的原文学分尚未确定')
+  if (evaluated.transfersPending) review.push('跨方向抵用需先确认所选方向，存在多种抵用去向时需人工核对')
+  const categoryReview = [...new Set(attempts.filter(row => row.classificationReview).map(row => row.courseCode))]
+  if (categoryReview.length) review.push(categoryReview.length + ' 门通识课已计入总学分，具体子模块仍待核对')
+  if (review.length || !ruleResults.length) ruleResults.push({
+    ruleId: 'llm:data-review', categoryId: plan.rootCategoryId ?? '', categoryName: '培养方案', name: '培养方案待核对事项', ruleType: 'unsupported', status: 'pending', requiredValue: 0, actualValue: 0, gapValue: 0, unit: 'none',
+    explanation: review.join('；') || '尚未识别到可审核的主修要求', courseChecks: [], relatedAttempts: [], sourceId: '',
+  })
+  const categoryStates = structuredCategoryStates(plan, evaluated, ruleResults)
+  const categoryProgress: CategoryProgress[] = plan.categories.map(category => {
+    const earned = evaluated.categoryCredits.get(category.id) ?? 0, state = categoryStates.get(category.id)!
+    return { categoryId: category.id, name: category.name, requiredCredits: category.requiredCredits, recognizedCredits: earned, pendingCredits: sumPendingCredits(plan, attempts, category.id), countsTowardTotal: category.countsTowardTotal,
+      status: state.status, statusReason: state.reason, showCreditValues: category.showCreditValues, childOperator: category.childOperator }
+  })
+  return {
+    id: input.reportId ?? createId('report'), planId: plan.id, planName: plan.name, planVersion: plan.version, recordsVersion: input.recordsVersion,
+    generatedAt: input.generatedAt ?? formatNow(), stale: false, ruleResults, categoryProgress, risks: buildRisks(ruleResults, attempts),
+    summary: { metCount: ruleResults.filter(rule => rule.status === 'met').length, unmetCount: ruleResults.filter(rule => rule.status === 'unmet').length, pendingCount: ruleResults.filter(rule => rule.status === 'pending').length,
+      recognizedCredits: evaluated.graduationCredits, requiredCredits: plan.totalRequiredCredits, pendingCredits: 0, pendingRecognitionCount: new Set(attempts.filter(attempt => attempt.recognitionStatus === 'pending' || attempt.codeMismatchPending).map(attempt => attempt.courseCode)).size },
+  }
+}
+
+/** 同一认定课程只采用最高分记录的学分，历史修读记录保持完整。 */
+export function collectCountedCredits(attempts: CourseAttempt[], plan?: CurriculumPlan) {
   const counted = new Map<string, CountedCredit>()
-  const ordered = [...attempts].sort((left, right) => left.semester.localeCompare(right.semester))
-  for (const attempt of ordered) {
+  for (const group of groupAttempts(effectiveCourseAttempts(attempts, plan).filter(row => row.recognizedCourseId != null))) {
+    const attempt = group.best
+    if (!attempt || group.comparisonPending) continue
     if (!isCounted(attempt) || !attempt.recognizedCourseId) continue
     counted.set(attempt.recognizedCourseId, {
       courseId: attempt.recognizedCourseId,
@@ -92,7 +132,7 @@ function isCounted(attempt: CourseAttempt) {
   return attempt.outcome === 'passed'
     && attempt.recognitionStatus === 'recognized'
     && Boolean(attempt.recognizedCourseId)
-    && attempt.recognizedCredits > 0
+    && attempt.recognizedCredits >= 0
 }
 
 function evaluateRule(
@@ -200,7 +240,8 @@ function evaluateRequiredCourses(
       })
       continue
     }
-    const pending = related.find((attempt) => attempt.recognitionStatus === 'pending')
+    const pending = related.find((attempt) => attempt.recognitionStatus === 'pending'
+      || (isImportedPlan(plan) && attempt.recognitionStatus !== 'excluded' && attempt.outcome === 'pending_grade'))
     const failed = related.find((attempt) => attempt.outcome === 'failed')
     if (pending) {
       courseChecks.push({
@@ -218,7 +259,7 @@ function evaluateRequiredCourses(
         name: course.name,
         credits: course.credits,
         state: 'missing',
-        detail: failed.reason || '已修读但未通过，未认定学分',
+        detail: '已修读但未通过，最高成绩 ' + (failed.maximumGrade ?? '-') + '；未认定学分',
       })
     } else {
       courseChecks.push({
@@ -384,7 +425,12 @@ function buildRisks(ruleResults: AuditRuleResult[], attempts: CourseAttempt[]) {
   return risks.sort((left, right) => left.priority - right.priority || left.title.localeCompare(right.title, 'zh'))
 }
 
-function sumCountedCredits(plan: CurriculumPlan, counted: Map<string, CountedCredit>, categoryId: string) {
+function sumCountedCredits(plan: CurriculumPlan, counted: Map<string, CountedCredit>, categoryId: string): number {
+  const childIds = isImportedPlan(plan) ? plan.categories.filter((item) => item.parentId === categoryId).map((item) => item.id) : []
+  return directCountedCredits(plan, counted, categoryId) + childIds.reduce((total, child) => total + sumCountedCredits(plan, counted, child), 0)
+}
+
+function directCountedCredits(plan: CurriculumPlan, counted: Map<string, CountedCredit>, categoryId: string) {
   let sum = 0
   for (const item of counted.values()) {
     const course = plan.courses.find((planCourse) => planCourse.id === item.courseId)
@@ -394,14 +440,8 @@ function sumCountedCredits(plan: CurriculumPlan, counted: Map<string, CountedCre
 }
 
 function sumPendingCredits(plan: CurriculumPlan, attempts: CourseAttempt[], categoryId: string) {
-  const latest = new Map<string, CourseAttempt>()
-  const ordered = attemptsInCategory(plan, attempts, categoryId)
-    .filter((attempt) => attempt.recognitionStatus === 'pending')
-    .sort((left, right) => left.semester.localeCompare(right.semester))
-  for (const attempt of ordered) latest.set(attempt.courseCode, attempt)
-  let sum = 0
-  for (const attempt of latest.values()) sum += attempt.originalCredits
-  return sum
+  return groupAttempts(attemptsInCategory(plan, attempts, categoryId).filter(attempt => attempt.recognitionStatus === 'pending'))
+    .reduce((sum, group) => sum + (!group.comparisonPending ? group.best?.originalCredits ?? 0 : 0), 0)
 }
 
 function attemptsInCategory(plan: CurriculumPlan, attempts: CourseAttempt[], categoryId: string) {

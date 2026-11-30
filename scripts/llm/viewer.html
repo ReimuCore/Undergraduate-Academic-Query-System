@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>培养方案 · 结构化核对</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f4f6fa; color: #26364b; font: 14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif; }
+    main { max-width: 1460px; margin: 30px auto; padding: 0 26px; }
+    header, .toolbar, .card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    header { align-items: start; margin-bottom: 24px; }
+    h1 { font-size: 25px; margin: 0; font-weight: 650; } h2 { font-size: 20px; margin: 0; } h3 { font-size: 15px; margin: 0; }
+    p { margin: 6px 0; color: #69788d; } a { color: #2860c5; text-decoration: none; }
+    button, input, select { font: inherit; } button { cursor: pointer; }
+    .downloads { display: flex; gap: 20px; white-space: nowrap; padding-top: 10px; }
+    .layout { display: grid; grid-template-columns: 248px minmax(0,1fr); gap: 22px; }
+    aside, article { background: #fff; border: 1px solid #e1e7ef; border-radius: 12px; padding: 22px; min-width: 0; }
+    aside { align-self: start; display: grid; gap: 9px; padding: 16px; }
+    .file-label { color: #7b8798; font-size: 12px; overflow-wrap: anywhere; padding: 8px 3px 0; }
+    .plan { text-align: left; background: #fff; border: 1px solid #e1e7ef; border-radius: 7px; padding: 11px; color: inherit; }
+    .plan[aria-pressed="true"] { background: #eef4ff; border-color: #9fb9e8; color: #245fc1; }
+    .plan small { display: block; color: #69788d; } .stats { display: flex; flex-wrap: wrap; gap: 30px; margin: 17px 0; color: #69788d; }
+    .stats strong { font-size: 22px; color: #26364b; font-weight: 600; margin-right: 6px; }
+    .status { font-size: 12px; color: #3a6e58; } .error { color: #a33447; }
+    nav { display: flex; flex-wrap: wrap; gap: 24px; border-bottom: 1px solid #e1e7ef; margin-top: 16px; }
+    nav button { padding: 11px 0; border: 0; border-bottom: 2px solid transparent; background: transparent; color: #69788d; }
+    nav button[aria-selected="true"] { color: #245fc1; border-bottom-color: #245fc1; }
+    .content { padding-top: 20px; min-width: 0; } .table-wrap { overflow: auto; }
+    input, select, .tool { border: 1px solid #dbe2ed; background: #fff; border-radius: 6px; padding: 7px 10px; color: inherit; }
+    input { width: 100%; margin-bottom: 14px; } .toolbar { flex-wrap: wrap; margin-bottom: 16px; }
+    .toolbar > div { display: flex; gap: 8px; } .hint { font-size: 12px; color: #7a8798; }
+    .legend { background: #f7f9fc; border: 1px solid #e7ecf3; border-radius: 7px; padding: 10px 12px; margin-bottom: 16px; color: #65758b; font-size: 12px; }
+    .badge { display: inline-block; font-size: 11px; font-weight: 650; line-height: 1.5; padding: 2px 7px; border-radius: 4px; margin-right: 9px; vertical-align: 1px; }
+    .and { color: #2862a9; background: #eaf2fd; } .or { color: #7654b8; background: #f1ecfc; }
+    .choose { color: #0d7a77; background: #e7f5f1; } .credits, .course, .course_count, .ratio, .prerequisite { color: #52677c; background: #edf2f6; }
+    .review { color: #a76916; background: #fff3da; } .permission { color: #0d7a77; background: #e7f5f1; }
+    .group { margin-bottom: 24px; } .group-title { font-weight: 600; padding: 12px 0; }
+    .rule { border: 1px solid #e1e7ef; border-radius: 8px; padding: 14px 17px; margin-bottom: 12px; }
+    .card-head { align-items: start; font-weight: 600; } .rule-meta { color: #8390a0; font-size: 11px; white-space: nowrap; font-weight: 400; }
+.tree { --tree-indent: 19px; list-style: none; padding: 0 0 0 var(--tree-indent); margin: 10px 0 4px; display: flow-root; }
+.tree > li { position: relative; padding: 6px 0; }
+.tree > li::before { content: ""; position: absolute; left: calc(0px - var(--tree-indent)); top: 20px; width: 13px; height: 1px; background: #d4deeb; pointer-events: none; }
+.tree > li::after { content: ""; position: absolute; left: calc(0px - var(--tree-indent)); top: 0; bottom: 0; width: 1px; background: #d4deeb; pointer-events: none; }
+.tree > li:last-child::after { bottom: auto; height: 21px; }
+    summary { cursor: pointer; } .logic > summary { font-weight: 500; } .logic > summary::marker { color: #a4b1c2; }
+    .leaf-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px; }
+    .amount { color: #245fc1; font-weight: 600; margin-left: 7px; } .review-text { color: #956924; padding: 5px 0 0 40px; font-size: 12px; }
+    .selection { margin: 5px 0 0 38px; color: #758398; font-size: 12px; }
+    .selection summary { color: #647b99; } .course-list { margin-top: 6px; padding-left: 18px; max-height: 230px; overflow: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; } th, td { text-align: left; border-bottom: 1px solid #edf0f5; padding: 10px; vertical-align: top; }
+    th { background: #f8fafe; font-weight: 500; color: #69788d; white-space: nowrap; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 12px; line-height: 1.6; margin: 0; }
+    .issue { border-bottom: 1px solid #e1e7ef; padding: 12px 0; } .category-item { padding: 4px 0; }
+@media(max-width:800px) { main { margin: 18px auto; padding: 0 13px; } header { display: block; } .layout { grid-template-columns: 1fr; } article { padding: 16px; } .tree { --tree-indent: 14px; } .tree > li::before { width: 9px; } .selection { margin-left: 15px; } }
+  </style>
+</head>
+<body>
+<main>
+  <header><div><h1>培养方案 · 结构化核对</h1><p>核对课程、学分要求与选修关系。</p></div><div class="downloads"><a id="download-result" download>下载结构化数据</a><a id="download-report" download>下载校验报告</a></div></header>
+  <div class="layout"><aside id="plans" aria-label="选择培养方案"></aside><article>
+    <h2 id="title"></h2><p id="identity"></p><div class="stats" id="stats"></div><p id="status" role="status"></p>
+    <nav id="tabs" role="tablist" aria-label="查看内容"></nav><div class="content" id="content"></div>
+  </article></div>
+</main>
+<script type="module">
+  const content = document.getElementById('content');
+  const labels = { rules: '学分细则 · 规则树', categories: '学分分类', courses: '课程', transcript: '成绩单导入', issues: '待核对事项', json: '原始 JSON', report: '校验报告' };
+  const scopes = { major: '主修', minor: '辅修', second_major: '第二专业', program_design: '方案设计', unknown: '范围待核对' };
+  const opLabels = { AND: '全部满足', OR: '任一满足', CHOOSE: '选取分支', CREDITS: '学分', COURSE_COUNT: '门数', COURSE: '课程', RATIO: '比例', PREREQUISITE: '先修', REVIEW: '待核对' };
+  const entries = [];
+  let selected = 0, tab = 'rules', scope = 'major';
+  let transcript = null, uploading = false;
+  function el(tag, text, className) { const node = document.createElement(tag); if (text != null) node.textContent = text; if (className) node.className = className; return node; }
+  function button(text, handler, className = 'tool') { const node = el('button', text, className); node.type = 'button'; node.onclick = handler; return node; }
+  function badge(op, text = op) { return el('span', text, 'badge ' + op.toLowerCase()); }
+  async function json(url) { const response = await fetch(url); if (!response.ok) throw new Error('本地结果读取失败'); return response.json(); }
+  function table(headers, rows, parent = content) {
+    const wrap = el('div', null, 'table-wrap'), node = el('table'), head = node.createTHead().insertRow();
+    headers.forEach(label => head.append(el('th', label))); const body = node.createTBody();
+    rows.forEach(values => { const row = body.insertRow(); values.forEach(value => row.append(el('td', value ?? '—'))); });
+    wrap.append(node); parent.append(wrap);
+  }
+  function selectedCourses(selector, plan) {
+    const all = selector.kind === 'all';
+    const categoryIds = new Set(selector.categoryIds ?? []), courseIds = new Set(selector.courseIds ?? []);
+    for (const id of selector.poolIds ?? []) {
+      const pool = plan.coursePools?.find(pool => pool.id === id);
+      pool?.categoryIds.forEach(id => categoryIds.add(id)); pool?.courseIds.forEach(id => courseIds.add(id));
+    }
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const category of plan.categories) if (category.parentId && categoryIds.has(category.parentId) && !categoryIds.has(category.id)) { categoryIds.add(category.id); changed = true; }
+    }
+    const seen = new Set();
+    return plan.courses.filter(course => { const key = course.code ?? course.id; if (!(all || courseIds.has(course.id) || categoryIds.has(course.categoryId)) || seen.has(key)) return false; seen.add(key); return true; });
+  }
+  function selection(selector, plan, caption = '') {
+    const names = selector.kind === 'all' ? ['本方案全部课程'] : [
+      ...selector.categoryIds.map(id => plan.categories.find(row => row.id === id)?.name ?? id),
+      ...selector.poolIds.map(id => plan.coursePools?.find(row => row.id === id)?.name ?? id),
+      ...selector.courseIds.map(id => plan.courses.find(row => row.id === id)?.name ?? id),
+    ];
+    const details = el('details', null, 'selection');
+    details.append(el('summary', caption + names.join(' ∪ ') + ' · 查看课程集合'));
+    const list = el('ul', null, 'course-list'), courses = selectedCourses(selector, plan);
+    courses.forEach(course => list.append(el('li', [course.code, course.name, course.credits == null ? '学分未知' : course.credits + ' 学分'].filter(Boolean).join(' · '))));
+    if (!courses.length) list.append(el('li', '原文未提供这个类别的具体课程清单。'));
+    details.append(list); return details;
+  }
+  function expression(node, plan) {
+    const item = el('li');
+    if (node.children) {
+      const details = el('details', null, 'logic'); details.open = true;
+      const summary = el('summary'); summary.append(badge(node.op), document.createTextNode(node.label + ' · ' + opLabels[node.op]));
+      if (node.op === 'CHOOSE') summary.append(el('span', node.max === node.min ? '选 ' + node.min + ' 项' : '至少 ' + node.min + ' 项' + (node.max == null ? '' : '，至多 ' + node.max + ' 项'), 'amount'));
+      const children = el('ul', null, 'tree'); node.children.forEach(child => children.append(expression(child, plan)));
+      details.append(summary, children); item.append(details);
+    } else {
+      const line = el('div', null, 'leaf-line'); line.append(badge(node.op, opLabels[node.op]), el('span', node.label));
+      if (node.op === 'CREDITS') line.append(el('span', '≥ ' + node.min + ' 学分', 'amount'));
+      if (node.op === 'COURSE_COUNT') line.append(el('span', '≥ ' + node.min + ' 门' + (node.max == null ? '' : '，≤ ' + node.max + ' 门'), 'amount'));
+      if (node.op === 'RATIO') line.append(el('span', '≥ ' + node.minPercent + '%', 'amount'));
+      if (node.op === 'COURSE') { const course = plan.courses.find(course => course.id === node.courseId); line.append(el('span', course ? [course.code, course.name].filter(Boolean).join(' · ') : node.courseId, 'amount')); }
+      item.append(line);
+      if (node.selector) item.append(selection(node.selector, plan));
+      if (node.op === 'RATIO') item.append(selection(node.numerator, plan, '分子：'), selection(node.denominator, plan, '分母：'));
+      if (node.op === 'PREREQUISITE') {
+        const names = ids => ids.map(id => plan.courses.find(row => row.id === id)?.name ?? id).join('、');
+        item.append(el('div', names(node.beforeCourseIds) + ' → ' + names(node.afterCourseIds), 'selection'));
+      }
+      if (node.op === 'REVIEW') item.append(el('div', node.reason, 'review-text'));
+    }
+    return item;
+  }
+  function renderRules(plan) {
+    const toolbar = el('div', null, 'toolbar'), select = el('select'); select.setAttribute('aria-label', '规则适用范围');
+    [['all', '全部范围'], ...Object.entries(scopes)].forEach(([value, text]) => { const option = el('option', text); option.value = value; select.append(option); });
+    select.value = scope; select.onchange = () => { scope = select.value; render(); };
+    const actions = el('div');
+    actions.append(button('展开规则', () => content.querySelectorAll('details.logic').forEach(node => { node.open = true; })), button('收起规则', () => content.querySelectorAll('details.logic').forEach(node => { node.open = false; })));
+    toolbar.append(select, actions); content.append(toolbar);
+    content.append(el('div', 'AND 全部满足　·　OR 任一满足　·　CHOOSE 选取指定数量　·　待核对表示仍需人工确认。课程集合按并集去重，允许多修不代表可以重复计分。', 'legend'));
+    for (const [scopeKey, scopeName] of Object.entries(scopes)) {
+      if (scope !== 'all' && scope !== scopeKey) continue;
+      for (const modality of ['required', 'recommended']) {
+        const choice = node => !!node && (['OR', 'CHOOSE'].includes(node.op) || !!node.children?.some(choice));
+        const rules = plan.rules.filter(rule => rule.scope === scopeKey && rule.modality === modality).sort((a, b) => Number(choice(b.expression)) - Number(choice(a.expression))); if (!rules.length) continue;
+        const group = el('section', null, 'group'), heading = el('div', null, 'group-title');
+        heading.append(badge(modality === 'required' ? 'AND' : 'REVIEW', modality === 'required' ? 'AND' : '建议'), document.createTextNode(scopeName + (modality === 'required' ? ' · 以下要求均需满足' : ' · 修读建议')));
+        group.append(heading);
+        rules.forEach(rule => {
+          const card = el('section', null, 'rule'); card.dataset.ruleId = rule.id;
+          const heading = el('div', null, 'card-head'); heading.append(el('span', rule.name), el('span', scopeName + ' · ' + (modality === 'required' ? '要求' : '建议'), 'rule-meta')); card.append(heading);
+          if (rule.expression) { const tree = el('ul', null, 'tree'); tree.append(expression(rule.expression, plan)); card.append(tree); }
+          else card.append(el('p', '此结果为旧版文本规则，需要重新结构化。'));
+          group.append(card);
+        });
+        content.append(group);
+      }
+    }
+    if ((scope === 'all' || scope === 'major') && plan.creditTransfers?.length) {
+      const group = el('section', null, 'group'); group.append(el('div', '跨方向课程抵用', 'group-title'));
+      plan.creditTransfers.forEach(transfer => {
+        const poolName = id => plan.coursePools.find(row => row.id === id)?.name ?? id;
+        const target = plan.categories.find(row => row.id === transfer.toCategoryId)?.name ?? transfer.toCategoryId;
+        const card = el('section', null, 'rule'), line = el('div');
+        line.append(badge('permission', '允许抵用'), document.createTextNode('选择「' + poolName(transfer.whenPoolSelected) + '」时'));
+        card.append(line, el('p', '「' + poolName(transfer.fromPoolId) + '」的课程可计入「' + target + '」，同一课程只计一次学分。')); group.append(card);
+      }); content.append(group);
+    }
+  }
+  function renderCategories(plan) {
+    content.append(el('div', '分类树用于核对学分表的层级与小计。选修逻辑请查看规则树；父类和子类的学分不能直接重复相加。', 'legend'));
+    function node(category) {
+      const li = el('li'), details = el('details', null, 'logic'); details.open = true;
+      const summary = el('summary', category.name); summary.append(el('span', category.requiredCredits == null ? '未给定学分' : category.requiredCredits + ' 学分', 'amount')); details.append(summary);
+      if (category.description) details.append(el('p', category.description));
+      const children = plan.categories.filter(row => row.parentId === category.id);
+      if (children.length) { const list = el('ul', null, 'tree'); children.forEach(child => list.append(node(child))); details.append(list); }
+      li.append(details); return li;
+    }
+    const list = el('ul', null, 'tree'); plan.categories.filter(row => !row.parentId).forEach(category => list.append(node(category))); content.append(list);
+  }
+  function renderTranscript(entry) {
+    const file = el('input'); file.type = 'file'; file.accept = '.xlsx,.dbf,.txt'; file.disabled = uploading; file.setAttribute('aria-label', '选择教务成绩单');
+    content.append(el('p', '导入教务导出的 Excel、DBF 或 TXT，直接结构化，不经过语言模型。'), file);
+    file.onchange = async () => {
+      const selectedFile = file.files?.[0]; if (!selectedFile) return;
+      if (selectedFile.size > 10 * 1024 * 1024) { alert('成绩单不能超过 10 MB'); return; }
+      uploading = true; render();
+      try {
+        const response = await fetch('/transcript', { method: 'POST', headers: { 'Content-Type': 'application/octet-stream', 'X-File-Name': encodeURIComponent(selectedFile.name) }, body: selectedFile });
+        const data = await response.json(); if (!response.ok) throw new Error(data.error ?? '成绩单读取失败'); transcript = data;
+      } catch (error) { alert(error.message); }
+      finally { uploading = false; render(); }
+    };
+    if (uploading) content.append(el('p', '正在解析成绩单…'));
+    if (!transcript) return;
+    const view = transcript.views.find(view => view.key === entry.transcriptKey); if (!view) return;
+    const summary = view.summary, records = new Map(transcript.records.map(row => [row.id, row]));
+    content.append(el('p', transcript.filename + ' · 保留 ' + summary.recordCount + ' 条成绩 · ' + summary.courseCount + ' 门课程 · ' + summary.repeatCourseCount + ' 门有多次记录'));
+    const stats = el('div', null, 'stats');
+    [[summary.earnedCredits, '成绩单已获学分'], [summary.gpa ?? '—', '最高成绩加权绩点'], [summary.passedAverage ?? '—', '已通过数值均分']].forEach(([value, text]) => { const group = el('div'); group.append(el('strong', value), el('span', text)); stats.append(group); }); content.append(stats);
+    content.append(el('div', '同一课程只采用最高分记录的学分及教务绩点。绩点统计包含未通过及方案外课程；作废、缓考和待出分记录不参与计算。方案外与信息不一致的课程需另行核对，未自动计入毕业学分。同名异码保持分开。', 'legend'));
+    if (summary.comparisonPendingCount) content.append(el('p', summary.comparisonPendingCount + ' 门混合计分课程无法准确比较，需要核对后再汇总。', 'error'));
+    const toolbar = el('div', null, 'toolbar'), filter = el('select'); filter.setAttribute('aria-label', '成绩课程筛选');
+    [['all','全部课程'],['outside_plan','方案外'],['review','信息不一致'],['repeat','多次成绩']].forEach(([value,text]) => { const option = el('option',text); option.value = value; filter.append(option); });
+    const download = button('下载成绩结构化数据', () => {
+      const url = URL.createObjectURL(new Blob([JSON.stringify(transcript, null, 2)], { type: 'application/json' }));
+      const link = el('a'); link.href = url; link.download = 'transcript-structured.json'; link.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }); toolbar.append(filter, download); content.append(toolbar);
+    const search = el('input'); search.placeholder = '搜索成绩课程名称或代码'; search.setAttribute('aria-label', search.placeholder); content.append(search);
+    const container = el('div', null, 'table-wrap'); content.append(container);
+    function draw() {
+      container.replaceChildren(); const node = el('table'), header = node.createTHead().insertRow();
+      ['课程代码','课程名称','最高成绩','学分','绩点','课程对应','修读记录'].forEach(text => header.append(el('th', text))); const body = node.createTBody();
+      const keyword = search.value.trim().toLowerCase();
+      view.courseGroups.filter(group => (filter.value === 'all' || (filter.value === 'repeat' ? group.attemptIds.length > 1 : group.matchStatus === filter.value)) && (group.code + group.name).toLowerCase().includes(keyword)).forEach(group => {
+        const best = records.get(group.bestRecordId), row = body.insertRow();
+        [group.code,group.name,group.comparisonPending ? '待核对' : best?.grade ?? '—',best?.credits ?? '—',best?.gradePoint ?? '—'].forEach(value => row.append(el('td',value)));
+        const match = el('td'), status = { matched: '已对应', outside_plan: '方案外', review: '信息不一致' }[group.matchStatus];
+        match.append(badge(group.matchStatus === 'matched' ? 'permission' : 'review', status)); match.title = group.notes?.join('；') ?? ''; row.append(match);
+        const history = el('td'), details = el('details'); details.append(el('summary', group.attemptIds.length + ' 次成绩'));
+        const list = el('ul', null, 'course-list');
+        group.attemptIds.forEach(id => { const attempt = records.get(id); list.append(el('li', [attempt.academicYear + ' 第' + attempt.term + '学期', attempt.examType, '成绩 ' + (attempt.grade || '未出分'), '绩点 ' + (attempt.gradePoint ?? '—'), attempt.credits + ' 学分', attempt.invalid ? '作废' : id === group.bestRecordId ? '汇总采用' : '保留记录'].join(' · '))); });
+        details.append(list); history.append(details); row.append(history);
+      }); container.append(node);
+    }
+    filter.onchange = draw; search.oninput = draw; draw();
+  }
+  function render() {
+    const entry = entries[selected], plan = entry.plan;
+    document.getElementById('title').textContent = plan.name;
+    document.getElementById('identity').textContent = [plan.trainingType, plan.version == null ? null : plan.version + ' 版', plan.applicableYear == null ? null : '适用 ' + plan.applicableYear].filter(Boolean).join(' · ');
+    document.getElementById('download-result').href = entry.base + '/result.json'; document.getElementById('download-report').href = entry.base + '/validation.json';
+    const stats = document.getElementById('stats'); stats.replaceChildren();
+    [[plan.totalRequiredCredits ?? '—', '毕业学分'], [plan.courses.length, '门课程'], [plan.rules.length, '条规则']].forEach(([value, text]) => { const group = el('div'); group.append(el('strong', value), el('span', text)); stats.append(group); });
+    const status = document.getElementById('status'); status.className = entry.validation.valid ? 'status' : 'error';
+    status.textContent = entry.validation.valid ? '结构与引用校验通过 · 当前为模型提取草稿，规则含义仍需核对。' : '校验发现问题，请查看校验报告。';
+    document.querySelectorAll('.plan').forEach((node, index) => node.setAttribute('aria-pressed', String(index === selected)));
+    const tabs = document.getElementById('tabs'); tabs.replaceChildren();
+    Object.entries(labels).forEach(([key, text]) => { const node = button(text, () => { tab = key; render(); }, ''); node.setAttribute('role', 'tab'); node.setAttribute('aria-selected', String(tab === key)); tabs.append(node); });
+    content.replaceChildren();
+    if (tab === 'rules') renderRules(plan);
+    else if (tab === 'categories') renderCategories(plan);
+    else if (tab === 'transcript') renderTranscript(entry);
+    else if (tab === 'courses') {
+      const search = el('input'); search.placeholder = '按课程代码或名称搜索'; search.setAttribute('aria-label', search.placeholder);
+      const container = el('div');
+      const draw = () => { container.replaceChildren(); const keyword = search.value.trim().toLowerCase(); table(['代码', '课程名称', '学分', '性质', '所属类别', '学期'], plan.courses.filter(course => (course.code + ' ' + course.name).toLowerCase().includes(keyword)).map(course => [course.code, course.name, course.credits, { required: '必修', elective: '选修', unknown: '待核对' }[course.courseType], plan.categories.find(row => row.id === course.categoryId)?.name, course.suggestedSemester]), container); };
+      search.oninput = draw; content.append(search, container); draw();
+    } else if (tab === 'issues') {
+      if (!plan.issues.length) content.append(el('p', '未列出待核对事项。'));
+      plan.issues.forEach(issue => { const row = el('div', null, 'issue'); row.append(el('div', issue.message)); content.append(row); });
+    } else content.append(el('pre', JSON.stringify(tab === 'json' ? plan : entry.validation, null, 2)));
+  }
+  try {
+    const catalog = await json('/catalog.json');
+    for (const run of catalog) {
+      const base = '/runs/' + run.id;
+      const [result, validation] = await Promise.all(['result.json', 'validation.json'].map(name => json(base + '/' + name)));
+      const aside = window.document.getElementById('plans'); aside.append(el('div', run.filename, 'file-label'));
+      result.plans.forEach((plan, planIndex) => {
+        const index = entries.length; entries.push({ plan, result, validation, base, transcriptKey: run.id + ':' + planIndex });
+        const node = button(plan.major, () => { selected = index; render(); }, 'plan'); node.append(el('small', plan.trainingType)); aside.append(node);
+      });
+    }
+    render();
+  } catch (error) { content.textContent = error.message; }
+</script>
+</body>
+</html>

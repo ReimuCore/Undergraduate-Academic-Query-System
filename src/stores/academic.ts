@@ -1,4 +1,4 @@
-import { ElMessage, ElMessageBox } from 'element-plus'
+import { ElMessage } from 'element-plus'
 import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import * as auditService from '@/services/auditService'
@@ -7,6 +7,7 @@ import * as recordService from '@/services/recordService'
 import * as studentService from '@/services/studentService'
 import type { AppState, AttemptInput, CourseAttempt, CurriculumPlan } from '@/types'
 import { downloadText } from '@/utils/download'
+import { cloneData } from '@/utils/clone'
 
 export const useAcademicStore = defineStore('academic', () => {
   const ready = ref(false)
@@ -19,8 +20,11 @@ export const useAcademicStore = defineStore('academic', () => {
   const recordsVersion = ref(0)
   const report = ref<AppState['report']>(null)
   const importDialogOpen = ref(false)
+  const profiles = ref<ReturnType<typeof studentService.listProfiles>>([])
+  const personalMode = computed(() => profiles.value.some((profile) => profile.id === student.value?.id))
 
   const selectedPlan = computed(() => plans.value.find((plan) => plan.id === student.value?.selectedPlanId) ?? null)
+  const hasImportedData = computed(() => Boolean(selectedPlan.value?.courses.length && attempts.value.length && selectedPlan.value.sources.some(source => !source.isDemo)))
   const confirmedPlans = computed(() => plans.value.filter((plan) => plan.status === 'confirmed'))
 
   const reportStale = computed(() => {
@@ -33,12 +37,34 @@ export const useAcademicStore = defineStore('academic', () => {
   })
 
   function apply(state: AppState) {
+    profiles.value = studentService.listProfiles()
     student.value = state.student
     attempts.value = state.attempts
     plans.value = state.plans
     recordsUpdatedAt.value = state.recordsUpdatedAt
     recordsVersion.value = state.recordsVersion
     report.value = state.report
+  }
+
+  function switchProfile(id: string | null) {
+    if (loading.value || auditing.value) return
+    apply(studentService.switchProfile(id))
+    importDialogOpen.value = false
+  }
+
+  function saveImportedProfile(state: AppState) {
+    if (loading.value || auditing.value) throw new Error('请等待当前操作完成')
+    apply(studentService.saveImportedProfile(cloneData(state)))
+  }
+
+  function removeImportedProfile(id: string) {
+    if (loading.value || auditing.value) throw new Error('请等待当前操作完成')
+    apply(studentService.removeImportedProfile(id))
+  }
+
+  function updateCourseMapping(code: string, courseId: string, categoryId: string) {
+    if (!personalMode.value || loading.value || auditing.value) throw new Error('请先切换到个人档案并等待当前操作完成')
+    apply(studentService.updateCourseMapping(code, courseId, categoryId))
   }
 
   async function init() {
@@ -51,6 +77,21 @@ export const useAcademicStore = defineStore('academic', () => {
     } finally {
       loading.value = false
     }
+  }
+
+  function updateRuleSelection(ruleId: string, index: number | null) {
+    if (loading.value || auditing.value) return
+    apply(studentService.updateRuleSelection(ruleId, index))
+  }
+
+  function updateImportedProfileInfo(name: string, institution?: string) {
+    if (!personalMode.value || loading.value || auditing.value) return
+    apply(studentService.updateImportedProfileInfo(name, institution))
+  }
+
+  function confirmCourseNameMapping(code: string, targetId: string) {
+    if (!personalMode.value || loading.value || auditing.value) throw new Error('请等待当前操作完成后确认')
+    apply(studentService.confirmCourseNameMapping(code, targetId))
   }
 
   async function runMutation(task: () => Promise<AppState>, success?: string) {
@@ -68,19 +109,6 @@ export const useAcademicStore = defineStore('academic', () => {
 
   async function selectPlan(planId: string) {
     await runMutation(() => studentService.selectPlan(planId), '已切换当前审核方案，请重新执行审核')
-  }
-
-  async function resetDemo() {
-    try {
-      await ElMessageBox.confirm(
-        '将清除本机浏览器中保存的演示档案、课程、方案和审核报告，并恢复初始示例数据。',
-        '恢复演示数据',
-        { confirmButtonText: '恢复', cancelButtonText: '取消', type: 'warning' },
-      )
-    } catch {
-      return
-    }
-    await runMutation(() => studentService.resetDemo(), '已恢复初始演示数据')
   }
 
   async function saveAttempt(input: AttemptInput, id?: string) {
@@ -184,12 +212,21 @@ export const useAcademicStore = defineStore('academic', () => {
     recordsVersion,
     report,
     importDialogOpen,
+    profiles,
+    personalMode,
+    hasImportedData,
     selectedPlan,
     confirmedPlans,
     reportStale,
     init,
+    switchProfile,
+    saveImportedProfile,
+    removeImportedProfile,
+    updateCourseMapping,
+    confirmCourseNameMapping,
+    updateRuleSelection,
+    updateImportedProfileInfo,
     selectPlan,
-    resetDemo,
     saveAttempt,
     removeAttempt,
     markCourseNotTaken,

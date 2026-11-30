@@ -1,0 +1,693 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "plans"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 3
+    },
+    "plans": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/plan"
+      }
+    }
+  },
+  "definitions": {
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nullableText": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "amount": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "ids": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/text"
+      }
+    },
+    "locator": {
+      "type": "string",
+      "pattern": "^(word:p[1-9][0-9]*|word:t[1-9][0-9]*\\.r[1-9][0-9]*|pdf:p[1-9][0-9]*)$"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/locator"
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "parentId",
+        "requiredCredits",
+        "countsTowardTotal",
+        "description",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "parentId": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "requiredCredits": {
+          "$ref": "#/definitions/amount"
+        },
+        "countsTowardTotal": {
+          "type": "boolean"
+        },
+        "description": {
+          "type": "string"
+        },
+        "sourceIds": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "hours": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total",
+        "theory",
+        "experiment",
+        "practice",
+        "labor"
+      ],
+      "properties": {
+        "total": {
+          "$ref": "#/definitions/amount"
+        },
+        "theory": {
+          "$ref": "#/definitions/amount"
+        },
+        "experiment": {
+          "$ref": "#/definitions/amount"
+        },
+        "practice": {
+          "$ref": "#/definitions/amount"
+        },
+        "labor": {
+          "$ref": "#/definitions/amount"
+        }
+      }
+    },
+    "course": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "code",
+        "name",
+        "credits",
+        "courseType",
+        "categoryId",
+        "suggestedSemester",
+        "hours",
+        "minor",
+        "secondMajor",
+        "notes",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "code": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "credits": {
+          "$ref": "#/definitions/amount"
+        },
+        "courseType": {
+          "enum": [
+            "required",
+            "elective",
+            "unknown"
+          ]
+        },
+        "categoryId": {
+          "$ref": "#/definitions/text"
+        },
+        "suggestedSemester": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "hours": {
+          "$ref": "#/definitions/hours"
+        },
+        "minor": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "secondMajor": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "notes": {
+          "type": "string"
+        },
+        "sourceIds": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "modality",
+        "expression",
+        "condition",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "scope": {
+          "enum": [
+            "major",
+            "minor",
+            "second_major",
+            "program_design",
+            "unknown"
+          ]
+        },
+        "modality": {
+          "enum": [
+            "required",
+            "recommended"
+          ]
+        },
+        "expression": {
+          "$ref": "#/definitions/expression"
+        },
+        "condition": {
+          "$ref": "#/definitions/text"
+        },
+        "sourceIds": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "issue": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "field",
+        "message",
+        "sourceIds"
+      ],
+      "properties": {
+        "field": {
+          "$ref": "#/definitions/text"
+        },
+        "message": {
+          "$ref": "#/definitions/text"
+        },
+        "sourceIds": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/locator"
+          }
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "major",
+        "majorCode",
+        "version",
+        "applicableYear",
+        "trainingType",
+        "degree",
+        "durationYears",
+        "totalRequiredCredits",
+        "categories",
+        "courses",
+        "rules",
+        "issues",
+        "coursePools",
+        "creditTransfers"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "major": {
+          "$ref": "#/definitions/text"
+        },
+        "majorCode": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "version": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "applicableYear": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "trainingType": {
+          "$ref": "#/definitions/text"
+        },
+        "degree": {
+          "$ref": "#/definitions/nullableText"
+        },
+        "durationYears": {
+          "$ref": "#/definitions/amount"
+        },
+        "totalRequiredCredits": {
+          "$ref": "#/definitions/amount"
+        },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/category"
+          }
+        },
+        "courses": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/course"
+          }
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/rule"
+          }
+        },
+        "issues": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/definitions/issue"
+          }
+        },
+        "coursePools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/coursePool"
+          }
+        },
+        "creditTransfers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/creditTransfer"
+          }
+        }
+      }
+    },
+    "selector": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "const": "all"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kind",
+            "categoryIds",
+            "courseIds",
+            "poolIds"
+          ],
+          "properties": {
+            "kind": {
+              "const": "set"
+            },
+            "categoryIds": {
+              "$ref": "#/definitions/ids"
+            },
+            "courseIds": {
+              "$ref": "#/definitions/ids"
+            },
+            "poolIds": {
+              "$ref": "#/definitions/ids"
+            }
+          }
+        }
+      ]
+    },
+    "coursePool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "categoryIds",
+        "courseIds",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "name": {
+          "$ref": "#/definitions/text"
+        },
+        "categoryIds": {
+          "$ref": "#/definitions/ids"
+        },
+        "courseIds": {
+          "$ref": "#/definitions/ids"
+        },
+        "sourceIds": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "creditTransfer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "fromPoolId",
+        "toCategoryId",
+        "whenPoolSelected",
+        "counting",
+        "sourceIds"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/text"
+        },
+        "fromPoolId": {
+          "$ref": "#/definitions/text"
+        },
+        "toCategoryId": {
+          "$ref": "#/definitions/text"
+        },
+        "whenPoolSelected": {
+          "$ref": "#/definitions/text"
+        },
+        "counting": {
+          "const": "once"
+        },
+        "sourceIds": {
+          "$ref": "#/definitions/evidence"
+        }
+      }
+    },
+    "expression": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "children"
+          ],
+          "properties": {
+            "op": {
+              "const": "AND"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/expression"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "children"
+          ],
+          "properties": {
+            "op": {
+              "const": "OR"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/expression"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "min",
+            "max",
+            "children"
+          ],
+          "properties": {
+            "op": {
+              "const": "CHOOSE"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "children": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/expression"
+              },
+              "minItems": 2
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "min",
+            "selector"
+          ],
+          "properties": {
+            "op": {
+              "const": "CREDITS"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "selector": {
+              "$ref": "#/definitions/selector"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "min",
+            "max",
+            "selector"
+          ],
+          "properties": {
+            "op": {
+              "const": "COURSE_COUNT"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "min": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "max": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1
+            },
+            "selector": {
+              "$ref": "#/definitions/selector"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "courseId"
+          ],
+          "properties": {
+            "op": {
+              "const": "COURSE"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "courseId": {
+              "$ref": "#/definitions/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "minPercent",
+            "numerator",
+            "denominator"
+          ],
+          "properties": {
+            "op": {
+              "const": "RATIO"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "minPercent": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "numerator": {
+              "$ref": "#/definitions/selector"
+            },
+            "denominator": {
+              "$ref": "#/definitions/selector"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "beforeCourseIds",
+            "afterCourseIds"
+          ],
+          "properties": {
+            "op": {
+              "const": "PREREQUISITE"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "beforeCourseIds": {
+              "$ref": "#/definitions/ids",
+              "minItems": 1,
+              "type": "array"
+            },
+            "afterCourseIds": {
+              "$ref": "#/definitions/ids",
+              "minItems": 1,
+              "type": "array"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "op",
+            "label",
+            "reason"
+          ],
+          "properties": {
+            "op": {
+              "const": "REVIEW"
+            },
+            "label": {
+              "$ref": "#/definitions/text"
+            },
+            "reason": {
+              "$ref": "#/definitions/text"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

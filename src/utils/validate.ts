@@ -19,15 +19,15 @@ export function validateAttempt(input: AttemptInput, plan: CurriculumPlan | null
   }
   if (!OUTCOMES.includes(input.outcome)) errors.push('请选择修读结果')
   if (!RECOGNITIONS.includes(input.recognitionStatus)) errors.push('请选择认定状态')
-  if (!input.categoryId) errors.push('请选择课程类别')
+  if (!input.categoryId && input.recognitionStatus !== 'pending' && input.recognitionStatus !== 'excluded') errors.push('请选择课程类别')
   if (input.recognitionStatus === 'recognized') {
     if (input.outcome !== 'passed') errors.push('只有修读结果为已修的记录才能标为已认定')
     if (!input.recognizedCourseId) errors.push('已认定时必须显式选择方案中的目标课程')
     else if (plan && !plan.courses.some((course) => course.id === input.recognizedCourseId)) {
       errors.push('所选认定课程不在当前审核方案中')
     }
-    if (!Number.isFinite(input.recognizedCredits) || input.recognizedCredits <= 0) {
-      errors.push('认定学分须大于 0')
+    if (!Number.isFinite(input.recognizedCredits) || input.recognizedCredits < 0) {
+      errors.push('认定学分须不小于 0')
     }
   }
   if (input.recognitionStatus === 'excluded' && !input.reason.trim()) {
@@ -59,15 +59,15 @@ export function validatePlan(plan: CurriculumPlan) {
   if (!plan.version.trim()) errors.push('请填写版本号')
   for (const category of plan.categories) {
     if (!category.name.trim()) errors.push('课程类别名称不能为空')
-    if (category.countsTowardTotal && (category.requiredCredits == null || category.requiredCredits < 0)) {
-      errors.push(`${category.name || '未命名类别'}需要填写不小于 0 的要求学分`)
+    if (category.requiredCredits != null && (!Number.isFinite(category.requiredCredits) || category.requiredCredits < 0)) {
+      errors.push(`${category.name || '未命名类别'}的要求学分须为不小于 0 的数字`)
     }
   }
   const courseIds = new Set<string>()
   for (const course of plan.courses) {
     if (courseIds.has(course.id)) errors.push('存在重复的课程编号')
     courseIds.add(course.id)
-    if (!course.code.trim()) errors.push('存在未填写代码的课程')
+    if (!course.id.trim()) errors.push('存在缺少内部编号的课程')
     if (!course.name.trim()) errors.push(`${course.code || '未命名课程'}缺少名称`)
     if (!Number.isFinite(course.credits) || course.credits < 0 || course.credits > 30) {
       errors.push(`${course.name || course.code || '课程'}的学分须为 0 到 30 之间的数字`)
@@ -75,9 +75,6 @@ export function validatePlan(plan: CurriculumPlan) {
     if (!plan.categories.some((category) => category.id === course.categoryId)) {
       errors.push(`${course.name || course.code}的所属类别不存在`)
     }
-  }
-  if (!plan.rules.some((rule) => rule.type === 'unsupported')) {
-    errors.push('需要保留至少一条演示计算器未支持的规则，不能把待确认项直接删掉')
   }
   for (const rule of plan.rules) {
     if (!rule.name.trim()) errors.push('规则名称不能为空')
@@ -88,12 +85,13 @@ export function validatePlan(plan: CurriculumPlan) {
       const missing = rule.courseIds.filter((id) => !courseIds.has(id))
       if (missing.length > 0) errors.push(`${rule.name}引用了已删除的课程`)
     }
+    if (rule.completionCourseId && !courseIds.has(rule.completionCourseId)) errors.push(`${rule.name}引用的总课程不存在`)
   }
-  const sum = plan.categories
-    .filter((category) => category.countsTowardTotal)
-    .reduce((total, category) => total + (category.requiredCredits ?? 0), 0)
-  if (plan.totalRequiredCredits !== sum) {
-    errors.push(`要求总学分 ${plan.totalRequiredCredits} 与各类别要求之和 ${sum} 不一致`)
+  if (!Number.isFinite(plan.totalRequiredCredits) || plan.totalRequiredCredits < 0) errors.push('毕业总学分须为不小于 0 的数字')
+  // 类别额度可能嵌套、重叠或任选，总学分不能强制等于所有类别额度的简单相加。
+  for (const course of plan.courses) {
+    if (course.completionChildIds?.some(id => id === course.id || !courseIds.has(id))) errors.push(`${course.name}的必修分项引用无效`)
+    if (course.completionParentId && !courseIds.has(course.completionParentId)) errors.push(`${course.name}的总课程不存在`)
   }
   return errors
 }

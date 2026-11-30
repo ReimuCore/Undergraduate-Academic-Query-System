@@ -2,6 +2,7 @@
 import type { CourseCategory, PlanCourse } from '@/types'
 import { planNodeKind, planStudyClass, planStudyLabel, suggestedTerm } from '@/utils/curriculumPlan'
 import { computed, ref, watch } from 'vue'
+import CourseNameNotice from '@/components/CourseNameNotice.vue'
 
 const PAGE_SIZE = 8
 
@@ -75,9 +76,6 @@ const visibleCourses = computed(() => filtered.value.slice(pageStart.value, page
 
 const emptyText = computed(() => {
   if (keyword.value.trim() || filter.value !== 'all') return '没有匹配的课程，请调整搜索或筛选条件。'
-  if (props.category.id === 'five_histories') return '五史课仍需1学分。当前快照未列出具体课程，可对照开课目录选择。'
-  if (planNodeKind(props.category) === 'information') return '活动认定结果待核实。对应课程“创新与创业”在实践教学中查看。'
-  if (props.category.id === 'other_courses') return '当前快照没有其他课程记录。'
   return '本类别暂无课程记录。'
 })
 
@@ -178,13 +176,13 @@ function termOf(course: PlanCourse) {
         </tr>
         <tr v-for="course in visibleCourses" :key="course.id">
           <td class="cp-course-cell">
-            <button type="button" class="cp-course-link cursor-interaction" @click="emit('openCourse', course)">{{ course.name }}</button>
+            <button type="button" class="cp-course-link cursor-interaction" @click="emit('openCourse', course)">{{ course.name }}</button><CourseNameNotice :course-id="course.id" />
             <div class="cp-code">
-              {{ course.code }} · {{ course.courseNatureLabel || '课程' }}
-              <span class="cp-mobile-credit"> · {{ course.credits }}学分</span>
+              {{ course.code || '-' }} · {{ course.courseNatureLabel || '课程' }}
+              <span class="cp-mobile-credit"> · {{ course.creditsKnown === false ? '-' : course.credits }}学分</span>
             </div>
           </td>
-          <td class="cp-credit-cell">{{ course.credits }}</td>
+          <td class="cp-credit-cell">{{ course.creditsKnown === false ? '-' : course.credits }}</td>
           <td class="cp-term cp-term-cell">
             <template v-if="termOf(course)">
               {{ termOf(course)?.year }}<small>第{{ termOf(course)?.semester }}学期</small>

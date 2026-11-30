@@ -47,19 +47,19 @@ async function remove(planId: string) {
 
 <template>
   <el-drawer v-model="visible" :size="size" title="管理方案" append-to-body>
-    <p class="intro">这里只管理本机演示方案，没有登录和权限。草稿可以查看和修改，确认后才能用于审核。</p>
+    <p class="intro">这里只管理本机保存的方案，没有登录和权限。草稿可以查看和修改，确认后才能用于审核。</p>
     <article v-for="plan in store.plans" :key="plan.id" class="plan-item">
       <div class="plan-title">
         <strong>{{ plan.name }}</strong>
         <StatusTag kind="plan" :value="plan.status" />
       </div>
-      <p>{{ plan.version }} · {{ plan.applicableYear }} · {{ plan.totalRequiredCredits }} 学分</p>
+      <p>{{ plan.version }} · {{ plan.applicableYear }} · {{ plan.totalCreditsKnown === false ? '-' : plan.totalRequiredCredits }} 学分</p>
       <p v-if="plan.basedOnVersion">基于 {{ plan.basedOnVersion }}</p>
       <p>{{ plan.note }}</p>
       <div class="actions">
         <el-button link type="primary" @click="emit('browse', plan.id)">查看</el-button>
         <el-button v-if="plan.status === 'confirmed'" link type="primary" @click="usePlan(plan.id)">设为审核方案</el-button>
-        <el-button link type="primary" @click="makeDraft(plan.id)">基于此版本创建草稿</el-button>
+        <el-button v-if="!plan.structured" link type="primary" @click="makeDraft(plan.id)">基于此版本创建草稿</el-button>
         <el-button v-if="plan.status === 'draft'" link type="primary" @click="emit('edit', plan.id)">编辑草稿</el-button>
         <el-button v-if="plan.status === 'draft'" link type="danger" @click="remove(plan.id)">删除草稿</el-button>
       </div>

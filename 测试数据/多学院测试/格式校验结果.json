@@ -1,0 +1,44 @@
+{
+  "modelCalls": 0,
+  "groups": [
+    {
+      "group": "01_计算机_毕业前与跨方向选修",
+      "formats": [
+        "xlsx",
+        "dbf",
+        "txt"
+      ],
+      "records": 83,
+      "earnedTranscriptCredits": 171,
+      "passedAverage": 92.42,
+      "gpa": 3.93,
+      "result": "通过"
+    },
+    {
+      "group": "02_旅游管理_重修缓考与分类缺口",
+      "formats": [
+        "xlsx",
+        "dbf",
+        "txt"
+      ],
+      "records": 79,
+      "earnedTranscriptCredits": 144,
+      "passedAverage": 77.63,
+      "gpa": 2.73,
+      "result": "通过"
+    },
+    {
+      "group": "03_应用统计_在修与不同课号同名课程",
+      "formats": [
+        "xlsx",
+        "dbf",
+        "txt"
+      ],
+      "records": 53,
+      "earnedTranscriptCredits": 105.5,
+      "passedAverage": 76.79,
+      "gpa": null,
+      "result": "通过"
+    }
+  ]
+}

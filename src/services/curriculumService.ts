@@ -6,7 +6,6 @@ import { syncPlanTotals, validatePlan } from '@/utils/validate'
 import { markReportStale, updateState } from './repository'
 import { wait } from './wait'
 
-/** 培养方案。接入 FastAPI 时替换本文件，确认后的方案 id 与版本仍由后端返回。 */
 
 export async function createDraftFrom(planId: string) {
   await wait(220)
@@ -14,6 +13,7 @@ export async function createDraftFrom(planId: string) {
   const state = updateState((draft) => {
     const source = draft.plans.find((plan) => plan.id === planId)
     if (!source) throw new Error('找不到要复制的培养方案')
+    if (source.structured) throw new Error('结构化方案请通过上传修订后的文件生成新方案，避免只修改分类而遗漏规则树')
     const copy = cloneData(source)
     copy.id = createId('plan')
     copy.status = 'draft'
@@ -21,7 +21,7 @@ export async function createDraftFrom(planId: string) {
     copy.name = `${source.name}（草稿）`
     copy.basedOnVersion = source.version
     copy.updatedAt = formatNow()
-    copy.note = `基于 ${source.version} 创建的演示草稿。确认前不能用于审核，原版本保持不变。`
+    copy.note = `基于 ${source.version} 创建的方案草稿。确认前不能用于审核，原版本保持不变。`
     draft.plans.push(copy)
     createdId = copy.id
   })
@@ -43,6 +43,7 @@ export async function commitPlan(plan: CurriculumPlan, options: { confirm: boole
   await wait(280)
   return updateState((state) => {
     const next = cloneData(plan)
+  if (next.structured) throw new Error('结构化方案请在档案导入中通过文件更新')
     if (!next.id) next.id = createId('plan')
     syncPlanTotals(next)
     next.status = options.confirm ? 'confirmed' : 'draft'

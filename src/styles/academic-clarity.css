@@ -79,11 +79,26 @@ body {
 }
 
 #academic-clarity .aq-navigation {
+  position: relative;
+  isolation: isolate;
   display: grid;
   gap: 8px;
 }
 
+#academic-clarity .aq-nav-indicator {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  border-radius: 7px;
+  background: var(--aq-softblue);
+  pointer-events: none;
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1), width 280ms cubic-bezier(.22, 1, .36, 1), height 280ms cubic-bezier(.22, 1, .36, 1);
+}
+
 #academic-clarity .aq-nav {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -93,12 +108,21 @@ body {
   color: var(--aq-subtle);
   font-size: 14px;
   text-decoration: none;
+  transition: color 160ms ease-out;
 }
 
 #academic-clarity .aq-nav-current {
-  background: var(--aq-softblue);
   color: var(--aq-blue);
   font-weight: 500;
+}
+
+#academic-clarity .aq-nav-disabled {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  opacity: .45;
+  cursor: not-allowed;
 }
 
 #academic-clarity .aq-nav > svg {
@@ -495,6 +519,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  #academic-clarity .aq-nav-indicator,
+  #academic-clarity .aq-nav,
   #academic-clarity .aq-expand-arrow,
   #academic-clarity .aq-expand-panel,
   #academic-clarity .aq-expand-body {

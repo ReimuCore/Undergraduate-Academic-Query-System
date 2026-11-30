@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { candidateCourseMappings, snapshotFieldsOf } from '@/mocks/snapshotData'
+import { attemptFieldsOf } from '@/utils/attempt'
 import { useAcademicStore } from '@/stores/academic'
 import type { AttemptInput, AttemptOutcome, CourseAttempt, ScoreValue } from '@/types'
 import { formatAcademicTerm, formatScore, queryText, recognitionLabel } from '@/utils/format'
 import { computed, reactive, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
+import { failedCourseAttempts, groupAttempts, isDeferredAttempt, summarizeCourseHistory } from '@/services/transcript'
+import CourseNameNotice from '@/components/CourseNameNotice.vue'
 
 type RecordStatus = 'passed' | 'failed' | 'studying'
 type StatusFilter = 'all' | RecordStatus
@@ -24,6 +26,8 @@ const pageSize = ref(10)
 const feedback = ref('')
 const formError = ref('')
 const selected = ref<CourseAttempt | null>(null)
+const selectedGradeIds = computed(() => new Set(groupAttempts(store.attempts).flatMap(group => group.best && !group.comparisonPending ? [group.best.id] : [])))
+const failedCourses = computed(() => failedCourseAttempts(store.attempts))
 const editing = ref<CourseAttempt | null>(null)
 const detailDialog = ref<HTMLDialogElement | null>(null)
 const editorDialog = ref<HTMLDialogElement | null>(null)
@@ -55,28 +59,14 @@ const passLevels = ['及格', '优秀', '良好', '中等']
 
 const mappingByCode = computed(() => {
   const map = new Map<string, string>()
-  const risks = (store.report?.risks ?? []).filter((risk) => risk.id.startsWith('map-'))
-  const items = risks.length > 0
-    ? risks.map((risk) => ({
-        codes: risk.relatedLabel.split('、').map((code) => code.trim()).filter(Boolean),
-        reason: risk.reason,
-      }))
-    : candidateCourseMappings().map((mapping) => ({
-        codes: mapping.courseCodes,
-        reason: mapping.reason,
-      }))
-  for (const item of items) {
-    for (const code of item.codes) {
-      if (!map.has(code)) map.set(code, item.reason)
-    }
-  }
+  for (const row of store.attempts) if (row.recognitionStatus === 'pending' || row.codeMismatchPending || row.nameMismatchPending) map.set(row.courseCode, row.reason)
   return map
 })
 
 const counts = computed(() => ({
   all: store.attempts.length,
   passed: store.attempts.filter((row) => recordStatus(row) === 'passed').length,
-  failed: store.attempts.filter((row) => recordStatus(row) === 'failed').length,
+  failed: failedCourses.value.length,
   studying: store.attempts.filter((row) => recordStatus(row) === 'studying').length,
 }))
 
@@ -91,7 +81,8 @@ const categoryOptions = computed(() => [...new Set(store.attempts.map((row) => c
 
 const filtered = computed(() => {
   const text = keyword.value.trim().toLowerCase()
-  return store.attempts.filter((row) => {
+  const pool = status.value === 'failed' ? failedCourses.value : store.attempts
+  return pool.filter((row) => {
     if (status.value !== 'all' && recordStatus(row) !== status.value) return false
     if (text && !`${row.courseName} ${row.courseCode}`.toLowerCase().includes(text)) return false
     if (semester.value && termKey(row) !== semester.value) return false
@@ -114,7 +105,7 @@ const rangeText = computed(() => {
   const total = filtered.value.length
   const start = total ? (currentPage.value - 1) * pageSize.value + 1 : 0
   const end = Math.min(currentPage.value * pageSize.value, total)
-  return `${start}–${end} / 共${total}条`
+  return `${start}–${end} / 共${total}${status.value === 'failed' ? '门' : '条'}`
 })
 
 const pageNumbers = computed(() => {
@@ -128,17 +119,25 @@ const pageNumbers = computed(() => {
 const detailFields = computed(() => {
   const row = selected.value
   if (!row) return []
+  const history = summarizeCourseHistory(store.attempts.filter(item => item.recognizedCourseId && row.recognizedCourseId ? item.recognizedCourseId === row.recognizedCourseId : item.courseCode === row.courseCode))
   return [
     ['原始成绩', formatScore(row.grade)],
-    ['最大成绩', formatScore(row.maximumGrade)],
-    ['补考成绩', formatScore(row.makeupGrade)],
-    ['重修成绩', formatScore(row.retakeGrade)],
+    ['课程最高成绩', formatScore(history.maximumGrade)],
+    ['补考最高成绩', formatScore(history.makeupGrade)],
+    ['重修最高成绩', formatScore(history.retakeGrade)],
     ['课程绩点', formatScore(row.gradePoint)],
     ['修读学期', termText(row)],
     ['课程类别', categoryLabel(row)],
     ['课程性质', formatScore(row.courseNature)],
     ['认定状态', recognitionLabel(row.recognitionStatus)],
     ['认定学分', row.recognitionStatus === 'recognized' ? String(row.recognizedCredits) : '—'],
+    ['成绩单原类别', row.sourceCourseCategory || '-'],
+    ['成绩单课程归属', row.sourceCourseGroup || '-'],
+    ['审核类别路径', row.requirementGroupPath.join(' / ') || '-'],
+    ['建议修读学年', row.suggestedAcademicYear || '-'],
+    ['建议学期', row.suggestedSemester == null ? '-' : String(row.suggestedSemester)],
+    ['考试性质', row.examType || '-'], ['学分绩点', formatScore(row.weightedGradePoint)],
+    ['成绩备注', row.gradeNote || '-'], ['教学班', row.teachingClass || '-'],
   ]
 })
 
@@ -180,6 +179,13 @@ function recordStatus(row: CourseAttempt): RecordStatus {
   return 'studying'
 }
 
+function recordStatusText(row: CourseAttempt) {
+  if (store.personalMode && row.recognitionStatus === 'excluded') return row.reason.startsWith('原成绩单标记为作废') ? '作废' : '不计入'
+  if (isDeferredAttempt(row)) return '缓考'
+  if (store.personalMode && row.outcome === 'pending_grade') return '成绩待确认'
+  return statusLabels[recordStatus(row)]
+}
+
 function termKey(row: CourseAttempt) {
   return row.gradeAcademicYear && row.gradeSemester
     ? `${row.gradeAcademicYear}|${row.gradeSemester}`
@@ -198,10 +204,13 @@ function termOptionLabel(key: string) {
 }
 
 function categoryLabel(row: CourseAttempt) {
+  if (store.personalMode && row.categoryId) return store.selectedPlan?.categories.find((item) => item.id === row.categoryId)?.name ?? row.sourceCourseCategory ?? '其他课程'
   return row.sourceCourseCategory || '其他课程'
 }
 
 function finalGrade(row: CourseAttempt): ScoreValue {
+  if (isDeferredAttempt(row)) return null
+  if (store.personalMode && row.outcome === 'pending_grade') return row.maximumGrade
   return recordStatus(row) === 'studying' ? null : row.maximumGrade
 }
 
@@ -316,8 +325,8 @@ function validateDraft(input: {
   if (input.gradeAcademicYear && !/^\d{4}-\d{4}$/.test(input.gradeAcademicYear)) {
     throw new Error('成绩学年请使用2026-2027这样的格式。')
   }
-  if (input.gradeSemester != null && input.gradeSemester !== 1 && input.gradeSemester !== 2) {
-    throw new Error('成绩学期应为1或2。')
+  if (input.gradeSemester != null && ![1, 2, 3].includes(input.gradeSemester)) {
+    throw new Error('成绩学期应为1、2或3。')
   }
 }
 
@@ -341,12 +350,9 @@ async function saveRecord() {
       gradeSemester,
     })
     const current = editing.value
-    if (!current && store.attempts.some((row) => row.courseCode === courseCode)) {
-      throw new Error('该课程代码已存在，请在详情中编辑。')
-    }
     const gradeDisplay = maximumGrade == null ? '' : String(maximumGrade)
     const input: AttemptInput = {
-      ...snapshotFieldsOf(current),
+      ...attemptFieldsOf(current),
       courseCode,
       courseName,
       originalCredits: credits,
@@ -357,9 +363,10 @@ async function saveRecord() {
       recognizedCourseId: current?.recognizedCourseId ?? null,
       recognizedCredits: current?.recognitionStatus === 'recognized' ? current.recognizedCredits : 0,
       reason: current?.reason ?? '',
-      source: current?.source ?? '手动录入（示例）',
+      source: current?.source ?? '手动录入',
       categoryId: current?.categoryId || defaultCategoryId(),
       maximumGrade,
+      gradePoint: current && maximumGrade === current.maximumGrade ? current.gradePoint : null,
       grade: current ? current.grade : maximumGrade,
       gradeAcademicYear,
       gradeSemester,
@@ -381,14 +388,13 @@ async function saveRecord() {
       <div class="ar-heading">
         <div>
           <h1>学业档案</h1>
-          <p class="ar-subtitle">查看修读结果，管理成绩记录</p>
         </div>
         <div class="ar-actions">
           <button type="button" class="ar-button cursor-interaction" @click="openEditor(null)">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="M12 5v14" /></svg>
             新增记录
           </button>
-          <button type="button" class="ar-button ar-primary cursor-interaction" @click="store.openImport()">
+            <button type="button" class="ar-button ar-primary cursor-interaction" @click="store.openImport()">
             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></svg>
             导入成绩
           </button>
@@ -405,7 +411,7 @@ async function saveRecord() {
             :aria-pressed="status === item.id"
             @click="status = item.id"
           >
-            {{ item.label }}<span>{{ counts[item.id] }}</span>
+            {{ item.id === 'studying' && store.personalMode ? '在修与待确认' : item.label }}<span>{{ counts[item.id] }}</span>
           </button>
         </div>
 
@@ -454,9 +460,8 @@ async function saveRecord() {
         </div>
 
         <div class="ar-results">
-          <span aria-live="polite">共 <strong>{{ filtered.length }}</strong> 条修读记录</span>
+          <span aria-live="polite">共 <strong>{{ filtered.length }}</strong> {{ status === 'failed' ? '门未通过课程' : '条修读记录' }}</span>
           <div class="ar-results-right">
-            <span>最终成绩采用最大成绩</span>
             <button type="button" class="ar-link cursor-interaction" @click="resetFilters">重置筛选</button>
           </div>
         </div>
@@ -479,12 +484,15 @@ async function saveRecord() {
             </tr>
             <tr v-for="row in pageRows" :key="row.id">
               <td class="ar-course">
-                <div class="ar-course-name">{{ row.courseName }}</div>
+                <div class="ar-course-name">{{ row.courseName }}<CourseNameNotice :course-code="row.courseCode" /></div>
                 <div class="ar-course-meta">
                   <span>{{ row.courseCode }}</span>
                   <span>· {{ row.courseNature || categoryLabel(row) }}</span>
                   <span class="ar-mobile-credit">· {{ row.originalCredits }}学分</span>
                   <span v-if="mappingByCode.has(row.courseCode)" class="ar-pending">对应待核实</span>
+                  <span v-if="row.transcriptMatch === 'outside_plan'" class="ar-pending">方案外</span>
+                  <span v-else-if="row.transcriptMatch === 'review'" class="ar-pending">信息不一致</span>
+                  <span v-if="row.sourceRecordId && (!selectedGradeIds.has(row.id) || row.recognitionStatus === 'excluded' || !['passed', 'failed'].includes(row.outcome))" class="ar-pending">汇总未采用</span>
                 </div>
               </td>
               <td class="ar-credits">{{ row.originalCredits }}</td>
@@ -497,7 +505,7 @@ async function saveRecord() {
                 <div v-if="gradeNote(row)" class="ar-grade-note">{{ gradeNote(row) }}</div>
               </td>
               <td class="ar-status">
-                <span class="ar-badge" :class="`ar-badge-${recordStatus(row)}`">{{ statusLabels[recordStatus(row)] }}</span>
+                <span class="ar-badge" :class="`ar-badge-${recordStatus(row)}`">{{ recordStatusText(row) }}</span>
               </td>
               <td class="ar-row-action">
                 <button type="button" class="ar-link cursor-interaction" :aria-label="`查看${row.courseName}详情`" @click="openDetail(row)">详情</button>
@@ -549,7 +557,7 @@ async function saveRecord() {
         <div class="ar-detail-top">
           <div>
             <p>{{ selected.courseCode }} · {{ selected.originalCredits }}学分</p>
-            <span class="ar-badge" :class="`ar-badge-${recordStatus(selected)}`">{{ statusLabels[recordStatus(selected)] }}</span>
+            <span class="ar-badge" :class="`ar-badge-${recordStatus(selected)}`">{{ recordStatusText(selected) }}</span>
           </div>
           <div>
             <p>最终成绩</p>
@@ -597,6 +605,7 @@ async function saveRecord() {
                 <option value="">待核实</option>
                 <option value="1">第1学期</option>
                 <option value="2">第2学期</option>
+                  <option value="3">第3学期</option>
               </select>
             </label>
           </div>
