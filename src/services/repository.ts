@@ -3,6 +3,7 @@ import { SCHEMA_VERSION, STORAGE_KEY } from '@/types'
 import type { AppState, AuditReport, CourseAttempt, CurriculumPlan, StudentProfile } from '@/types'
 import { refreshImportedReport } from './imports/personalReport'
 import { IMPORT_REVISION } from './imports/classification'
+import { cloneData } from '@/utils/clone'
 
 let memory: AppState | null = null
 const PERSONAL_KEY = 'uaqs.academic.profiles.v1'
@@ -49,13 +50,13 @@ export function selectProfile(id: string | null) {
   if (id && !saved.profiles.some((state) => state.student.id === id)) throw new Error('找不到该个人档案')
   writeProfiles({ ...saved, selectedId: id })
   activePersonalId = id
-  return structuredClone(readState())
+  return cloneData(readState())
 }
 
 export function addProfile(state: AppState) {
   if (!hasImportedFiles(state)) throw new Error('请先导入培养方案和成绩单')
   const saved = readProfiles()
-  const next = structuredClone(state)
+  const next = cloneData(state)
   if (saved.profiles.some(profile => profile.student.id === next.student.id)) throw new Error('该档案已保存，请重新解析后再导入')
   refreshImportedReport(next)
   writeProfiles({ selectedId: next.student.id, profiles: [...saved.profiles, next] })
@@ -70,7 +71,7 @@ export function deleteProfile(id: string) {
   const selectedId = saved.selectedId === id ? null : saved.selectedId
   writeProfiles({ selectedId, profiles })
   activePersonalId = current === id ? null : current
-  return structuredClone(readState())
+  return cloneData(readState())
 }
 
 export function readState() {
@@ -104,10 +105,10 @@ export function writeState(state: AppState) {
 }
 
 export function updateState(mutator: (draft: AppState) => void) {
-  const draft = structuredClone(readState())
+  const draft = cloneData(readState())
   mutator(draft)
   writeState(draft)
-  return structuredClone(draft)
+  return cloneData(draft)
 }
 
 /** 成绩变化后只把旧报告标成过期，不在这里改写审核结论。 */

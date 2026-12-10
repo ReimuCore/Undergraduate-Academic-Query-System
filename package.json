@@ -15,7 +15,7 @@
     "transcript:check": "node scripts/transcript/check.mjs",
     "test:transcript": "node --test scripts/transcript/transcript.test.mjs scripts/transcript/classification.test.mjs scripts/transcript/name-match.test.mjs scripts/transcript/physical-education.test.mjs scripts/transcript/course-composition.test.mjs",
     "test:curriculum": "node --test scripts/llm/validate.test.mjs scripts/llm/structured-audit.test.mjs scripts/llm/client.test.mjs",
-    "test:application": "node --test scripts/transcript/application.test.mjs scripts/transcript/import-draft.test.mjs"
+    "test:application": "node --test scripts/transcript/application.test.mjs scripts/transcript/import-draft.test.mjs scripts/transcript/plan-request.test.mjs"
   },
   "dependencies": {
     "@element-plus/icons-vue": "^2.3.2",

@@ -2,6 +2,7 @@ import type { CurriculumPlan, CourseCategory } from '@/types'
 import type { StructuredPlan, RuleExpression } from '@/types/structured'
 import { createId } from '@/utils/id'
 import { formatNow } from '@/utils/format'
+import { cloneData } from '@/utils/clone'
 import { suggestedTerm } from './academicTerm'
 export { suggestedTerm } from './academicTerm'
 
@@ -71,7 +72,7 @@ export function adaptStructuredPlan(source: StructuredPlan, filename: string, en
     })),
     sources: [...sources].map(id => ({ id, fileName: filename, location: id, excerpt: '', isDemo: false })),
     updatedAt: formatNow(), note: '由上传的培养方案结构化生成。歧义及未能自动判断的条件保留为待核对。', basedOnVersion: null,
-    structured: structuredClone(source), rootCategoryId: rootId, ruleSelections: {},
+    structured: cloneData(source), rootCategoryId: rootId, ruleSelections: {},
   }
   for (const category of source.categories) {
     const required = source.courses.filter(course => course.categoryId === category.id && course.courseType === 'required')

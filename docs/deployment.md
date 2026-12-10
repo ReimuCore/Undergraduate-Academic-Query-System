@@ -42,7 +42,10 @@ Docker 构建上下文仅包含运行所需的代码，不包含 `.local`、真�
 - 模型配置：`/etc/uaqs/llm.config.json`；访问凭据：`/etc/uaqs/service.env`。
 - 解析存档：`/var/lib/uaqs/imports`，不对公网提供文件访问。
 - Nginx：`/etc/nginx/sites-available/uaqs`；原配置备份：`/var/backups/uaqs`。
+- JS、CSS 与 SVG 通过 Nginx gzip 压缩传输；保持访问保护，浏览器接收到的解压内容与构建文件一致。
 - IP 证书有效期较短，`uaqs-cert-renew.timer` 每天检查两次，续期后自动重载 Nginx。80 端口需继续放行证书验证路径。
 
 查看状态：`sudo systemctl status uaqs`；查看日志：`sudo journalctl -u uaqs -n 50`。
 本地修改不会自动同步到服务器，后续需要重新构建并部署。
+
+浏览器及历史内核复测记录见 [浏览器兼容性检查](browser-compatibility.md)。

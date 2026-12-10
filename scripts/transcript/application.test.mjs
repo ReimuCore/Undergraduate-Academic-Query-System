@@ -121,3 +121,32 @@ test('方案保存不要求虚构未支持规则或缺失的课程代码，也�
   plan.courses.push({ ...plan.courses[0] })
   assert.ok(validation.validatePlan(plan).includes('存在重复的课程编号'))
 })
+
+test('缺少 structuredClone 的浏览器仍可初始化、导入、保存、切换和编辑档案', async (t) => {
+  const plan = fixture(), input = records()
+  const cloneDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'structuredClone')
+  const windowDescriptor = Object.getOwnPropertyDescriptor(globalThis, 'window')
+  t.after(() => {
+    Object.defineProperty(globalThis, 'structuredClone', cloneDescriptor)
+    if (windowDescriptor) Object.defineProperty(globalThis, 'window', windowDescriptor)
+    else delete globalThis.window
+    storage.clear()
+    repository.selectProfile(null)
+  })
+  Object.defineProperty(globalThis, 'structuredClone', { configurable: true, writable: true, value: undefined })
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: { setTimeout } })
+  storage.clear()
+  repository.selectProfile(null)
+  const empty = await studentService.loadState()
+  assert.equal(empty.attempts.length, 0)
+  empty.student.name = '只修改返回值'
+  assert.notEqual((await studentService.loadState()).student.name, empty.student.name)
+
+  const original = personal.createTranscriptState(plan, input, 'grades.txt', '兼容性档案', null)
+  const saved = studentService.saveImportedProfile(original)
+  original.attempts[0].courseName = '只修改导入草稿'
+  assert.equal((await studentService.loadState()).attempts[0].courseName, '独立必修课')
+  assert.equal(studentService.switchProfile(saved.student.id).student.name, '兼容性档案')
+  assert.equal(studentService.updateImportedProfileInfo('已改名').student.name, '已改名')
+  assert.equal(studentService.removeImportedProfile(saved.student.id).attempts.length, 0)
+})

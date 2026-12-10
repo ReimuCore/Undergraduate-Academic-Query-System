@@ -4,6 +4,7 @@ import { addProfile, deleteProfile, listProfiles, markRecordsChanged, markReport
 import { wait } from './wait'
 import { findRuleExpression } from './structuredAudit'
 import { confirmCourseNameMatch } from './imports/classification'
+import { cloneData } from '@/utils/clone'
 
 export function confirmCourseNameMapping(code: string, targetId: string) {
   return updateState(state => {
@@ -25,7 +26,7 @@ export function updateImportedProfileInfo(name: string, institution?: string) {
 
 export async function loadState(): Promise<AppState> {
   await wait(80)
-  return structuredClone(readState())
+  return cloneData(readState())
 }
 
 export { listProfiles }

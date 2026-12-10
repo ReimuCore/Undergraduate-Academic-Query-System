@@ -2,6 +2,7 @@ import { SCHEMA_VERSION } from '@/types'
 import type { AppState, CourseAttempt, CurriculumPlan } from '@/types'
 import { formatNow } from '@/utils/format'
 import { createId } from '@/utils/id'
+import { cloneData } from '@/utils/clone'
 import { createTranscriptAttempts, highestAttempt } from '../transcript'
 import type { PersonalRecord } from './types'
 import { assignableCategories, categoryPath, enrichImportedData, IMPORT_REVISION, inferStudentIdentity, inheritManualMappings } from './classification'
@@ -11,7 +12,7 @@ export function isImportedPlan(plan: CurriculumPlan | null | undefined) {
 }
 
 export function createTranscriptState(selectedPlan: CurriculumPlan, records: PersonalRecord[], source: string, name: string, enrollmentYear: number | null, previousAttempts: CourseAttempt[] = []): AppState {
-  const plan = structuredClone(selectedPlan)
+  const plan = cloneData(selectedPlan)
   plan.id = createId('plan')
   plan.courses = plan.courses.filter(course => !course.importedExtra)
   plan.sources = plan.sources.filter(source => source.id !== 'transcript-import')
